@@ -8,13 +8,15 @@ export default function EmployerGuide() {
         <span className="eyebrow">FOR EMPLOYERS</span>
         <h1>Credible vacancies, reviewed before publication.</h1>
         <p className="lead">
-          Prepare a clear job post with an explicit closing date. An independent
-          staff review is required before it appears to job seekers.
+          Publish your organisation’s original vacancy on Ajiri with an explicit
+          closing date. An independent staff review is required before it
+          appears to job seekers.
         </p>
         <p>
-          Employer onboarding is currently a pilot. A verified account email is
-          required to submit; account verification is not yet available for
-          every account.
+          Employer onboarding is a pilot. Verify your current account email
+          before submitting. Onboarding must be confirmed with each pilot
+          employer, and an independent staff reviewer must approve the
+          organisation and vacancy before publication.
         </p>
       </section>
       <Card className="stack">
@@ -58,6 +60,11 @@ export default function EmployerGuide() {
       </Card>
       <Card className="stack">
         <h2>After publication</h2>
+        <p>
+          Each reviewed vacancy gets its own Ajiri listing. The application
+          destination remains the official page supplied by your organisation.
+          Listings from external feeds are labelled separately.
+        </p>
         <p>
           Expired or stale vacancies leave active listings. Withdraw a role when
           it closes early. Existing application documents remain available to

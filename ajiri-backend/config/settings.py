@@ -215,6 +215,10 @@ DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'Ajiri <noreply@ajiri.
 REAL_EMAIL_ENABLED = env_bool('REAL_EMAIL_ENABLED', False)
 # see docs/CONCEPTS.md#general-account-security-email
 ACCOUNT_SECURITY_EMAIL_ENABLED = env_bool('ACCOUNT_SECURITY_EMAIL_ENABLED', False)
+# Normal transports stay independently disabled until their acceptance gates pass.
+GENERAL_APPLICATION_EMAIL_ENABLED = env_bool('GENERAL_APPLICATION_EMAIL_ENABLED', False)
+GENERAL_ALERT_EMAIL_ENABLED = env_bool('GENERAL_ALERT_EMAIL_ENABLED', False)
+SAVED_SEARCH_EMAIL_ENABLED = env_bool('SAVED_SEARCH_EMAIL_ENABLED', False)
 # Separate opt-in; default remains disabled even when account security mail is on.
 APPLICATION_EMAIL_ENABLED = env_bool('APPLICATION_EMAIL_ENABLED', False)
 APPLICATION_PILOT_PREPARATION_ENABLED = env_bool('APPLICATION_PILOT_PREPARATION_ENABLED', False)
@@ -459,3 +463,19 @@ if not re.fullmatch(r'[A-Za-z0-9_-]+/', ADMIN_URL_PATH) or ADMIN_URL_PATH.split(
     'cv-builder', 'login', 'register', 'plans', 'about', 'privacy', 'employers',
     'notifications', 'saved-searches'}:
     raise ImproperlyConfigured('ADMIN_URL_PATH must be a non-reserved single path segment ending in /.')
+
+# see docs/CONCEPTS.md#durable-delivery-queue
+DELIVERY_QUEUE_ENABLED = env_bool('DELIVERY_QUEUE_ENABLED', False)
+
+# Private scanner and quarantine remain independently disabled.
+# see docs/CONCEPTS.md#local-malware-scanning
+MALWARE_SCANNING_ENABLED = env_bool('MALWARE_SCANNING_ENABLED', False)
+PRIVATE_UPLOADS_SUSPENDED = env_bool('PRIVATE_UPLOADS_SUSPENDED', False)
+CLAMD_UNIX_SOCKET = os.environ.get('CLAMD_UNIX_SOCKET', '')
+CLAMD_HOST = os.environ.get('CLAMD_HOST', '127.0.0.1')
+CLAMD_PORT = os.environ.get('CLAMD_PORT', '3310')
+CLAMD_ALLOWED_ENGINE_VERSIONS = env_list('CLAMD_ALLOWED_ENGINE_VERSIONS')
+CLAMD_HOST_UTC_CONFIRMED = env_bool('CLAMD_HOST_UTC_CONFIRMED', False)
+CLAMD_LIMITS_REVIEW = os.environ.get('CLAMD_LIMITS_REVIEW', '')
+# see docs/CONCEPTS.md#private-certificate-evidence
+CERTIFICATE_EVIDENCE_ENABLED = env_bool('CERTIFICATE_EVIDENCE_ENABLED', False)

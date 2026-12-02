@@ -1138,6 +1138,15 @@ for recorded consent, and incomplete CV drafts remain saveable before approval.
 Account links and passwords stay in component memory. No sending or approval is
 triggered by validation. Dialog code loads with job/application pages and toast controls load on demand to preserve
 the public mobile download budget.
+Public login, registration and account recovery download their validation module
+on the first explicit submit, while the existing submit guard blocks duplicate
+requests. The form reports busy while it waits. A download failure retains inputs,
+shows an accessible error and requires another explicit submit; it never bypasses
+validation or starts an API mutation. Other forms can still supply an already
+loaded schema. If fields change while validation is pending, the mutation stops
+and requires another explicit submit; a delayed validator cannot reuse an old
+agreement or edited destination. Handlers receive the validated snapshot. This
+changes when browser code loads, not consent or server rules.
 
 ## api-version-contract
 
@@ -1455,3 +1464,345 @@ an isolated environment, run pip check and the full suites, retain security fixe
 when combining lockfiles, and regenerate committed frontend assets last. Report
 production-only and development audit findings separately without dismissing either.
 Repository dependency pins do not establish the installed production environment.
+
+## explainable-skill-matching
+
+Job detail compares the authenticated owner's saved skill IDs with the role's
+listed skill IDs. Matched and missing labels explain the existing rounded overlap
+percentage; missing labels mean absent from the profile, not proven lack of skill.
+No listed job skills and no saved profile skills have distinct messages. Candidates
+can correct skills through the existing profile editor. These are relevance labels,
+not qualification assessments, hiring predictions or evidence that a vacancy is open.
+The 70% threshold controls match alerts only. Browsing and application preparation
+retain the existing independent availability and document-approval gates.
+
+The detail-only explanation adds no writes, inferred preferences, telemetry or
+third-party processing. Responses retain private/no-store headers and use only the
+requesting owner's profile. Revert source and matching frontend assets together;
+this slice has no database migration or new activation switch.
+
+## eslint-glob-security
+
+ESLint uses config-array's glob matcher to decide which files receive correctness
+checks. Its current dependency ranges still select vulnerable minimatch 10, so
+scoped npm overrides select patched 11.0.5 for ESLint and config-array. Node 24.19 meets
+the patched matcher's supported runtime requirement. Real ESLint tests verify that
+source extensions, nested paths and dotfiles still receive checks, JSX still parses,
+and generated/dependency files stay excluded on Windows and Linux. A passing npm
+audit alone would not prove that the linter still checks the intended source.
+
+This affects development tooling, not application permissions or user data. Remove
+the temporary override when a reviewed upstream dependency range selects a patched
+matcher itself. Revert the manifest and lockfile together on rollback; never force
+an incompatible graph with npm audit --force or weaken lint rules to obtain a pass.
+
+## private-recovery-capacity
+
+The next private backup needs room for its completed SQLite/media/erasure snapshot
+and its transfer ZIP at the same time. Shared-host filesystem free space is not
+the account's quota. `private_recovery_plan` accepts freshly measured account quota
+and usage in bytes, then measures database/journal and private-file sizes without
+opening SQLite, copying documents, pruning files or changing permissions. It allows
+tar/ZIP metadata, compression expansion and a default 16 MiB operating reserve.
+The erasure ledger estimate includes all regular files conservatively; it does not
+change which entries the real backup is allowed to include.
+
+A successful estimate is not a backup, scheduler run, integrity check or restore.
+Recheck quota and changing inputs under the paused-writer release window, then run
+the existing complete backup, independent off-server hash check and isolated restore.
+The plan excludes a newly created virtualenv archive by default; include a measured
+upper allowance for additional snapshot artifacts explicitly. Runtime rollback still
+needs its separate verification. Insufficient reserve returns a failure without
+deleting anything. Retention remains report-only; resolve capacity before activation.
+
+## ajiri-original-vacancies
+
+Ajiri publishes original employer-submitted vacancies after the existing independent
+organisation and listing reviews. Each reviewed role keeps its own stable Ajiri URL;
+the employer's official application destination is separate. Publisher identity is
+derived from the employer publication record, so an external feed's source label
+cannot claim to be an Ajiri original. Current email verification, employer authority,
+future closing date, no-applicant-fee checks and withdrawal remain required.
+
+The employer UI retains a UUID submission decision while a request fails or its
+outcome is unknown. Repeating that ID with the same owner and normalized details
+returns the existing draft (200); a new decision creates a draft (201). Reusing an
+ID with different details/ownership returns a generic conflict (409). No automatic
+retry, approval, publication, email or new user consent follows from this ID. Legacy
+clients may omit it; historical drafts keep null IDs without invented decisions.
+Separate posting decisions retain distinct identities, including legitimate roles
+sharing an application portal; staff still review content and authority.
+
+The read-only original_source_readiness command reports aggregate eligible roles,
+employers and pending queues against the 50-role/10-employer pilot targets. It cannot
+claim readiness with freshness enforcement disabled and never creates inventory.
+Actual employer participation, independent review and a consented usability pilot
+remain live acceptance gates. The former three-external-feed target was superseded
+by Michael's13November original-source direction; RSS remains supplemental.
+
+The nullable jobs.0018 field preserves existing drafts, review relationships and job
+search triggers. Apply it while writers/web are paused before activating new code.
+Production rollback keeps the additive column, decision IDs and new employer records;
+reverse-migration tests are disposable rehearsals, not instructions to discard IDs.
+
+## normalized-vacancy-filters
+
+County, work arrangement and minimum required experience are explicit vacancy
+facts supplied by the employer and shown to the independent reviewer. We never
+guess them from a location string, prose, skills or a candidate's personal traits.
+Old jobs and drafts keep null (not stated); experience0 means explicitly no prior
+experience required, while null is unknown. County names come from the official
+47-county list at https://kdsp.devolution.go.ke/counties. The backend's
+jobs/vacancy_metadata.json is the single vocabulary also bundled by the frontend;
+it requires no runtime metadata download. Whole-year inputs are bounded0–80 as a
+technical validation limit, not an age/eligibility rule or hiring prediction.
+
+An explicitly chosen county/work arrangement excludes unstated facts. A maximum
+required-experience filter includes only stated minimum requirements at or below
+that number, including zero. Without that filter, unknowns remain browseable.
+The70% alert threshold never restricts browsing or preparation. Existing freshness,
+scam review and owner controls still determine eligibility independently.
+
+URL filters, mobile forms, saved preferences and due-window matching use the same
+query fields. Saving retains zero and all chosen bounds; clearing stores null.
+It does not grant email consent, activate transport or infer a candidate outcome.
+Optimistic saved-search revisions and employer retry keys retain their existing
+owner boundaries. Employer keys compare these explicit facts as part of the same
+submission intent. Independent review copies the facts without inferring defaults.
+
+jobs.0019 adds nullable columns to Job, EmployerJobDraft and SavedSearch while
+preserving legacy values and all three SQLite search triggers. Production order
+remains a consistent private backup/off-server isolated restore, paused writers
+and web, additive migration, preservation checks, then code activation. Production
+rollback retains the columns and new writes; reverse tests use disposable data.
+
+## owner-recommendation-choices
+
+Suggestions are a private view of currently eligible roles, ordered by the same
+listed-skill overlap used by existing scores. There is no minimum score cutoff:
+the70% rule remains an alert threshold. Explicit county/work/experience filters
+use the existing JobFilter contract. Unknown skill metadata still scores0.
+
+A candidate may dismiss a role from this suggestions view and restore it later.
+The choice belongs to the authenticated owner, not an employer. It never changes
+the shared job, browsing/preparation eligibility, an existing application, saved
+search criteria, notification preferences or sending authority. Restoring an
+expired role does not make it eligible. Only owned dismissal history remains
+visible after expiry; new choices require a currently eligible role. With freshness
+enforcement off, new suggestions/choices fail closed.
+
+Revision checks prevent a stale or repeated request from overwriting a newer
+choice. The first explicit choice starts from revision0. SQLite obtains the
+writer slot before creation/update; a database lock returns a generic503, not an
+unchecked replay. A failed UI request requires an explicit authoritative owner
+read before another mutation is enabled. No mutation retries automatically.
+The existing scoped owner-preference throttle budget is reused.
+
+jobs.0020 adds only the RecommendationChoice table and unique(owner, job) relation.
+No historical choice or consent is inferred. Owner erasure cascades this private
+preference; the shared Job remains protected. Verified-owner export includes the
+choice and its job context, excluding other owners' choices. Actual erasure still
+requires the prepared signed journal and all existing verified-request guards.
+Migration order is private recovery, paused writers/web, additive migration, then
+activation. Production rollback retains the table/new choices; reverse tests are
+disposable rehearsals, not instructions to delete personal preferences.
+
+## private-shortlist-and-follow-up
+
+Saved jobs are private references owned by the authenticated candidate. A new
+reference requires a role already visible under the existing browse rules. A
+supplemental listing remains unverified; saving never makes it eligible for
+preparation, matching, alerts or publication. Owned references may remain after
+expiry with an explicit availability warning and a validated source URL. The
+shared Job is protected and its eligibility is always evaluated independently.
+
+PUT is an explicit idempotent save: unique(owner, job) and the SQLite writer claim
+retain one row and the original saved date across retries. DELETE affects only
+the owner's reference; repeating it is harmless. Reads are owner-scoped, paginated
+and private/no-store. Mutations use the existing owner-preference throttle budget.
+No arbitrary external URL, application creation or sending payload is accepted.
+
+Application progress reuses its existing private notes, personal stage and
+optimistic revision. The new optional follow_up_at is a planning date displayed
+in My applications, not a scheduled email/device notification or evidence of
+submission/employer review. The local picker is converted to an explicit instant;
+an explicit null clears it, while omission by an older client preserves it.
+Progress changes cannot clear an unknown delivery receipt or alter approved
+CV/letter bytes. Sending retains its independent exact-document authorization.
+
+Verified-owner export includes owned saved references and job context; application
+dates are exported with existing application fields. Erasure cascades these private
+rows while preserving shared jobs/other owners and all prepared-journal guards.
+jobs.0021 adds SavedJob and a nullable Application date, preserving legacy values,
+document paths/bytes and search triggers. Production order remains verified private
+recovery, paused writers/web, reviewed additive migration and preservation, then
+activation. Code rollback retains added columns/tables and new personal choices;
+reverse tests use only disposable data.
+
+## vacancy-pilot-readiness
+
+The original-source readiness command reports aggregate inventory, current switches
+and whether general account-security mail configuration validates. It never sends
+mail, creates tokens or changes records. A configured service does not establish
+inbox delivery. One eligible employer role meets the first inventory milestone;
+it does not meet the larger50-role/10-employer target or prove independent private
+pilot evidence. Configuration errors report only a safe state, never their values.
+See `jobs/management/commands/original_source_readiness.py` and the root operating
+guide `../docs/EMPLOYER_REVIEW_PLAN.md`.
+
+## general-application-email
+
+General application mail has its own default-off switch in addition to existing
+application and general account transport gates. The exact reviewed documents,
+recipient, subject, body and reply address remain bound to an immutable personal
+authorization. The shared service claims its durable receipt before handoff. The
+transport rechecks current verified mailbox, vacancy evidence, policy, approval,
+expiry and actual file bytes immediately before one provider call. Existing
+receipts reconcile even after switches are off. Unknown outcomes cannot be retried
+automatically; an explicit retry remains limited to existing definite-failure rules.
+
+## general-alert-email
+
+Match email uses a separate default-off GENERAL_ALERT_EMAIL_ENABLED switch, the
+existing alert switch and the reviewed general account transport configuration.
+It requires active users, exact verified addresses, current explicit consent
+predating the notification, a score of at least 70 and current vacancy evidence.
+In-app choice remains independent. A bounded operator batch shares the existing
+global/alert receipt ledger; any existing receipt blocks another provider call.
+Consent, freshness, mailbox and switches are checked again at handoff. Unsubscribe
+links require confirmation. No automated retry or live scheduler is installed.
+
+## general-saved-search-email
+
+The separately default-off saved-search dispatcher uses existing durable daily or
+weekly windows. Saving a search never grants consent. Real HTTPS delivery requires
+current explicit consent covering the window, a verified address, current search
+revision/frequency and fresh job evidence. Each match is linked to the shared
+notification receipt, so overlapping searches and ordinary match alerts cannot
+repeat a provider handoff. A crash before recording the match link reconciles the
+already durable notification receipt. Quota/unknown outcomes never rewind a window
+or automatically retry the provider. No live scheduler is activated.
+
+## deferred-private-query-cache
+
+Public screens do not use the private server-data cache. Load its provider only
+for a signed-in session. Each account transition (including another tab's storage
+event) mounts a new keyed provider and clears/cancels the old cache on unmount.
+This keeps private rows out of the next account and removes unused cache code from
+initial login/register downloads. Existing JWT cookies, token interceptors, read
+retry limits and explicit mutation behavior are unchanged. A failed lazy download
+uses the existing page recovery boundary; it must not retry a user mutation.
+Frontend source is `../ajiri-frontend/src/components/PrivateQueryProvider.jsx`
+(relative to the backend root).
+
+## bounded-delivery-continuation
+
+Manual email commands examine a bounded page, including rows currently ineligible.
+A signed opaque continuation records the last examined ID and initial upper ID;
+new inserts wait for the next fresh pass. Saved-search cursors also bind the search
+and revision. Cursors do not grant consent or authorize sending. Resume explicitly
+with --cursor; restart without it to reconsider earlier rows. Receipt, consent,
+freshness and budget checks still run at handoff. No automatic scheduler is added.
+
+## durable-delivery-queue
+
+The disabled-by-default outbox stores target references, not recipients or documents.
+Application authorization, notification and saved-search revision/window identities
+are deduplicated before publishing. The broker carries only a task UUID. Conditional
+three-minute leases allow at most three execution claims; expired exhausted leases
+become dead letters. A stale lease token cannot settle a replacement worker's task.
+Every worker reuses existing delivery receipts before new external IO. Reserved or
+unknown receipts require reconciliation, never an automatic provider retry. Operator
+commands inspect aggregate counts and explicitly publish/recover/reconcile bounded
+work. No producer, periodic schedule or hosted worker is activated by this code.
+
+
+## private-certificate-evidence
+
+Optional owner-only supporting PDF evidence lives separately from CV drafts and
+immutable approvals. Uploads are disabled by default. A saved certification UUID
+and exact workspace revision are required; replacements/removals also need the
+current evidence UUID and hash. A conditional workspace write serializes quotas
+(five active files, 20 MiB total, 5 MiB per PDF), including quarantine states.
+Fresh UUID paths contain no original names. Unscanned evidence cannot download.
+Explicit confirmed removal precedes removing a certification entry. Database
+rollback retains old bytes; committed replacement/removal cleans only that file.
+Exports, verified erasure inventories and private backups include evidence.
+Orphan audit is report-only. No qualification verification or employer sharing
+is implied. New routes remain inactive pending scanner and capacity acceptance.
+The CV builder offers evidence controls only for saved certifications and only
+when the owner evidence endpoint is available. The panel binds writes to the
+saved CV revision and the displayed evidence identity. It refreshes the list
+before any retry after an uncertain outcome. The server still checks the current
+scan verdict and file integrity on every private download.
+
+## local-malware-scanning
+
+The optional ClamD adapter transfers bounded bytes only over a Unix socket or
+loopback, after checking an explicitly reviewed engine/version and signature age.
+A single ten-second deadline bounds both connections; errors, malformed replies,
+limits, stale signatures and missing configuration fail closed without retries.
+The engine stays disabled until deployment limits, UTC and supported engine
+versions have been independently verified. A clean hash is not a qualification
+claim. Certificate scan claims settle only the same unchanged row and claim.
+Legacy uploaded CVs receive no assumed clean status: enabling scanning checks
+those exact bytes before download. Existing generated immutable approvals are
+not rewritten or silently rescanned. Real engine/resource acceptance is separate
+from synthetic protocol tests. PRIVATE_UPLOADS_SUSPENDED can stop new private
+uploads while preserving existing files and recovery copies.
+
+
+## queue-account-privacy
+
+Account exports include only the owner's durable outbox metadata, excluding
+internal deduplication and lease tokens. Cross-owner or missing-owner task
+references block privacy operations before files or account records change.
+Verified erasure also requires every related task to be explicitly reconciled
+to succeeded or dead; pending, uncertain, running and blocked work cannot vanish
+through account removal. Terminal task records retain pseudonymous settlement
+with existing SET_NULL relations after verified owner erasure. No worker, provider
+retry, task state change or account erasure is triggered by these checks.
+
+## postgres-bootstrap-candidate
+
+The PostgreSQL candidate keeps original SQLite history intact. An isolated lab
+generates a separate target migration graph from current models, checks state
+equivalence and applies that graph normally on a new database. No fake migration
+markers or raw model-table creation substitute for actual target migration work.
+A native literal-prefix search candidate uses bound terms and a functional GIN
+index; SQLite retains its existing FTS5 implementation. Actual data, relationship,
+private-byte and search-membership comparisons are required before a production
+bootstrap/hosting decision. Local graph generation alone is not target acceptance.
+
+## current-outbox-rehearsal
+
+The current outbox lab publishes actual durable task IDs to isolated Redis and
+runs the registered Celery worker in separate processes. Synthetic provider IO is
+captured only after the usual eligibility, document and shared reservation checks.
+Hard crashes test receipt reuse and explicit lease recovery for applications,
+alerts and saved searches. A fresh logical broker database/private SQLite/media
+restore is distinguished from host-loss or hosted-service recovery. The lab is
+never imported by production and enables no producer, worker or periodic schedule.
+
+## private-storage-boundary
+
+Private document workflows use bounded reads and immutable byte fingerprints,
+without requiring a filesystem path or asking storage for a public URL. Local
+backends keep traversal/link checks; reviewed pathless backends must bind reads
+and cleanup to explicit private namespaces and immutable object versions. Changed
+or uncertain outcomes fail closed or retain bytes for reconciliation. Export,
+signed erasure journals and resumed private copying preserve those identities.
+Local journal format1 remains valid; pathless format2 records captured versions
+and permits only their remaining cleanup after an interruption. Switching storage
+requires reviewed journal mapping and independent private recovery. The S3/Moto
+adapter and its dependencies are isolated synthetic lab code, never a selected
+production provider or evidence of hosted-service acceptance.
+
+## development-tool-security
+
+A clean package audit is only one signal: upstream advisories may describe fixes
+before a registry audit reports them. Pin reviewed patch versions, preserve the
+locked graph and test the application with synthetic data before rebuilding public
+assets. Vite is a local development tool; deploy only its static output. Dependency
+updates never authorize transport activation, authentication rewrites or public
+private-file access. See ../../docs/MAINTENANCE_REVIEW_2026-11-20.md for evidence.

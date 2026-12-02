@@ -9,6 +9,7 @@ from rest_framework import serializers
 from accounts.serializers import RegisterSerializer
 from accounts.recovery_views import EmailInput, ResetInput, RequestInput, VerificationInput
 from profiles.cv_views import SaveInput, ApproveInput
+from profiles.certificate_views import EvidenceInput, RemoveEvidenceInput
 from profiles.alert_views import ChoiceSerializer
 from jobs.views import ApplicationCVInput
 from jobs.package_views import DraftInput, PackageInput, ApprovalInput
@@ -16,6 +17,7 @@ from jobs.send_views import AuthorizationInput
 from jobs.employer_views import ReviewInput
 from jobs.saved_search_views import SearchInput
 from jobs.application_progress import ProgressInput
+from jobs.recommendation_views import ChoiceInput
 
 
 class LoginInput(serializers.Serializer):
@@ -33,6 +35,9 @@ class ErrorOutput(serializers.Serializer):
 
 
 INPUTS = {
+    ('CertificateDetail', 'PUT'): EvidenceInput,
+    ('CertificateDetail', 'DELETE'): RemoveEvidenceInput,
+    ('RecommendationChoiceDetail', 'PATCH'): ChoiceInput,
     ('ApplicationProgressView', 'PATCH'): ProgressInput,
     ('OrganisationReview', 'POST'): ReviewInput,
     ('DraftReview', 'POST'): ReviewInput,
@@ -92,6 +97,8 @@ class ContractSchema(AutoSchema):
 
     # see docs/CONCEPTS.md#api-version-contract
     def get_request_serializer(self):
+        if type(self.view).__name__ == 'SavedJobState' and self.method == 'PUT':
+            return {'application/json': {'type': 'object', 'additionalProperties': False}}
         if type(self.view).__name__ in ('SavedSearchList', 'SavedSearchDetail') and self.method in ('POST', 'PATCH'):
             return SearchInput()
         configured = INPUTS.get((type(self.view).__name__, self.method))
@@ -105,7 +112,9 @@ class ContractSchema(AutoSchema):
 
     def get_response_serializers(self):
         name = type(self.view).__name__
-        if name in DOWNLOADS:
+        if name in ('SavedJobState', 'CertificateDetail') and self.method == 'DELETE':
+            return {204: None, 401: ErrorOutput, 403: ErrorOutput, 503: ErrorOutput}
+        if name in DOWNLOADS or (name == 'CertificateDetail' and self.method == 'GET'):
             success = OpenApiTypes.BINARY
         elif name in ('LoginView', 'RefreshView'):
             success = AccessOutput
@@ -114,7 +123,7 @@ class ContractSchema(AutoSchema):
         else:
             success = OpenApiTypes.OBJECT
         # Error dictionaries may also include field-keyed nested validation arrays.
-        return {200: success, **({201: success} if name in ('RegisterView', 'ApplyToJobView', 'PackageListView', 'SendAuthorizationListView') and self.method == 'POST' else {}), 400: OpenApiTypes.OBJECT, 401: ErrorOutput,
+        return {200: success, **({201: success} if name in ('RegisterView', 'ApplyToJobView', 'PackageListView', 'SendAuthorizationListView', 'DraftList') and self.method == 'POST' else {}), 400: OpenApiTypes.OBJECT, 401: ErrorOutput,
                 403: ErrorOutput, 404: ErrorOutput, 409: ErrorOutput,
                 429: ErrorOutput, 503: ErrorOutput}
 
@@ -125,4 +134,6 @@ class ContractSchema(AutoSchema):
             description += ' Custom success response is an extensible JSON object; additional fields are not exhaustively typed in this contract.'
         if name in ('RefreshView', 'LogoutView'):
             description += ' Requires the existing httpOnly refresh cookie and CSRF protocol; refresh tokens are never accepted from or returned in JSON.'
+        if name == 'DraftList' and self.method == 'POST':
+            description += ' A new vacancy returns 201. The same owner submission_id and normalized details return the existing record with 200; changed details or an ownership collision return 409. The ID never authorizes publication.'
         return description

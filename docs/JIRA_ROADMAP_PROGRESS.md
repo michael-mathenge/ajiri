@@ -1,4 +1,820 @@
+# Employer and candidate pilot readiness - 21 November 2026
+
+Production preflight confirmed `03cc9ff` on PythonAnywhere, with freshness
+enabled and employer posting, public publication, certificate evidence and
+malware scanning disabled. Original-source readiness reported zero eligible
+roles and zero employers with eligible roles. The public sitemap returned 404,
+and anonymous certificate reads returned 401. The direct-download recovery
+plan reported 69,042,176 bytes available against 60,421,370 required. Remeasure
+under the paused-writer window before taking a release snapshot.
+
+This package adds the private certificate PDF controls to the CV builder for
+AJ-79. It uses the existing owner API and flag, requires a saved CV revision
+for changes and handles quarantine and conflicting writes. It adds no migration,
+dependency change or production setting. Locked Node 24.19 install, both
+linters, 181 component tests, five frontend quality tests and all 47 generated
+file comparisons passed. All 12 real Chromium journeys passed, including a
+mobile-width certificate upload, replacement and confirmed removal against
+the test API with synthetic data. The Linux Python 3.12 run passed all 694
+Django tests in 224.987 seconds, system and migration-drift checks. Earlier
+container setup attempts used an overridden throttle, an optional lab storage
+adapter or omitted the repository scripts. The passing run used the standard
+CI environment and included the repository scripts.
+
+AJ-53 and AJ-82 require genuine employer onboarding, evidence of authority
+and independent review. AJ-42 requires a genuinely eligible vacancy to verify
+the live page, canonical URL, sitemap and structured data. AJ-83 and AJ-86
+require consented candidates, manual device and accessibility review, and the
+recorded pilot measures. AJ-52 and AJ-79 require operational scanner, capacity
+and recovery acceptance before certificate activation. Record the exact commits,
+CI and release outcome on the package pull request.
+
+# Separately verified release candidate -20November2026
+
+PR12754f26d5 passed all six exact-head checks and merged into MVP2 asb995d50.
+Private-storage PR126 and security PR128 also passed all six before their merges.
+The release branch from main contains that exact reviewed tree plus this receipt.
+Release-local backend check/migration drift and694tests in320.723s passed (one
+existing platform skip), as did20script tests, Ruff/OpenAPI, Node24.19 locked
+installation/lint/build1.27s and all47committed assets. Require separate exact-head
+release CI before merging to main; these are not production activation results.
+
+No production migrations or requirements-prod.txt changes are in this release.
+Current-account capacity, fresh consistent backup/off-server hashes/isolated restore,
+API credential/reachability and activation checks remain unfinished. No web/writer
+pause, production data/file replacement, real sending or backup deletion occurred.
+Production remains last verified e3e8f74. See the release-candidate report and dated
+maintenance review for operator setup, source-only rollback and acceptance limits.
+
+## Earlier feature verification (retained)
+
+# Browser failure retained; reviewed security integration -20November2026
+
+PR128 (c3497f9) passed all six exact-head checks and merged as01bc2d3, including
+Vite8.3.8/Axios1.21.1 and its final47-file generated asset commit. PR1279ec204d's
+browser and one failed-job rerun both failed Lighthouse NO_NAVSTART after their
+bounded internal retry; the other five checks passed. No metric/budget/check was
+bypassed. Incorporate the reviewed security graph/build, verify unchanged backend
+Python source and rerun exact-head CI; do not report those failed heads as accepted.
+
+Actual combined outbox rerun passed three target kinds/nine crashes/ten eligibility
+cases with captured transports, accepted receipt reuse and no repeated reservation.
+The current PostgreSQL graph/recorder/dump were retained and restored into a fresh
+container:41tables/32sequences/exact rows, twelve explicitly equivalent literal-array
+cast deparsing differences, raw definitions retained. This is component recovery;
+combined object/worker/erasure and physical hosted disaster acceptance remain open.
+
+All33declared runtime pins had no published findings via public PyPI version JSON;
+this is not a complete environment audit. Production remains unchanged e3e8f74.
+No production pause/deletion occurred; API credential and reachability remain pending.
+
+## Earlier combined-source checkpoint (retained)
+
+# Combined-source verification -20November2026
+
+The reviewed private-storage package is integrated into the PostgreSQL feature
+branch. The combined source passed694 backend tests (one existing platform skip),
+check/migration drift,20 script tests, Ruff and exact OpenAPI validation. Actual
+PostgreSQL17.12 integration passed again with40models/628rows/five private files,
+27queries, zero membership differences and seven ranking differences. The earlier
+standalone683-test result and its receipt remain historical evidence.
+
+Ledger conflict resolution retained both packages' complete evidence prefixes and
+one exact shared historical suffix; no prior checkpoint was discarded. Production
+remains e3e8f74; API access/connectivity and combined fresh-resource recovery are
+separate unfinished release prerequisites. Exact-head CI must pass on this merge.
+
+## Earlier independent verification (retained)
+
+# Actual PostgreSQL and storage integration -20November2026
+
+PostgreSQL candidate corrections passed683 backend tests in302.990s (one existing
+platform skip), system check/migration drift,19 script tests, Ruff/OpenAPI and
+Node24.19 locked install/lint/build1.26s; all47 committed frontend assets match.
+Actual PostgreSQL17.12 bootstrap passed40models/628rows,27search cases with zero
+membership divergence/seven ranking differences, five exact private files,
+interrupted-import rollback/copy resume and forward additive migration. See
+POSTGRES_BOOTSTRAP_CANDIDATE.md for measured timings and limitations. Corrected
+rank weights are regression tested; original SQLite migration history is intact.
+
+Private-storage PR126 at6245ef0 passed all six exact-head checks and the updated
+HTTP S3 emulator:11tests in7.512s, interrupted version cleanup and three exact
+restored objects. Merged into MVP2 as73a3a97. No production activation occurred.
+
+Four newly created labelled/no-host-mount retry PostgreSQL containers were removed;
+10863830bytes of regenerated source contexts were removed only after hash validation,
+with exact manifests/lab scripts and all failure/success receipts retained. Original
+Docker resources, stashes, user work and all private recovery copies are preserved.
+
+PythonAnywhere and Ajiri HTTPS time out from this workstation while GitHub returns
+200. This is route-specific reachability evidence, not a confirmed global incident.
+API credential setup is pending; production was never paused or modified. Combined
+fresh-resource database/object/worker/erasure recovery remains unfinished; real
+provider/participant acceptance and all16stories retain separate prerequisites.
+
+## Earlier candidate checkpoint (retained)
+
+# PostgreSQL bootstrap/search candidate -20November2026
+
+Branch codex/mvp2-postgres-bootstrap-readiness starts at reviewed main e3e8f74 and
+incorporates checked MVP2 outbox package3b919b5 (PR125). Production remains last
+verified e3e8f74. This candidate has not been merged into runtime or activated.
+
+The guarded lab generates alternate target migration modules in a new independent
+disposable package, verifies current model-state equivalence and refuses writes
+outside that package. Original histories and migration recorders remain protected.
+Local tests prove graph generation requires no database IO. The actual PostgreSQL
+lab is prepared to apply the generated graph normally, import canonical current
+synthetic data with exact timestamps/relationships/private hashes, test a forward
+additive migration and compare27 search cases. No fake markers or raw-model table
+creation substitute for that target migration. Actual target execution is pending.
+
+The dormant PostgreSQL search route uses bound literal-prefix terms and a native
+functional GIN candidate; SQLite's existing FTS join and three triggers are retained.
+Latin accents fold without generic unaccent's ligature/stroked-letter expansion.
+Ranking differences will be measured separately from required membership parity.
+No production settings, DB schema, dependency, authentication or CI workflow changes.
+
+Actual local gates: Python3.13.17 check/drift passed;683 backend tests in273.057s
+passed (one existing platform skip), plus Ruff/OpenAPI and19 script tests. The four
+new backend contract tests include alternate graph/state equivalence, parameter
+binding, literal folding and unchanged SQLite execution. Node24.19.0 locked install
+358/audit365 found zero vulnerabilities; lint/build1.20s and47 exact asset hashes
+passed. These checks do not establish real PostgreSQL migration/search acceptance.
+
+Actual Docker execution remains blocked by a required Windows restart after Michael
+enabled VirtualMachinePlatform. Keep this PR draft/UNVERIFIED for actual PostgreSQL
+and combined fresh-resource recovery, even if all six exact-head CI checks pass.
+PRIVATE_STORAGE_PORTABILITY source is separately reviewed in draft PR126; no merge
+or cloud activation is inferred here. See POSTGRES_BOOTSTRAP_CANDIDATE.md and the
+refreshed MIGRATION_READINESS_2026-11-20.md service/recovery decision report.
+
+Official provider pages were refreshed20November. Preferred CX33 remains publicly
+unavailable and its indexed tariff is not a quote. No purchase/terms/data transfer
+or approval of the proposed budget is implied. Current Jira still has16 non-Epic
+stories In Progress; genuine participants and actual host/service acceptance remain
+external prerequisites. Preserve backups; no new deletion authority is assumed.
+
+## Earlier source, CI and production checkpoints
+
+# Private storage portability candidate -20November2026
+
+Branch codex/mvp2-private-storage-portability starts at reviewed main e3e8f74,
+incorporating checked MVP2 outbox package3b919b5 (PR125). Production remains last
+verified e3e8f74; none of this candidate's runtime source has been activated.
+
+One private boundary now covers bounded local/pathless reads, verified unique
+writes and captured-identity cleanup. Export and resumable object copying preserve
+hashes; format-1 local erasure journals stay valid and pathless format2 captures
+immutable versions. Replacement objects block cleanup; partial captured-version
+removal can resume. Uncertain CV/application commit acknowledgements retain durable
+pointers/bytes. Legacy application snapshots are included. Existing file-valued
+JSON keys remain string/null but point to authenticated routes, never storage URLs;
+profile filename validation remains100 characters. No migration, production storage
+setting, credentials, provider activation, sending, worker or CI change is included.
+
+Actual final local validation: check/drift passed;690 backend tests in349.762s
+passed (one existing platform skip), plus Ruff/OpenAPI and19 script tests. Node
+24.19.0 locked install358/audit365 found zero vulnerabilities; lint/build1.53s passed
+and all47 generated paths/hashes match the committed build. The prior690-test run
+failed because a test expected a filename in response JSON. It now checks actual
+stored random names and additionally verifies authenticated URLs hide those names;
+no storage/ownership/quota assertion was weakened. Cleanup failure injection follows
+the new boundary, retaining strict old/new-file preservation assertions.
+
+Historical16November evidence remains separate:689 tests/314.917s and the then-
+current10-test loopback S3/Moto run/6.614s passed. The20November partial-version and
+legacy-route additions require an updated11-test emulator run. Docker startup
+reported VirtualMachinePlatform disabled/no hypervisor (firmware virtualization
+was enabled). Michael enabled the Windows feature; restart/Docker readiness is
+still pending. Keep the package UNVERIFIED for this integration gate and its PR
+draft until the updated emulator and all six exact-head CI checks pass. No merge,
+production activation or live object-store acceptance is inferred from local tests.
+See PRIVATE_STORAGE_PORTABILITY.md. Original checkout, stash and all backups remain.
+
+## Earlier source, CI and deployment checkpoints
+
+# Current durable outbox worker rehearsal - 16 November 2026
+
+Branch codex/mvp2-current-outbox-rehearsal starts at fetched reviewed main e3e8f74
+and incorporates checked MVP2 receipt d3fbd8a. Production remains e3e8f74.
+The new source-only lab uses the real DeliveryTask publisher/executor and registered
+jobs.run_delivery_task, preserving the historical application-only lab separately.
+
+Actual isolated Docker result: all three target kinds, nine hard crashes before/
+during/after handoff, lost broker confirmation after real Redis publication,
+separate-worker lease contention, three-claim dead letters and ten current
+eligibility/disabled cases passed. No duplicate handoff or shared reservation and
+zero real email calls. SQLite/private media restored into a new private root and
+fresh process/logical broker database; existing receipts prevented repeat IO.
+Application lease expiry is explicit bounded lab/operator work. This is not a
+fresh-host/off-server restore, production periodic recovery or hosted acceptance.
+See CURRENT_OUTBOX_REHEARSAL.md; combined recovery remains a later package.
+
+Actual local gates: Python3.13.17 check/drift passed; 679 backend tests in318.699s
+passed (one existing platform skip), Ruff/OpenAPI and18 script tests in0.960s passed.
+Node24.19.0 locked install358/audit365 found zero vulnerabilities; lint/build1.77s
+passed and all47 generated paths/hashes match committed assets. The actual lab used
+Python3.12 and current pinned dependencies including Celery5.7.0. No runtime code,
+migration, production settings/dependencies, frontend assets or CI workflow changed.
+PR exact-head checks and merge evidence remain separate from local/lab validation.
+AJ48 remains open for combined recovery and approved durable host/service evidence.
+No production activation, normal sending, worker or scheduler is enabled.
+
+## Earlier implementation and deployment evidence
+
+# Verified private evidence release - 16 November 2026
+
+Production is now e3e8f746aa12f1f5c57c1413aa06f210bc33918f (PR122).
+All six checks passed on corrected release head 1c531e8 and on actual main e3e8f74;
+PR123 supplied the certificate cleanup race correction described below. The
+historical "production remains276f37a" checkpoints below predate this activation.
+
+Deployment evidence: both writer workflows were paused and drained, and web was
+disabled. Under that pause, all 46 existing table contents/structures, three search
+triggers and16 private file hashes matched the verified 16 November recovery snapshot.
+The 11:07 UTC snapshot's private off-server archive/member hashes and isolated restore
+had passed at 11:19:24 UTC; the archive SHA256 remains
+1cc93f41569c4e46818523e4d9a8b85addd74f9ace1a2fad794042740c2e8725.
+Only reviewed migration source and its independent path helper were staged before
+profiles.0008_certificate_evidence was applied. All 46 previous tables were preserved;
+the new evidence table was empty. Exactly one migration, one content type and four
+permission catalogue rows were added, with no user/group/staff grants. SQLite
+integrity, foreign keys, three search triggers and all 16 private hashes passed.
+Reviewed source then fast-forwarded to e3e8f74 with a clean production checkout.
+
+At 14:40 UTC, production check, migration drift, empty migration plan and all 33 pinned
+runtime package versions passed. Existing owner jobs/application/CV reads returned
+200; an existing private CV download matched its immutable approval hash and retained
+no-store. Anonymous certificate access returned 401, owner certificate access 404
+while disabled, and owner saved searches 403 while disabled. The evidence table,
+dormant queue and delivery-attempt delta remained zero. All 11 queue, scanning,
+certificate, sending, saved-search, posting and publication gates stayed False;
+freshness stayed True. No document upload, provider handoff or access grant occurred.
+
+The web app was re-enabled and explicitly reloaded; ingest 377395490 and sweep 377395493
+were restored and independently read back active. External verification completed
+14:42:09 UTC: HTTPS health 200, HSTS 604800, four anonymous private routes 401 (including
+the new certificate route), and all 47 live HTML/assets matched reviewed build bytes.
+Native dashboard expiry was observed as 16 December 2026; no renewal was performed.
+These direct owner view checks do not establish a new browser login or inbox pilot.
+
+At 14:40 UTC, conservative account usage 459075584 of 536870912 bytes left 77795328;
+next measured standard recovery/reserve plan required 74694854, leaving 3100474.
+Capacity remains tight. The previously approved three duplicate raw backup files
+were removed once; their recovery ZIP and all off-server copies remain. No further
+pruning policy or deletion authority is assumed. Source-only rollback is 276f37a;
+retain the additive schema, current data/private files, freshness and disabled gates.
+
+All 16 live acceptance stories remain open. Scanner host/signatures, private storage,
+durable worker, normal delivery acceptance, genuine employer/reviewer/candidate
+participants, analytics consent and commercial/payment decisions remain separate
+requirements. This deployment establishes code readiness, not completed MVP2.
+
+Deployment receipt package validation: local Python3.13.17 check/drift passed;
+679 full backend tests passed in315.650s (one existing platform skip), Ruff/OpenAPI
+and16 script tests passed. Node24.19.0 locked install358/audit365 reported zero
+vulnerabilities; lint and build1.69s passed, with all47 paths/hashes matching the
+committed build. Only operational documentation changed in this receipt package;
+no runtime source, schema, assets, CI workflow or feature activation changed.
+Jira deployment comments10261-10264 on AJ52/AJ79/AJ48/AJ47 record the verified
+release separately from unfinished live acceptance. Exact-head receipt PR checks
+must pass before merge; a later documentation merge does not establish a new
+production runtime revision.
+
+## Historical implementation and deployment checkpoints
+
+# Certificate cleanup race correction - 16 November 2026
+
+Release PR122 on18b1688 was held, not merged: Python3.14 failed the concurrent
+last-slot assertion (six files, five allowed); matrix fail-fast cancelled3.12.
+Logs from run43856144236/job133260773038 confirmed the exact assertion.
+The cause was a contested cleanup verification read after an upload failed before
+any pointer commit. Branch codex/mvp2-certificate-cleanup starts at reviewed main
+and incorporates checked MVP2. It now cleans proven pre-commit rollback files
+without another database read, while retaining referenced/unknown-commit bytes.
+No quota assertion was weakened, provider retried or CI workflow changed.
+
+Actual validation:25 focused tests in3.604s passed;25 independent last-slot races
+in2.849s passed with five records/five files each. Final full suite679 tests in
+296.591s passed (one existing platform skip), plus check/drift/Ruff/OpenAPI.
+Node24.19.0 locked install358 packages/audit365 with zero findings, lint and
+build2.41s passed; all47 committed build paths/hashes match.
+
+Production remains276f37a. Fresh paused-writer16November snapshot
+backup-20261116T110743983803Z-db23b845 preserved46 tables, three triggers and
+16 files/335905bytes; independent private off-server ZIP/member hashes and isolated
+restore passed, including every restored file hash/integrity/FK checks. Receipt
+verified11:19:24UTC. Web was manually paused/restored after automatic review
+rejected uncertain UI focus; both workflows were restored and HTTPS200/HSTS604800
+independently passed afterward. No migration or activation has occurred yet.
+Current corrected-feature/release checks, fresh capacity and paused consistency
+comparison remain required. No further backup deletion authority is assumed.
+
+## Earlier queue, scanner and runtime evidence
+
+# Queue account privacy package - 16 November 2026
+
+Private evidence/scanner PR120 passed all six exact-head checks on4e356e1 and
+merged into MVP2 as fee2fe81be17ac63620c60a9695a5a41ef1afd24. Production remains
+276f37a until a separately checked release, consistent recovery and activation.
+
+Branch codex/mvp2-queue-privacy began at reviewed main276f37a and incorporates
+that checked MVP2 package. Reconciliation found a concrete export/erasure gap for
+the new dormant outbox. Owned task metadata is now exported without internal
+lease/dedupe tokens; inconsistent ownership blocks privacy operations, and all
+nonterminal task states require reconciliation before verified account erasure.
+Terminal pseudonymous settlement survives with existing SET_NULL relations.
+No migration, queue activation, worker, task dispatch or real erasure occurred.
+
+Actual gates: six focused tests/0.870s passed; combined full backend677 tests in
+300.991s passed (one existing platform skip), plus check, drift, Ruff and reviewed
+OpenAPI byte consistency. Helper suite16 tests/0.892s passed. Node24.19.0 locked
+cache installation358 packages/audit365 with zero findings, lint and build2.75s
+passed; all47 committed frontend asset paths/hashes match. No frontend change.
+Queue feature CI/merge and production activation remain pending; local tests are
+not deployment evidence. Both new scanner/evidence and existing operational gates
+stay off until their real prerequisites pass. All16 non-Epic stories retain
+external acceptance; see MVP2_BACKEND_ACCEPTANCE_2026-11-16.md.
+
+## Prior private evidence and production checkpoints
+
+# Private evidence/scanner backend package - 16 November 2026
+
+Branch codex/mvp2-private-evidence starts at reviewed main/runtime 276f37a.
+Focused port of archive 974dc6d adds profiles0008 after 0007, owner-only private
+quarantine/evidence routes, exact hash/revision/quota/scan claims, export/erasure/
+relocation inclusion and aggregate readiness. Both new gates default false; no
+service, worker, real document, normal send or publication activation occurred.
+Migration helper is staged independently before activating new model callers.
+Commit-uncertainty cleanup preserves potentially referenced new bytes.
+
+Actual local gates (Python3.13.17): check, migration drift, Ruff and OpenAPI
+generation/byte consistency passed. Final full suite: 671 tests in 305.896s,
+OK with one existing platform skip. An earlier sandbox run failed three existing
+Windows hardlink tests (WinError5); outside-sandbox run passed 670 tests/306.534s
+before the last correction, followed by the final 671-test pass. Focused tests
+covered owner isolation, quotas/races, stalled/stale scan claims, expiry/integrity,
+verified synthetic export/erasure, uncertain replacement and old table/three-trigger/
+private-byte migration preservation. Helper suite:16 tests/0.977s passed.
+Node24.19.0 locked npm ci (358 packages), lint and build (2.70s) passed; all47
+generated paths/hashes exactly match committed frontend_build; no assets changed.
+Pinned ClamAV1.5.4 real binary rehearsal passed harmless custom-signature matched/
+unmatched and missing-DB cases. No vendor definitions/private files/network were
+used in that run; real ClamD host/signatures/resource acceptance remains missing.
+Docker startup was initially rejected by automatic review; Michael specifically
+approved it and the normal approved startup succeeded. Existing containers stayed
+stopped and all Docker lesson resources were preserved.
+
+Read-only PythonAnywhere audit plus scoped generated-cache cleanup reclaimed
+12480512 allocated bytes (449 files/11173574 content bytes), leaving445431808
+account-used bytes. Source276f37a/status, all backup/private-media size+mtime
+inventories and installed pip remained unchanged. No backups/user work were removed.
+Expiry independently observed30November2026. See HOSTING_MIGRATION_PLAN_2026-11-16.md
+for current official pricing, availability limits and staged migration proposal;
+no provisioning/purchase/terms/data migration was performed. Participants remain
+not yet available, as Michael confirmed today.
+
+CI/merge and deployment are pending for this package and are NOT established by
+these local results. All16 stories retain their actual external acceptance gates.
+See PRIVATE_CERTIFICATE_EVIDENCE.md for operations, activation prerequisites and
+source-only rollback preserving schema/data/files/receipts and erasure safety.
+
+## Earlier deployment and implementation evidence
+
+# Verified delivery reliability release - 16 November closeout
+
+Current verified runtime is 276f37ae05285c7fbe978994f6bf521add99d5fe (PR113),
+activated and externally verified on 15 November at 20:59:55 UTC. All six feature,
+release-head and merged-main checks passed. Only additive jobs0022 applied before
+activation. All 45 old tables/rows, three search triggers and 16 private files were
+preserved; the queue table is empty, with expected metadata additions only.
+Fresh private off-server recovery and isolated restoration completed. Only the
+five exact approved server copies were removed; all off-server copies remain.
+Final reserve: 3,223,354 bytes beyond the full recovery/transfer/16 MiB plan.
+Owner-private/CV-byte checks, health/HSTS, all 47 assets and three anonymous 401
+checks passed. Web and both writer workflows are restored. Queue, normal sending,
+posting and publication remain disabled; genuine acceptance gates remain open.
+See reports/MVP2_DELIVERY_RELEASE_2026-11-15.md for actual validation, source,
+migration, recovery, cleanup, verification corrections and rollback evidence.
+Documentation-only follow-up merges do not establish a newer activated runtime.
+
+# Queue reconciliation follow-up � 15 November 2026
+
+Final review found an existing saved-search window's definite failure could be
+mislabelled succeeded once no unsent rows remained. The worker now reconciles
+that failure as dead before collecting/sending. Regression confirms no repeated
+handoff. Actual retained verification:17queue tests5.831s; full637tests265.345s
+(one existing platform skip), check/drift/Ruff passed. Frontend source/build is
+unchanged from the verified Node24.19 locked ci/lint/build47-file comparison.
+PR112 must pass all six checks on this corrected head before merge. No production
+activation, normal send, queue worker or new recovery snapshot is claimed here.
+
+# Dormant delivery queue implementation � 14 November 2026
+
+codex/mvp2-dormant-queue includes checked PR111 merge88080fc. Focused archived
+queue/outbox code was reconciled against current adapters; matching/sweep/public
+HTTP producer hooks were excluded. New additive jobs0022 follows0021, never the
+conflicting archived0018. Saved-search tasks bind revision and exact due window;
+publisher timeout cannot overwrite a fast worker settlement. Default queue flag
+False; no scheduler, worker, normal sending or infrastructure activation.
+
+Initial targeted run exposed two fixture assumptions (historical generated_cv
+field; another legitimately past-due search window). Corrected fixtures passed
+24tests7.543s. The final full suite, including fast-worker and registered-disabled
+handler regressions, passed636tests294.056s(one existing platform skip). Check,
+migration drift and Ruff passed. Node24.19 locked npmci358/audit0, lint/build1.82s
+passed;47 regenerated files exactly match committed assets. Populated migration
+rehearsal preserved all old tables/rows, relationships, private document bytes and
+all3search triggers. No production migration or activation is inferred yet.
+
+PR111 exact38da502 passed all6checks and mergedMVP2 as88080fc. Queue package CI,
+checked release and production outcomes remain separate. Read-only production
+capacity16:49:57UTC:461877248used including1MiBmargin,74993664available,
+73941075required for full next snapshot+transfer+16MiBreserve,1052589remaining;
+actualsourceef1c102 and queued environment flagdisabled. Recheck while paused and
+after staging; no backup deletion authorized or performed. AJ17/26/43/48 remain
+open for real normal-path/hosted acceptance.
+
+# Delivery reliability implementation � 14 November 2026
+
+Feature branch codex/mvp2-delivery-progress starts from reviewed main ef1c102 and
+includes checked MVP2 receipt95ee729. Signed keyset continuation fixes bounded
+match/search batches that repeatedly examined the same ineligible rows. Search
+cursors bind UUID/revision; initial upper IDs defer new inserts to a fresh pass.
+The current delivery/ledger guards and existing list-returning callers remain.
+No migration, API, scheduler, ingestion or production flag change.
+
+Actual focused21tests passed3.008s, including original adapter tests and new
+progress/deletion/scope/shape/limit cases. Ruff and check/drift passed. Full backend
+gate passed618tests531.248s(one existing platform skip); the later added cursor
+shape test passed in the21-test focused run. No production activation is inferred. Node24.19
+locked npmci358/audit0, lint/build3.60s passed; all47 regenerated files match the
+committed build exactly. Full gate/CI/merge/release outcomes follow separately.
+
 # Jira roadmap execution
+
+## 14 November: vacancy-pilot readiness release verified live
+
+Exact runtime ef1c102ccf4f2d5c64353b7698a8fc4a7374b3e4 (PR109), all six release-head
+and all six merged-main checks passed. PR105/106/107/108 were individually checked
+and merged into MVP2. Safe aggregate readiness/current guides/private evidence
+template, default-off normal transports and decision-only hosting assessment are
+shipped. Initial PR108loginTBT251msfailure retained; product cache loading fixed,
+corrected Linux medians160/181ms and all unchanged budgets passed. No field claim.
+
+Today's completed consistent recovery/off-server copy/isolated16-media restore was
+independently reverified, then fresh paused comparisons proved all45tables/three
+triggers/16files/absent ledger unchanged before and after staging/smoke. This
+qualified snapshot reuse; no redundant new snapshot/download or deletion. No
+migrations/dependencies. Post-staging capacity passed461844480used/75026432available/
+73941075required,1085357beyond full next-backup plan. All33pins/private CVbytes and
+owner direct reads passed; disabled commands returned no changes. Fresh WSGI
+configuration reproduction preserves account_security/freshness and all eight
+closed gates. Web re-enabled/reloaded, both writer workflows independentlyactive.
+External14:45:04UTC health200/HSTS604800/all47exact files/three private anonymous401
+checks passed. Runtime indexc1a069b2ec992fbb5714a2a7a017e01b0337ac0fdd33df9b2dd53aa3e9a42448.
+
+Receipt local gates:611tests278.415s(one existing skip), check/drift, Node24.19
+locked npmci/lint/build1.60s and47-file exact comparison. After product fix177
+components28.21s and11Chromium journeys74.607s passed. No normal real send, manual
+ingestion, fake vacancy, staff grant or infrastructure provisioning.16stories
+still unfinished; actual participants/normal delivery/engine/host gates remain.
+See reports/MVP2_VACANCY_READINESS_DEPLOYMENT_2026-11-14.md for full evidence.
+Earlier checkpoints below remain historical; documentation-only follow-up merges
+do not change this activated runtime.
+
+
+## 14 November: public onboarding performance gate correction
+
+PR108 first1ed83ed passed five checks/11browser journeys but login TBT251ms failed
+the unchanged250msbudget (Linux43602973332). No metric rerun or relaxed gate.
+Public shell previously initialized the private cache. A signed-in lazy provider
+now keeps it off public first load, resets per session and clears/cancels old reads.
+JWT/interceptor/server permission behavior is unchanged. Bothlinters,177components
+28.21s, build2.61s and11real Chromium journeys74.607s passed after the fix. Actual
+network assertions verify deferred cache loading; account-isolation tests remain.
+Build47files/indexc1a069b2ec992fbb5714a2a7a017e01b0337ac0fdd33df9b2dd53aa3e9a42448,
+mainJS362.34kB versus395.30kB. Linux corrected-head checks/activation still pending.
+See reports/AJ86_PRIVATE_CACHE_LOADING_2026-11-14.md for retained failure/evidence.
+
+
+## 14 November: current public employer onboarding guide
+
+Branch codex/mvp2-employer-guide-current corrects the public guide's historical
+verification-availability claim: current mailbox verification, genuine pilot
+onboarding and independent organisation/vacancy review remain separate. The
+corresponding old owner-only claims in USER_GUIDE were corrected in checked PR107.
+PR107 final4a596a1 passed all six checks and mergedMVP2 as260521b. No participant,
+posting/publication, staff grant or normal sending is activated.
+
+Actual guide package gates: check/drift;611tests302.848s(one existing platform
+skip); Node24.19 locked npmci358/audit0, bothlinters,175components23.01s, build
+1.55s then formatting correction/rebuild2.42s. Prettier check passed after the
+initial changed-file warning. Real Chromium public mobile-viewport accessibility
+in both themes passed1journey14.265s with external requests blocked; this is not
+manual Android/iOS acceptance. Regenerated44files match dist exactly; removed only
+32obsolete tracked asset paths. Generated build is the package's last commit.
+Index SHA2561e62cc7d3949a8ab876e1c9fdde30d50c5add78ac9c9ec73bc174c6886a39b14.
+No schema/dependency/backend behavior change. RequiredCI/release/deployment pending.
+
+
+## 14 November: next-phase reviewed source integration
+
+PR105 passed all six checks and merged MVP2 as4eab005; PR106 passed all six
+checks on675e7a1 and merged as387a0bf. PR107 integrates that reviewed source;
+its only conflict was two progress headings, both retained. Backend/frontend
+source is byte-identical to reviewed PR106. Local full611tests297.040s and its
+all-six CI result remain valid source evidence; this merged head must pass its
+own required checks. Runtime remainsc88da83 until a separately checked release.
+
+
+## 14 November: scanner and hosting decision package
+
+Branch codex/mvp2-scanner-hosting-decision reviews archive974dc6d and current
+production capacity/expiry. docs/SCANNER_HOSTING_DECISION_2026-11-14.md compares
+free/current hosting, paid-host bridge and an EU VM/private-object candidate, with
+primary-source costs, quote limitations, private processing destinations, scanner
+freshness/legacy policy, actual-host tests and staged data-preserving cutover.
+No service selected/purchased/provisioned, no real file transfer or infrastructure
+change. Indexed Hetzner quote page returned404; its rate is indicative only.
+Archive queue0018 conflicts with current0018: later work needs a new additive
+migration, never wholesale reuse. No live scanner/storage/queue claim.
+
+Mandatory local gates on reviewed pilot-readiness baseline: check/drift;594tests
+311.032s(one existing platform skip); Node24.19 locked npmci358/audit0, lint/build
+1.70s and44-file regenerated committed-build comparison passed. No frontend bytes,
+schema, dependency or runtime configuration changed. RequiredCI/merge pending.
+
+## 14 November: focused normal delivery reconciliation
+
+PR73 is confirmed closed/unmerged at38bf953; only its three normal transports,
+commands/tests, default-off settings and dispatcher hooks were ported onto reviewed
+MVP2. Newer filters/ownership/migrations are preserved. No new migration, dependency,
+endpoint, scheduler, ingestion change or activation. original_source_readiness
+reports all three new switches separately. See docs/NORMAL_DELIVERY_READINESS.md.
+
+Local Ruff/check/drift passed;608tests270.573s(one existing skip) before integrating
+checked PR105; final combined611tests297.040s(one existing skip), plus30affected
+regressions4.701s passed. Original
+13adapter tests passed;17targeted tests2.864s after finding/fixing a programmatic
+batch-limit bypass and correcting a fixture county slug. Node24.19 locked npmci358/
+audit0, lint/build1.57s and44-file exact regenerated build comparison passed.
+No passing live-service claims: all normal sending/search switches stay disabled.
+Push/requiredCI/merge/deployment remain pending; actual results follow.
+
+
+## 14 November: genuine vacancy pilot readiness package
+
+Branch codex/mvp2-pilot-readiness extends the existing aggregate command with
+first1role/1employer inventory, safe general account-mail configuration status,
+current switches and explicit external evidence limitations. No endpoint, sending,
+tokens, receipts or writes. Fresh11:56UTC production inspection on c88da83 confirmed
+ACCOUNT_SECURITY_EMAIL_ENABLED=True, REAL_EMAIL_ENABLED=True, account_security
+mode and valid configuration; outside-employer inbox/onboarding remains unverified.
+Posting/public/saved-search/application-alert switches remainFalse; freshnessTrue.
+Capacity461045760used with margin/75825152available; next-plan remainder1884077.
+Dashboard expiry independently observed30November2026. Operating guides/template
+now separate first milestone, larger50/10target and8/10candidate pilot.
+
+Actual local gates: Ruff/check/migration drift passed;594tests294.024s(one existing
+platform skip), targeted13tests0.490s. Node24.19 locked npmci358/audit0, lint/build
+1.70s and44-file regenerated build comparison passed. Initial npmci sandboxEPERM
+was corrected by the authorized normal escalation; no gate was skipped. No frontend
+source/build byte changes and no migrations. Push/CI/merge and deployment pending.
+
+
+## 14 November: public validation performance release verified live
+
+Runtime c88da83070b2e491a3f2df2601a6efaaed08374f (PR103) passed all six release-head
+and merged-main checks. Fresh private off-server recovery and isolated16-file
+restore completed before staging. Michael approved exactly three duplicate raw
+files (28034360bytes) in backup-20261113T134617405732Z-46a6f54d; exact path/hash/size,
+ZIP members and before/after inventory verified only these were removed. Retained
+ZIP/all other entries/all off-server copies/newer snapshots remain. Capacity passed
+before and after staging, including the following backup/ZIP/16MiB reserve.
+
+No migrations or dependency installation. All45tables, three search triggers,
+16private files and safety flags matched recovery before and after staging.
+All33 pins and owner-only direct view/private CV-byte checks passed; anonymous
+access denied. Web re-enabled/reloaded and both writer workflows observed active.
+External health200, HSTS604800 and all44 exact live build hashes passed. No real
+send, personal mutation or fake vacancies. Lab TBT login/register110/101ms is not
+field-p75/pilot acceptance. AJ86 remains In Progress;16non-Epic items unfinished.
+Receipt package: check/drift and591backend tests288.705s(one existing skip), locked
+Node24.19 npm ci/lint/build2.13s and44-file committed build comparison passed.
+See reports/MVP2_PUBLIC_VALIDATION_DEPLOYMENT_2026-11-14.md for recovery, cleanup,
+capacity, activation and rollback evidence. Earlier checkpoints below are historical.
+
+
+## 14 November: public validation release merged; fresh restore complete
+
+PR101's integrated head29425a5 passed all six checks and merged into MVP2 as95198a6.
+Release PR103 passed all six exact-head checks and merged to main asc88da83070b2e491a3f2df2601a6efaaed08374f.
+All six merged-main checks passed. Actual activation remains pending; runtime is still9676fc4.
+Fresh database changes required a new consistent snapshot, not reuse of older data:
+backup-20261114T103614144596Z-cea25a60 completed under drained writer/web pause,
+then existing service/writers were restored and health200. Private off-server ZIP/
+manifest hashes, SQLite integrity and isolated16-file restoration all passed.
+
+Retained snapshot/ZIP leaves25178195bytes short of following-backup reserve. Only
+three older raw copies totaling28034360bytes in backup-20261113T134617405732Z-46a6f54d
+are proposed, with exact server/off-server hashes and matching same-folder retained
+ZIP independently verified. Earlier approval covered a different snapshot; the new
+specific approval is now recorded, but UI input contention blocked execution before any deletion. All off-server recovery and
+both newer server snapshots remain. See reports/MVP2_PUBLIC_VALIDATION_DEPLOYMENT_2026-11-14.md
+for actual recovery hashes, capacity, activation prerequisites and rollback.
+
+## 14 November: checked AJ86 public-form improvement merged into MVP2
+
+PR102 passed all six exact-head checks on b711ff7 and merged into MVP2 as
+b48d5e5b7dd32c0b64d71374735e590bfc4a34c6. Linux43516747325 measured login/register
+three-run TBT110/101ms, versus earlier242/251ms, and initial transfer474740/472854
+bytes versus498966/496063. LCP3958.58/3857.40ms, performance84/87, CLS0.09965/0.06225,
+zero trace retries: all unchanged lab budgets passed. These are lab observations,
+not field-p75 or consented-person acceptance. Prior PR101's251ms failure is retained.
+The evidence branch integrates reviewed MVP2 without discarding either progress
+history. Runtime remains9676fc4 until a separately checked release, fresh recovery
+and real activation; the44-file deferred-validation build is not yet deployed.
+
+
+## 14 November: discovery and private follow-up verified deployed
+
+Runtime is9676fc4c89b7aef04461c2ba0bbc9eed060ade45 (PR99), following all six
+exact release-head and merged-main checks. Michael approved only the three named
+old server snapshot files; exact checksums/size/path and before/after inventory
+verified27,006,264bytes removed, all other entries/off-server copies preserved.
+The following-backup capacity gate passed again before staging and after migrations.
+
+Under drained writer/web pause, current43-table data/3triggers/16 private files
+matched completed off-server recovery. Exact clean source was staged; system/drift/
+actual plan passed, with only jobs0019/0020/0021 pending, then all three applied.
+Original rows/permission assignments/triggers/files were preserved; inspected new
+model content types/permission definitions and sequence increments were explicitly
+accounted for. No access grant occurred. New fields null/new preference tables empty.
+
+Read-only owner jobs/CV draft/employer drafts/suggestions/dismissed/shortlist/
+application-list passed. Existing approved CV bytes matched, private/no-store and
+anonymous401; one existing application exposes nullable follow_up_at after reload.
+Saved searches were observedFalse before staging and remainFalse/403; historical
+True reports are not current evidence. Other safety/mail flags unchanged; all33
+production pins match. No personal preference write or mail was performed.
+
+Web re-enabled/reloaded; external health200/HSTS604800 and all42 exact frontend
+files passed. Both scheduled writers independently observed active again. Final
+measured next snapshot/ZIP capacity leaves14,487,499bytes beyond the16MiB reserve;
+retention remains report-only. No fresh unattended/scheduled-ingestion success is
+inferred. AJ84's bounded functionality is deployed; AJ83 still needs genuine current
+inventory and8/10 consented-person acceptance. Whole MVP2 is unfinished. Full receipt:
+reports/MVP2_DISCOVERY_RELEASE_2026-11-14.md. Later evidence-only merges do not imply
+a different activated runtime.
+
+The activation-evidence follow-up from reviewedMVP2/396913c passed actual local
+check/drift/full591tests289.769s (one existing platform skip); explicitNode24.19
+locked npmci/audit0/lint/build1.61s and exact42-file regenerated comparison passed.
+AJ84 is Done with the manual-date/no outbound-reminder scope recorded, original
+proposal retained and suggested5-point sizing clearly separated from a sprint
+estimate. The fresh query now returns16 unfinished non-Epic stories. Required
+evidence-PR CI remains a merge gate; no new runtime is inferred from documentation.
+
+## 14 November: AJ86 public validation performance follow-up in progress
+
+Production9676fc4 remains verified active; AJ84 is Done. PR101's later evidence-only
+browser job43514052814 passed11journeys but registration's valid three-run TBT
+median251ms exceeded250ms. The actual failure is retained; no metric retry or
+budget/CI relaxation. Isolated codex/mvp2-aj86-deferred-validation from reviewed
+MVP2/396913c defers the unchanged public auth validation module until explicit
+submit, with duplicate-submit protection, busy feedback, retained input and a
+fail-closed accessible download error. Tests/measurements/required checks remain
+pending; no new activation is claimed. See reports/AJ86_PUBLIC_VALIDATION_2026-11-14.md.
+Actual local gates subsequently passed: check/drift/full591backend tests261.992s
+(one platform skip);175components20.58s after correcting the new loader busy-state
+failure; five tooling tests2.787s, both linters, Node24.19 locked install/audit0/build
+1.47s and Ruff. Real Chromium registration/login/private CV/preparation/review passed
+10.398s, proving the validator is absent from initial route requests and loads on
+explicit submit. Safe44-file build synchronization passed. Required CI/Linux metrics
+remain pending; no performance budget is relaxed and runtime9676fc4 is unchanged.
+
+
+## 14 November: checked discovery release; activation awaits recovery capacity
+
+PR96/97/98 each passed all six required checks and merged into MVP2 as9db23ab,
+e31ef17 andc983bed. Release PR99 passed all six exact-head checks and merged to
+main as9676fc4c89b7aef04461c2ba0bbc9eed060ade45; all six merged-main checks also
+passed. Runtime remains93cf55e: no0019/0020/0021 production migration or activation
+has been claimed. The latest feature passed591backend tests/one platform skip,
+171components, five tooling tests and two actual browser journeys21.978s.
+
+Fresh consistent manual snapshot backup-20261113T211254131961Z-19b403ac completed
+under paused web/writers; web and both scheduled writers were restored immediately,
+and external health returned200. Private download checksums and an isolated
+database/all16-file restore passed. The following-backup quota plan then failed
+closed:62,316,544bytes available versus73,744,437required. A concrete one-time
+three-file old server snapshot cleanup is awaiting Michael's separate approval;
+the earlier two-archive approval is not reused. No additional deletion occurred.
+All old off-server raw files and recovery ZIP were independently rehashed.
+
+AJ83 remains In Progress for genuine inventory and the8/10 consented-person pilot;
+AJ84 remains In Progress pending actual verified activation. The pending17-story
+Jira query was reconciled, including archived certificate/backend rehearsal evidence
+and actual scanner/storage/participant/legal/commercial prerequisites. See
+reports/MVP2_DISCOVERY_RELEASE_2026-11-14.md for exact recovery hashes, capacity,
+migration order, unchanged live services and data-preserving rollback.
+
+## 13 November: AJ84 private shortlist/manual follow-up, local verified package
+
+Branch codex/mvp2-aj84-saved-jobs from checkedMVP2/PR97 mergee31ef17. Idempotent
+owner-only saved-role references retain dates, provenance and unverified/expired
+warnings without changing browse/preparation/alert eligibility. AJ50 personal
+stage/note/revision now optionally stores a manual follow-up date; explicit null
+clears, older-client omission preserves, and sending/uncertain receipts/approved
+documents remain independent. Private export and prepared-journal erasure include
+only owned data. Additive jobs.0021 preserves old rows/documents/search triggers.
+
+Actual full591 Django tests passed286.935s (one existing skip); final171 components
+passed27.34s; five tooling tests3.992s; Node24.19 locked install/both linters/build
+2.34s; check/drift/Ruff/strict schema and safe42-file synchronization passed.
+Initial schema annotation warning was corrected using the generator's media-type
+mapping, not suppressed. Focused14 API/schema/privacy tests9.540s and initial8 UI
+tests6.64s passed; two actual Chromium save/remove/focus/date/reload journeys passed
+21.978s with no provider call. No production action or new mail consent occurred.
+See reports/AJ84_SHORTLIST_FOLLOW_UP_2026-11-13.md. Exact-head CI, checked release,
+fresh private recovery/migrations and live verification remain pending; runtime93cf55e.
+
+## 13 November: AJ83 private suggestion choices, local verified package
+
+Branch codex/mvp2-aj83-candidate-choices from reviewedMVP2/PR96 merge9db23ab.
+Suggestions rank current roles with the same skill arithmetic, including low scores;
+owner-scoped reversible dismissal does not alter browsing, application progress,
+saved-search criteria, email preferences or sending. Strict optimistic revisions,
+private/no-store responses, explicit read-before-retry UI and owner export/erasure
+integration are covered. jobs.0020 adds only the unique owner/job preference table;
+disposable reverse preserves existing job/application values and search triggers.
+
+Actual full577 Django tests passed302.855s/one existing skip;166 components37.20s;
+five tooling tests4.359s; Node24.19 locked install/both linters/build2.40s;
+check/drift/Ruff/strict schema and safe39-file build synchronization passed.
+Expanded focused12 tests passed9.963s after fixing an erasure fixture that omitted
+required journal preparation. Browser first failed with saved searches off; fixture
+now enables them explicitly and waits for the destination heading, correcting a
+prior prefill coverage gap. Expanded Chromium journey passed17.041s, including
+dismissal/restore, retained normal browse access, actual prefill and accessibility.
+No guard or production flag was relaxed. See reports/AJ83_OWNER_CHOICES_2026-11-13.md.
+Source/build, required CI and release activation remain pending; genuine inventory
+and8/10 consented-person acceptance remain open. Production is still93cf55e.
+
+## 13 November: AJ83 normalized mobile filters, local verified package
+
+Branch codex/mvp2-aj83-discovery from reviewedMVP2, advanced toc6ae61e after checked
+PR95. Explicit employer county/work arrangement/experience facts now flow through
+independent review, serializers, URL/mobile filtering and identical owner saved
+search/window queries. Unknowns remain null;0 required years is explicit and kept
+when saving. No trait inference,70% browse/apply gate, consent or delivery change.
+jobs.0019 adds nine nullable fields; disposable forward/reverse preserves legacy
+jobs/drafts/searches and all three search triggers. No production migration yet.
+
+Actual check/drift/Ruff/schema passed;565 Django tests passed291.252s with one
+existing skip;164 components passed37.22s; five tooling tests4.207s; Node24.19
+locked npmci/lint/ESLint/build2.37s and safe39-file build synchronization passed.
+Initial local browser import failed for absent optional Playwright; pinned runner
+installed locally, then real employer/review/mobile-filter/accessibility/withdrawal
+journey passed12.581s with provider uncalled. Focused backend19/10 and UI16 checks
+also passed. Source/build commits, required CI and production activation pending.
+Dismissal and consented pilot acceptance remain open. See
+reports/AJ83_NORMALIZED_FILTERS_2026-11-13.md for exact evidence and rollback.
+
+## 13 November: MVP2 original-source package deployed
+
+AJ80's historical Jira housekeeping also completed:23 descriptive dated titles
+and23 Relates links, with independent readback confirming unchanged source
+comments/IDs/timestamps/counts and Done statuses. No entry was deleted, merged,
+bulk-transitioned or treated as new live acceptance. See
+docs/JIRA_HISTORY_RECONCILIATION.md for the exact preserved mapping.
+
+Reviewed main93cf55e5299e8eb5adab60da215b5fbe1e82d1b4 (PR94) is now the
+verified runtime, replacingd5f2f68. AJ87/PR91, AJ85/PR92 and AJ82/PR93 were
+independent feature branches merged intoMVP2 after six checks each; release94
+and the exact merged main also passed all six. Final application gates:555 Django
+tests/one existing skip,161 components, five tooling tests, both linters, locked
+Node24.19 install/build, schema and migration drift passed.
+
+Only the two specifically approved redundant server archives were removed;
+64,442,246 bytes reclaimed, raw snapshot and all off-server recovery copies retained.
+Fresh paused-writer snapshot backup-20261113T134617405732Z-46a6f54d completed.
+Its10,993,453-byte private download passed independent checksums, off-server copy
+and isolated database/16-file restore before migration0018/activation. All43 old
+tables, three search triggers and media bytes preserved after accounting for the
+two inspected SQLite migration/empty-table counter changes. No old data was restored.
+Next-backup plan passes with16MiB reserve and27,643,851 bytes beyond the plan.
+
+Web re-enabled/reloaded; both writer workflows restored. HTTPS health200/HSTS604800,
+all38 exact production assets and owner jobs/CV/employer/private-document reads
+passed; anonymous document401. No new production employer/job/email. Freshness true;
+posting/public jobs/application and alert email false; existing account mail true.
+Original source is deployed foundation with0 eligible roles/0 employers against
+50/10 targets, not completed AJ82 pilot acceptance or the complete MVP2 backlog.
+See reports/MVP2_ORIGINAL_SOURCE_DEPLOYMENT_2026-11-13.md for revisions, commands,
+failed initial preservation comparisons, recovery hashes, limitations and rollback.
 
 ## 24 October: application pipeline (AJ50 local)
 
@@ -1995,3 +2811,176 @@ or downgrade. No application logic,auth/cookie/CORS,ingestion,migrations or CI
 workflow change;no production deployment,flag change,live mail/charging or data
 mutation. Repository pins change toDjango6.1.3;production remains last verified6.1.2.
 See reports/DEPENDABOT_REVIEW_2026-11-11.md for explanations,root causes and rollback.
+
+## MVP2 implementation start — 11 November 2026
+
+Michael explicitly selected `MVP2` as the integration branch, superseding the
+proposal's main-only branch recommendation. Created from fetched reviewed
+`origin/main` at `a8f11fd728aeb0fbe4ff5d62027b7c64712f8a66` and published to
+`origin/MVP2`. Original main checkout and unrelated untracked work preserved.
+Feature branches start from reviewed MVP2; feature PRs target MVP2. Release to
+main remains a separate checked PR. No production deployment is implied.
+
+First slice of AJ83: `codex/mvp2-aj83-matching` adds private job-detail skill
+explanations, matched/missing labels, distinct no-job/no-profile-skills states and
+a link to the existing profile editor. It preserves score calculation, the 70%
+alert-only threshold, source/deadline labels and independent application eligibility.
+No schema migration, new source ingestion, telemetry or sending activation.
+
+Commands/results: explicit portable Node24.19.0; `npm ci --no-audit --no-fund
+--cache C:\dev\ajiri\.npm-cache` passed after incomplete offline caches failed.
+`npm run lint`, `npm run lint:eslint`, `npm run test -- --run` (159 tests/28 files),
+`npm run test:quality` (one helper) and `npm run build` (2.25s) passed. Prettier
+formatted the three touched frontend files. Ruff0.17.4 full backend/scripts passed.
+
+Local backend parity is UNVERIFIED: retained Python3.12 environments point to a
+missing base python.exe. Global Python3.13 lacks DRF. A fresh pinned virtualenv
+installation stalled downloading the cp313 lxml6.1.3 wheel, including a bounded
+retry. A supplementary Python3.13 run preloaded globally installed lxml6.0.2,
+yaml/jsonschema and used retained dependency libraries (Django6.1.3). Four new
+`jobs.test_match_explanation` tests passed in4.740s; reviewed OpenAPI regenerated
+successfully. `manage.py check`, `makemigrations --check --dry-run` and full suite
+were also started with that supplementary environment; full results and exact
+pinned CI remain pending at source commit. Do not call this a pinned local pass.
+The browser journey now checks a 33% explanation and preparation, with axe audit;
+browser/performance acceptance also requires CI. Generated frontend_build is
+committed separately after source as the last frontend-package commit.
+
+AJ83 is In Progress, not Done. Normalized location/remote/experience filters,
+preferences/dismissals and consented usability pilot remain. Genuine inventory,
+recovery-capacity and other MVP2 prerequisites remain separate open work. No
+production quota, backup, runtime or pilot result was established by this slice.
+Rollback: reviewed revert of source plus matching built assets; preserve data and
+freshness settings. PR/check evidence must be recorded before integration.
+
+### AJ83 verification receipt — supersedes pending checks above
+
+Feature source `aa4c82b` and last frontend-package build `b3b2801` were pushed in
+[PR88](https://github.com/michael-mathenge/ajiri/pull/88), base `MVP2`.
+All six exact-head checks passed in
+[CI43090219416](https://github.com/michael-mathenge/ajiri/actions/runs/43090219416):
+backend Python3.12/3.13/3.14, frontend, browser/performance and quality. This includes
+the new real-browser low-score explanation/preparation/axe regression and committed
+build consistency. No claim of manual phone review or consented pilot success.
+
+Fresh isolated Python3.13.17 runtime installation subsequently completed using the
+actual requirements.txt pins (Django6.1.3, lxml6.1.3). `python -m pip check`,
+`python manage.py check`, `python manage.py makemigrations --check --dry-run` and
+`python manage.py test --noinput` passed:533tests in218.504s, one existing skip.
+Full suite ran outside the filesystem sandbox to permit existing hard-link tests.
+This supersedes the earlier supplementary full-suite failure (one failure/six
+errors): three private-media tests hit sandbox WinError5 creating hard links and
+four subprocess checks lacked retained dependencies. That failed run remains
+historical failed evidence; it was not a passing pinned run. Local Python3.12 is
+still unavailable, with the pinned3.12 pass provided by CI.
+
+This receipt is a documentation-only follow-up package after the frontend source
+and final generated-build commits. Its corrected head must pass all six checks
+again before merge; the final merge/check receipt will also be retained on AJ83.
+Integration into MVP2 is distinct from a release to main or production. No source
+or data deployment, migration, provider send, pilot or production verification.
+
+### MVP2 first production activation — 13 November 2026
+
+PR88 merged into `MVP2` as `3e37c47`; release PR89 merged to main as
+`d5f2f6871276434569df10ffb153cb8591a9a7df`. All six exact merged-head checks passed
+in CI43094746515, including a successful rerun after the first browser job's
+artifact-upload service error (the test step had passed). Fresh pinned local full
+release suite: 533 tests/258.239s, one existing skip; earlier frontend gates and exact
+38-file committed-build comparison also passed.
+
+PythonAnywhere now runs that exact release, replacing `e682cac`. The previously
+unfinished private off-server download and isolated restore are complete. The
+11 November consistent snapshot still matched the production database and all
+16 private files under the fresh 13 November writer/web pause. Verified previous
+virtualenv recovery was retained. Exact source staging, offline pinned dependency
+installation, pip/system/drift checks and actual migration plan passed with no
+migrations. Database/media bytes, SQLite integrity/search triggers and feature
+flags were preserved; all 33 runtime pins match, including Django6.1.3.
+
+Web re-enable/reload completed. Post-reload public health200/HSTS604800 and all
+38 exact live frontend files passed. Read-only production authenticated view checks
+passed for jobs (empty), CV draft and existing private approved CV bytes; anonymous
+CV download401. No second active account or currently visible job existed for the
+additional cross-owner/live explanation journey. Ingest/sweep are restored active;
+Michael explicitly authorized one manual ingest after automatic review blocked
+its initial dispatch, and Ingest43425203368 succeeded. No mail/pilot acceptance
+is inferred. AJ83 and the wider MVP2 backlog remain unfinished.
+
+Full recovery hashes, commands, quota, limitations and data-preserving rollback:
+`reports/MVP2_DEPLOYMENT_2026-11-13.md`. This receipt is a documentation follow-up,
+not a new production runtime activation.
+
+## MVP2 security continuation — 13 November 2026
+
+Michael approved implementation/testing/push/checked merge/deployment of the pending
+MVP2 plan. AJ81 is reconciled Done: authenticated GitHub alert31 now reports fixed,
+fixed_at2026-11-11T11:39:39Z, and the previously reviewed dependency package is in
+the verified d5f2f68 production runtime. No manual advisory dismissal occurred.
+
+AJ87 branch `codex/mvp2-aj87-security` starts from reviewed MVP2 `cee43f4`. Exact
+minimatch11.0.5 overrides cover ESLint and config-array's development-only consumers;
+latest upstream ranges still select vulnerable10. Real lint glob regressions and
+existing helper:5tests passed. Node24.19 locked installation, Oxlint/ESLint,
+159components and build passed. Fresh complete npm audit returned0findings. All38
+regenerated frontend files match the unchanged committed build. Backend check/drift
+passed; corrected full suite passed533tests in276.838s (one existing skip).
+Required CI remains pending. An initial wrong-cwd invocation discovered0tests and
+is not full-suite acceptance.
+
+See `reports/AJ87_SECURITY_2026-11-13.md` for source/registry review, validation,
+temporary override removal and rollback. No newer production activation is claimed.
+
+### AJ85 recovery-capacity implementation — 13 November 2026
+
+`codex/mvp2-aj85-recovery` starts from reviewed MVP2 and incorporates reviewed AJ87
+merge00ce84f. Added a read-only account-quota peak planner for simultaneous private
+snapshot and transfer ZIP, compression/metadata allowance and16MiB reserve. It stats
+SQLite/journals/private files without opening SQLite or copying/pruning content.
+Default scope excludes new runtime archives; those need separate measured allowance
+and verification. Backup/restore/scheduler completion is never inferred from a plan.
+
+Eleven focused tests and pinned Ruff0.17.4 passed. System/drift and Node24.19 locked
+npmci/lint/build passed; all38 regenerated files match unchanged committed assets.
+Full backend suite passed544tests in258.304s (one existing skip). Required CI and
+fresh production quota evaluation remain pending.
+Existing16-file off-server recovery from the prior deployment remains completed
+evidence. Archived conflicting migration stacks remain reference-only. See
+`reports/AJ85_RECOVERY_READINESS_2026-11-13.md` for limitations and rollback.
+
+### AJ82 approved original-source direction — 13 November 2026
+
+Michael directed Ajiri to be its own original vacancy source. AJ82's description
+now preserves the historical multi-source proposal beneath superseding acceptance:
+genuine employer-submitted originals, independent review, canonical Ajiri identities,
+safe retry handling and source-readiness diagnostics. The three-external-feed target
+is superseded;50genuine roles/10employers remain pilot targets, not observed counts.
+
+`codex/mvp2-aj82-original-source` incorporates reviewed MVP2 `fbd8834` (AJ87 and AJ85
+both merged after all six checks). Nullable unique jobs.0018 submission IDs provide
+same-owner/exact-intent200replay,201new and409collision/changed intent; they never
+authorize publication. Legacy clients/rows retain compatibility. Original publisher
+metadata derives from employer provenance, with the official application destination
+kept separate. Existing authority/deadline/independent review/withdrawal gates remain.
+
+Focused original-source/migration11 and combined freshness24 passed; focused UI11,
+all161components,5quality helpers, Node24.19 locked install/lint/ESLint/build, pinned
+Ruff, system/drift and strict OpenAPI generation/comparison passed. Full backend
+passed555tests in261.722s (one existing skip). New lost-response browser regression,
+required CI and production activation are pending. See
+`reports/AJ82_ORIGINAL_SOURCE_2026-11-13.md` for actual results and the
+backup -> staging ->0018migration -> activation/data-preserving rollback order.
+
+
+## Security maintenance candidate -20November2026
+
+An upstream Vite advisory affects locked8.3.6 when its dev server is network-exposed,
+although npm audit returned zero findings. A focused security package pins8.3.8
+and Axios1.21.1 (existing follow-redirects1.16.2 was already patched). Node24.19
+locked install/lint/build1.23s and177components/30files passed;690backend tests
+in335.268s passed with one existing platform skip, plus check/drift/Ruff/OpenAPI,
+ESLint and five quality helpers. All33runtime pins had no published findings in
+PyPI version metadata; this is not a complete environment audit. See the dated
+MAINTENANCE_REVIEW_2026-11-20.md for exact applicability, recommendations and cleanup.
+Generated assets follow as the last frontend-package commit; require six exact-head
+checks and separate release checks. Production remains e3e8f74, unchanged.

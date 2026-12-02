@@ -111,6 +111,9 @@ class BrowserJourney(LiveServerTestCase):
         from datetime import timedelta
         JobPublication.objects.create(job=self.job, origin='rss', status='published',
             closes_at=timezone.now()+timedelta(days=2), confirmed_at=timezone.now())
+        from profiles.models import Skill
+        self.job.skills_required.add(*(Skill.objects.get_or_create(name=name)[0]
+            for name in ['Python', 'SQL', 'Java']))
 
     def test_register_cv_approve_prepare_review_never_sends(self):
         # Playwright's sync event loop lives in a worker: ORM stays on Django's
@@ -127,6 +130,62 @@ class BrowserJourney(LiveServerTestCase):
         self.assertEqual(DeliveryAttempt.objects.count(), 0)
         self.assertEqual(DeliveryDailyBudget.objects.count(), 0)
         self.assertEqual(mail.outbox, [])
+
+    @override_settings(CERTIFICATE_EVIDENCE_ENABLED=True)
+    def test_owner_manages_private_certificate_pdf_on_phone(self):
+        from uuid import uuid4
+        from accounts.models import User
+        from profiles.cv_validation import validate_content
+        from profiles.models import CertificateEvidence, CVWorkspace
+        from profiles.upload_fixtures import pdf_bytes
+        from rest_framework_simplejwt.tokens import RefreshToken
+
+        user = User.objects.create_user(email='certificate-browser@example.invalid')
+        certification_id = uuid4()
+        CVWorkspace.objects.create(profile=user.profile, content=validate_content({
+            'schema_version': 1,
+            'contact': {'name': 'Synthetic Applicant'},
+            'certifications': [{'id': str(certification_id), 'name': 'Example training',
+                                'issuer': 'Synthetic issuer'}],
+        }))
+        access = str(RefreshToken.for_user(user).access_token)
+        evidence_path = f'/api/profiles/me/certificates/{certification_id}/'
+        label = 'Example training (certification 1)'
+
+        def journey():
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch()
+                try:
+                    context = browser.new_context(viewport={'width': 390, 'height': 844})
+                    context.add_init_script('localStorage.setItem("access_token", '+json.dumps(access)+')')
+                    context.route('**/*', lambda route: route.continue_()
+                        if route.request.url.startswith(self.live_server_url+'/') else route.abort())
+                    page = context.new_page()
+                    page.goto(self.live_server_url+'/cv-builder')
+                    expect(page.get_by_role('heading', name='Private certificate evidence')).to_be_visible()
+                    file = {'name': 'fixture.pdf', 'mimeType': 'application/pdf', 'buffer': pdf_bytes()}
+                    page.get_by_label(f'Evidence PDF for {label}', exact=True).set_input_files(file)
+                    with page.expect_response(lambda response: response.url.endswith(evidence_path)) as uploaded:
+                        page.get_by_role('button', name=f'Upload PDF for {label}', exact=True).click()
+                    self.assertEqual(uploaded.value.status, 200)
+                    expect(page.get_by_text('Waiting for a malware scan.', exact=True)).to_be_visible()
+                    expect(page.get_by_role('button', name=f'Download PDF for {label}')).to_have_count(0)
+                    page.get_by_label(f'Replacement PDF for {label}', exact=True).set_input_files(file)
+                    with page.expect_response(lambda response: response.url.endswith(evidence_path)) as replaced:
+                        page.get_by_role('button', name=f'Replace PDF for {label}', exact=True).click()
+                    self.assertEqual(replaced.value.status, 200)
+                    self.assertNotEqual(uploaded.value.json()['id'], replaced.value.json()['id'])
+                    page.once('dialog', lambda dialog: dialog.accept())
+                    page.get_by_role('button', name=f'Remove PDF for {label}', exact=True).click()
+                    expect(page.get_by_text('Private PDF removed.', exact=True)).to_be_visible()
+                    self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+                finally:
+                    browser.close()
+
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            worker.submit(journey).result(timeout=90)
+        self.assertFalse(CertificateEvidence.objects.exists())
+        self.assertFalse(list(Path(self.private.name).rglob('*.pdf')))
 
     def test_navigation_fits_phone_tablet_and_wide_desktop(self):
         from accounts.models import User
@@ -233,7 +292,8 @@ class BrowserJourney(LiveServerTestCase):
         self.assertEqual(DeliveryAttempt.objects.count(), 0)
         self.assertEqual(DeliveryDailyBudget.objects.count(), 0)
 
-    @override_settings(JOB_FRESHNESS_ENFORCED=True, EMPLOYER_POSTING_ENABLED=True, PUBLIC_JOB_ORIGIN='https://example.invalid')
+    @override_settings(JOB_FRESHNESS_ENFORCED=True, EMPLOYER_POSTING_ENABLED=True,
+        SAVED_SEARCHES_ENABLED=True, PUBLIC_JOB_ORIGIN='https://example.invalid')
     def test_employer_submission_staff_review_and_withdrawal(self):
         from accounts.models import User
         from jobs.models import EmployerJobDraft
@@ -266,12 +326,31 @@ class BrowserJourney(LiveServerTestCase):
                 expect(page.get_by_text('Synthetic Browser Employer: pending',exact=True)).to_be_visible()
                 page.get_by_label('Job title',exact=True).fill('Synthetic reviewed opportunity')
                 page.get_by_label('Location (include country)',exact=True).fill('Nairobi, Kenya')
+                page.get_by_label('County',exact=True).select_option('nairobi-city')
+                page.get_by_label('Work arrangement',exact=True).select_option('remote')
+                page.get_by_label('Minimum required experience (years)',exact=True).fill('0')
                 page.get_by_label('Description',exact=True).fill('Synthetic detailed responsibilities and application requirements. '*8)
                 page.get_by_label('Official application URL',exact=True).fill('https://example.invalid/careers/browser')
                 from datetime import timedelta
                 page.get_by_label('Closing date and time (your local time)',exact=True).fill((timezone.now()+timedelta(days=2)).strftime('%Y-%m-%dT%H:%M'))
+                attempts = []
+                def lose_first_submission_response(route):
+                    if route.request.method == 'POST':
+                        attempts.append(route.request.post_data_json)
+                        if len(attempts) == 1:
+                            response = route.fetch()
+                            assert response.status == 201
+                            route.abort()
+                            return
+                    route.continue_()
+                employer.route('**/api/jobs/employers/drafts/', lose_first_submission_response)
+                page.get_by_role('button',name='Submit vacancy for review',exact=True).click()
+                expect(page.get_by_role('alert').first).to_be_visible()
+                expect(page.get_by_role('button',name='Submit vacancy for review',exact=True)).to_be_enabled()
                 page.get_by_role('button',name='Submit vacancy for review',exact=True).click()
                 expect(page.get_by_role('heading',name='Synthetic reviewed opportunity',exact=True)).to_be_visible()
+                assert len(attempts) == 2 and attempts[0]['submission_id'] == attempts[1]['submission_id']
+                employer.unroute('**/api/jobs/employers/drafts/', lose_first_submission_response)
                 staff, review = login('reviewer-browser@example.invalid','Synthetic-Reviewer-982!')
                 review.goto(self.live_server_url+'/employers/review')
                 organisation_form=review.locator('form').filter(has=review.get_by_role('heading',name='Synthetic Browser Employer',exact=True))
@@ -290,7 +369,43 @@ class BrowserJourney(LiveServerTestCase):
                 published_id = own_drafts.value.json()['results'][0]['job']
                 page.goto(self.live_server_url+f'/jobs/{published_id}')
                 expect(page.get_by_role('heading',name='Synthetic reviewed opportunity',exact=True)).to_be_visible()
+                expect(page.get_by_text('Source: Ajiri · original employer posting', exact=True)).to_be_visible()
+                page.get_by_role('button',name='Save job',exact=True).click()
+                expect(page.get_by_role('button',name='Remove saved job',exact=True)).to_be_visible()
+                page.goto(self.live_server_url+'/saved-jobs')
+                expect(page.get_by_role('heading',name='Saved jobs',exact=True)).to_be_visible()
+                expect(page.get_by_role('heading',name='Synthetic reviewed opportunity, Synthetic Browser Employer',exact=True)).to_be_visible()
+                page.get_by_role('button',name='Remove saved job: Synthetic reviewed opportunity',exact=True).click()
+                expect(page.get_by_text('No saved jobs yet. Open a job and choose Save job.',exact=True)).to_be_visible()
+                expect(page.get_by_role('heading',name='Saved jobs',exact=True)).to_be_focused()
+                page.goto(self.live_server_url+f'/jobs/{published_id}')
+                expect(page.get_by_text('County: Nairobi City · Work arrangement: Remote', exact=True)).to_be_visible()
+                expect(page.get_by_text('Minimum required experience: 0 years', exact=True)).to_be_visible()
                 expect(page.get_by_role('link',name='Open employer application page (opens in a new tab)',exact=True)).to_have_attribute('href','https://example.invalid/careers/browser')
+                page.goto(self.live_server_url+'/?county=nairobi-city&work_arrangement=remote&max_experience_years=0')
+                expect(page.get_by_role('heading',name='Synthetic reviewed opportunity',exact=True)).to_be_visible()
+                expect(page.get_by_label('County',exact=True)).not_to_be_visible()
+                page.get_by_role('button',name='More job filters',exact=True).click()
+                expect(page.get_by_label('County',exact=True)).to_have_value('nairobi-city')
+                expect(page.get_by_label('Maximum required experience (years)',exact=True)).to_have_value('0')
+                audit(self,page,'mobile-normalized-filters-light')
+                page.get_by_role('link',name='Save this search',exact=True).click()
+                expect(page.get_by_role('heading',name='Saved searches',exact=True)).to_be_visible()
+                expect(page.get_by_label('County',exact=True)).to_have_value('nairobi-city')
+                expect(page.get_by_label('Work arrangement',exact=True)).to_have_value('remote')
+                expect(page.get_by_label('Maximum required experience (years)',exact=True)).to_have_value('0')
+                page.goto(self.live_server_url+'/suggestions?county=nairobi-city&work_arrangement=remote&max_experience_years=0')
+                expect(page.get_by_role('heading',name='Synthetic reviewed opportunity',exact=True)).to_be_visible()
+                page.get_by_role('button',name='Dismiss suggestion: Synthetic reviewed opportunity',exact=True).click()
+                dismissed_region=page.get_by_role('region',name='Dismissed suggestions',exact=True)
+                expect(dismissed_region.get_by_role('button',name='Restore suggestion: Synthetic reviewed opportunity',exact=True)).to_be_visible()
+                expect(page.get_by_role('button',name='Dismiss suggestion: Synthetic reviewed opportunity',exact=True)).not_to_be_visible()
+                page.goto(self.live_server_url+f'/jobs/{published_id}')
+                expect(page.get_by_role('heading',name='Synthetic reviewed opportunity',exact=True)).to_be_visible()
+                page.goto(self.live_server_url+'/suggestions?county=nairobi-city&work_arrangement=remote&max_experience_years=0')
+                page.get_by_role('button',name='Restore suggestion: Synthetic reviewed opportunity',exact=True).click()
+                expect(page.get_by_role('button',name='Dismiss suggestion: Synthetic reviewed opportunity',exact=True)).to_be_visible()
+                audit(self,page,'mobile-owner-suggestions-light')
                 page.goto(self.live_server_url+'/employers')
                 expect(page.get_by_text('published',exact=False).first).to_be_visible()
                 audit(self,page,'employer-dashboard-light')
@@ -352,6 +467,7 @@ class BrowserJourney(LiveServerTestCase):
                 page.get_by_text('Track my progress', exact=True).click()
                 page.get_by_label('Your progress', exact=True).select_option('interview')
                 page.get_by_label('Private note (optional)', exact=True).fill('Synthetic personal report only')
+                page.get_by_label('Personal follow-up date (optional, your local time)',exact=True).fill('2027-02-03T10:15')
                 page.get_by_role('button', name='Save my update', exact=True).click()
                 expect(page.get_by_role('status')).to_contain_text('No application was sent')
                 expect(page.locator('p').filter(has_text='Interview (your report)')).to_be_visible()
@@ -360,6 +476,7 @@ class BrowserJourney(LiveServerTestCase):
                 page.get_by_text('Track my progress', exact=True).click()
                 expect(page.get_by_label('Your progress', exact=True)).to_have_value('interview')
                 expect(page.get_by_label('Private note (optional)', exact=True)).to_have_value('Synthetic personal report only')
+                expect(page.get_by_label('Personal follow-up date (optional, your local time)',exact=True)).to_have_value('2027-02-03T10:15')
                 browser.close()
 
         with patch('jobs.brevo_transport.BrevoTransport.send') as provider:
@@ -368,6 +485,7 @@ class BrowserJourney(LiveServerTestCase):
             provider.assert_not_called()
         application.refresh_from_db()
         self.assertEqual((application.progress_stage, application.progress_revision), ('interview', 1))
+        self.assertIsNotNone(application.follow_up_at)
         self.assertEqual(application.status, 'ready_for_review')
         self.assertIsNone(application.sent_at)
         self.assertFalse(DeliveryAttempt.objects.exists())
@@ -453,6 +571,12 @@ class BrowserJourney(LiveServerTestCase):
             context.route('**/*', lambda route: route.continue_()
                 if route.request.url.startswith(self.live_server_url + '/') else route.abort())
             page = context.new_page()
+            private_cache_requests = []
+            context.on('request', lambda request: private_cache_requests.append(True)
+                if '/assets/PrivateQueryProvider-' in request.url else None)
+            validation_requests = []
+            context.on('request', lambda request: validation_requests.append(True)
+                if '/assets/formSchemas-' in request.url else None)
             failures = []
             page.on('pageerror', lambda error: failures.append(str(error)))
             context.on('response', lambda response: failures.append('Server error response')
@@ -460,17 +584,21 @@ class BrowserJourney(LiveServerTestCase):
             page.goto(self.live_server_url + '/register')
             expect(page.get_by_role('button', name='Register', exact=True)).to_be_visible()
             audit(self, page, 'register-light')
+            self.assertEqual(validation_requests, [], 'Public first paint must not download form validation.')
             page.get_by_label('Full name', exact=True).fill('Synthetic Browser Applicant')
             page.get_by_label('Email', exact=True).fill('browser@example.invalid')
             page.get_by_label('Password', exact=True).fill('Synthetic!Forest-82-Clouds')
             page.locator('[name=privacy_consent]').check()
             page.get_by_role('button', name='Register', exact=True).click()
             expect(page.get_by_text('Account created. Log in to continue.')).to_be_visible()
+            self.assertTrue(validation_requests, 'Explicit registration must load and run the validator.')
+            self.assertEqual(private_cache_requests, [], 'Signed-out onboarding must not load the private cache.')
             audit(self, page, 'login-light')
             page.get_by_label('Email address', exact=True).fill('browser@example.invalid')
             page.get_by_label('Password', exact=True).fill('Synthetic!Forest-82-Clouds')
             page.get_by_role('button', name='Log in', exact=True).click()
             expect(page.get_by_role('heading', name='Find your next chapter.')).to_be_visible()
+            self.assertTrue(private_cache_requests, 'Signed-in reads must load the isolated private cache.')
             audit(self, page, 'jobs-light')
             page.goto(self.live_server_url + '/profile')
             page.get_by_label('Professional headline', exact=True).fill('Synthetic developer')
@@ -492,6 +620,10 @@ class BrowserJourney(LiveServerTestCase):
                 page.get_by_role('button', name='Download approved CV (revision 1)', exact=True).click()
             self.cv_bytes = Path(downloaded.value.path()).read_bytes()
             page.goto(self.live_server_url + f'/jobs/{self.job.pk}')
+            expect(page.get_by_role('heading', name='How your skills match', exact=True)).to_be_visible()
+            expect(page.get_by_text('Your profile lists 1 of the 3 skills listed for this role.', exact=True)).to_be_visible()
+            expect(page.get_by_role('link', name='Review and edit my profile skills')).to_have_attribute('href', '/profile')
+            audit(self, page, 'job-skill-match-light')
             prepare = page.get_by_role('button', name='Prepare application', exact=True)
             selection = page.get_by_label('Approved CV version', exact=True)
             # Current approved CV is displayed by default. Clearing it must

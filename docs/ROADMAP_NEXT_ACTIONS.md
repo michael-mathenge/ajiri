@@ -1,3 +1,79 @@
+# Current next actions - migration candidate and release prerequisites
+
+Production remains last verified e3e8f74 (16November); source merges do not establish
+activation. Storage PR126 and security PR128 merged into MVP2 after six exact-head
+checks. The PostgreSQL candidate has actual alternate-graph/data/search/private-file
+and fresh-container database restore evidence. PR127's earlier9ec204d browser run
+and its one rerun failed Lighthouse NO_NAVSTART; no budget or required check was
+bypassed. Integrate checked security source and require a new exact-head pass.
+
+PythonAnywhere/Ajiri HTTPS requests time out from this workstation; API credential
+setup is pending. No production web/writer was paused. Before activation, remeasure
+capacity and verify a fresh consistent private recovery/off-server/isolated restore;
+no new deletion authority exists. Combined fresh-resource database/object/worker/
+erasure evidence is still unfinished. Keep all operational feature gates disabled.
+See MAINTENANCE_REVIEW_2026-11-20.md for current security findings and API setup.
+
+## Earlier runtime checkpoint (retained)
+
+# Current next actions - private scanner and evidence backend
+
+Verified runtime is e3e8f74 (release PR122), activated 16 November 2026.
+The private certificate/scanner backend and queue privacy guards are deployed;
+profiles.0008 applied with existing data/files preserved. All 11 feature gates
+remain disabled. HTTPS, exact 47 assets, private access and restored writers passed;
+see JIRA_ROADMAP_PROGRESS.md for the current deployment receipt. Dashboard expiry
+is 16 December 2026; the next recovery/reserve plan leaves 3100474 bytes headroom.
+See PRIVATE_CERTIFICATE_EVIDENCE.md and HOSTING_MIGRATION_PLAN_2026-11-16.md.
+Michael confirmed on 16 November that genuine pilot participants are not yet
+available. Keep publication, normal sending, saved searches, queue and the new
+certificate/scanner gates off pending their independent operational acceptance.
+The 16 stories remain open where live evidence, services or commercial decisions
+are missing. No backup retention/deletion policy or service purchase is implied.
+
+## Historical delivery reliability phase
+
+# Current next actions — delivery reliability
+
+Verified production baseline is ef1c102 (release PR109), with documentation receipt
+PR110 merged into MVP2. This phase adds bounded manual alert continuation and the
+dormant delivery outbox/recovery integration; implementation is not activation.
+Keep queue, posting/publication and normal sending off; retain freshness on.
+See NORMAL_DELIVERY_READINESS.md and DORMANT_DELIVERY_QUEUE.md for procedures.
+Recheck live capacity and private off-server restoration before each release;
+last activation left1085357bytes beyond its complete recovery/reserve plan.
+No further deletion authority is assumed. Hosting expiry last observed30November2026.
+First live milestone remains one genuine employer/one independently reviewed role;
+participants, normal inbox acceptance and hosted infrastructure remain external gates.
+
+## Historical phase checkpoint — 14 November 2026
+
+# Current next actions — 14 November 2026
+
+Runtime c88da83 is verified deployed; receipt PR104 merged into MVP2. The current
+phase is vacancy-pilot readiness, independent engineering, then scanner/hosting
+**decision package only**. Historical instructions below are retained as dated
+evidence and do not supersede the current user authorization or release ledger.
+
+- First live milestone:1genuine employer/1independently reviewed eligible vacancy;
+  larger targets remain50roles/10employers. Currently0/0; no participants confirmed.
+- Account-security mail is enabled in account_security mode and configuration
+  validates. Genuine outside-employer onboarding remains unverified; do not rebuild
+  the adapter or describe it as owner-only configuration.
+- Posting, public vacancies, saved searches and application/alert sending remain off;
+  freshness stays on. Reuse existing implementation and archived stage2 evidence.
+- Follow EMPLOYER_REVIEW_PLAN.md and the blank private PILOT_EVIDENCE_TEMPLATE.md.
+  Complete independent engineering while participant/service gates remain blocked.
+- Recheck capacity before every release: the11:56UTC read-only measurement left
+  1884077bytes beyond the next snapshot/ZIP/16MiBreserve plan. No new deletion is
+  authorised. Dashboard expiry was independently rechecked as30November2026.
+- AJ52/79/47/48: assess scanner/private storage/PostgreSQL/durable workers without
+  provisioning, purchasing or transmitting real files. Payments/analytics stay out.
+  See [the decision package](SCANNER_HOSTING_DECISION_2026-11-14.md) and
+  [normal delivery reconciliation](NORMAL_DELIVERY_READINESS.md).
+
+## Historical action entry point
+
 # Pending work â€” 11 November 2026
 
 This is the current action entry point. Completed evidence belongs in
