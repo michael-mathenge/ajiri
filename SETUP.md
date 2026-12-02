@@ -98,17 +98,14 @@ Open `C:\dev\ajiri` (the repository root, not `ajiri-backend`) as the project.
   keep it in step with `CLAUDE.md` when rules change.
 
 PyCharm cannot deploy straight to PythonAnywhere: the free tier has no SSH, SFTP or
-remote interpreter, so do not configure PyCharm Deployment. Deploy through GitHub:
+remote interpreter, so do not configure PyCharm Deployment. Releases go through GitHub
+and the PythonAnywhere website, and the [release checklist](docs/DEPLOYMENT_CHECKLIST.md)
+is the only deployment procedure. In outline:
 
 1. **[PyCharm]** Commit on a feature branch, push, open a PR and merge it into `main`
-   once CI passes.
-2. **[PythonAnywhere Bash console]** Follow the
-   [deployment checklist](docs/DEPLOYMENT_CHECKLIST.md) (backup first), then:
-   ```bash
-   cd ~/ajiri && git pull
-   cd ajiri-backend
-   pip install -r requirements-prod.txt   # only if requirements changed
-   python manage.py migrate
-   python manage.py collectstatic --noinput
-   ```
-3. **[Web]** Click **Reload** on the PythonAnywhere Web tab and check the site.
+   once all required checks pass. Merging does not deploy anything.
+2. **[PythonAnywhere]** Follow the checklist in order: preflight, pause writers, take
+   and verify a backup, stage the exact reviewed commit with
+   `git switch --detach FULL_REVIEWED_SHA` (not `git pull`, which can deploy a commit
+   nobody reviewed), review migrations, then reload and verify.
+3. Record the evidence the checklist asks for.

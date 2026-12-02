@@ -22,9 +22,11 @@ One Git repository (github.com/michael-mathenge/ajiri):
 
 - There is no SSH, SFTP or remote interpreter on the free tier, so PyCharm cannot deploy
   or run code on the server directly. Do not suggest PyCharm "Deployment" or SSH setups.
-- Deploying means: merge a PR into `main` on GitHub, then in a PythonAnywhere Bash console
-  `git pull`, install requirements if changed, `migrate`, `collectstatic`, and Reload on
-  the Web tab. Follow `docs/DEPLOYMENT_CHECKLIST.md` (backup first).
+- Merging to `main` does not deploy. Releases follow `docs/DEPLOYMENT_CHECKLIST.md`
+  exactly: preflight, pause writers, verified backup, stage the exact reviewed commit with
+  `git switch --detach FULL_REVIEWED_SHA` (never `git pull`), review migrations, then
+  reload and verify. Michael runs these steps himself on PythonAnywhere; Copilot can
+  prepare commands and checklists but cannot reach the server.
 - GitHub Actions push jobs into production via `POST /api/jobs/ingest/` and
   `/api/jobs/sweep/` with the `X-Ingest-Key` header, because the free tier cannot reach
   most external sites.
@@ -46,7 +48,9 @@ One Git repository (github.com/michael-mathenge/ajiri):
 
 ## Before every commit
 
-From `ajiri-backend`: `python manage.py check` and `python manage.py test`.
+Confirm the branch with `git branch --show-current`. From `ajiri-backend`:
+`python manage.py check`, `python manage.py makemigrations --check --dry-run` and
+`python manage.py test` (full commands with safe local settings are in SETUP.md section 3).
 If the frontend changed, from `ajiri-frontend`: `npm run lint`, then run
 `ajiri-backend\scripts\build_frontend.ps1` and commit the refreshed `frontend_build/`.
 Everything must pass. Never claim a check passed without running it.
