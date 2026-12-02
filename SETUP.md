@@ -80,3 +80,35 @@ and additive schema; never routinely overwrite writes with an old database.
 
 See [concepts](ajiri-backend/docs/CONCEPTS.md) for explanations and the Jira backlog
 for scope. No secrets belong in Git or public VITE variables.
+
+## 5. Working in PyCharm with GitHub Copilot
+
+Open `C:\dev\ajiri` (the repository root, not `ajiri-backend`) as the project.
+`.idea/` is gitignored, so these settings are per machine:
+
+- **Interpreter:** Settings -> Python Interpreter -> Add -> Existing ->
+  `C:\dev\ajiri\ajiri-backend\.venv\Scripts\python.exe`. Mark `ajiri-backend` as a
+  Sources Root so imports resolve.
+- **Django support:** Settings -> Languages & Frameworks -> Django: root
+  `ajiri-backend`, settings `config/settings.py`, manage script `ajiri-backend/manage.py`.
+- **Tests:** use the Django tests run configuration, or the PyCharm terminal
+  (PowerShell) with the section 3 commands.
+- **Copilot:** install the GitHub Copilot plugin and sign in. Copilot Chat reads
+  [.github/copilot-instructions.md](.github/copilot-instructions.md) automatically;
+  keep it in step with `CLAUDE.md` when rules change.
+
+PyCharm cannot deploy straight to PythonAnywhere: the free tier has no SSH, SFTP or
+remote interpreter, so do not configure PyCharm Deployment. Deploy through GitHub:
+
+1. **[PyCharm]** Commit on a feature branch, push, open a PR and merge it into `main`
+   once CI passes.
+2. **[PythonAnywhere Bash console]** Follow the
+   [deployment checklist](docs/DEPLOYMENT_CHECKLIST.md) (backup first), then:
+   ```bash
+   cd ~/ajiri && git pull
+   cd ajiri-backend
+   pip install -r requirements-prod.txt   # only if requirements changed
+   python manage.py migrate
+   python manage.py collectstatic --noinput
+   ```
+3. **[Web]** Click **Reload** on the PythonAnywhere Web tab and check the site.
