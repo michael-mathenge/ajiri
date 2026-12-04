@@ -137,7 +137,11 @@ def parse_completion(transcript, start_marker, end_marker):
     """Return command output and exit status once the unique completion marker is visible."""
     start = transcript.find(start_marker)
     match = re.search(re.escape(end_marker) + r"[ \t]+exit=(-?\d+)", transcript)
-    if start < 0 or match is None or match.start() < start:
+    if match is None:
+        return None
+    if start < 0:
+        return None, int(match.group(1))
+    if match.start() < start:
         return None
     output = transcript[start + len(start_marker):match.start()].lstrip("\r\n")
     return output, int(match.group(1))
@@ -222,9 +226,12 @@ def run_command(token, username, host, console_id, command, timeout, approval):
         completed = parse_completion(transcript, start_marker, end_marker)
         if completed is not None:
             command_output, exit_code = completed
-            print(redact(command_output, token), end="")
-            if command_output and not command_output.endswith("\n"):
-                print()
+            if command_output is None:
+                print("(output truncated)")
+            else:
+                print(redact(command_output, token), end="")
+                if command_output and not command_output.endswith("\n"):
+                    print()
             print(f"exit code: {exit_code}")
             return exit_code
 

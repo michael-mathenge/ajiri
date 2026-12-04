@@ -6,6 +6,8 @@ from types import SimpleNamespace
 import unittest
 import urllib.error
 import urllib.request
+from contextlib import redirect_stdout
+from io import StringIO
 from unittest.mock import MagicMock, patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / "pa_console.py"
@@ -30,6 +32,33 @@ class ConsoleHelperTests(unittest.TestCase):
         self.assertIsNone(MODULE.parse_completion(
             "__START__\noutput\n__DONE__ exit=no", "__START__", "__DONE__"
         ))
+
+    def test_completion_without_visible_start_marker_reports_truncated_output(self):
+        self.assertEqual(
+            MODULE.parse_completion("recent output\n__DONE__ exit=4", "__START__", "__DONE__"),
+            (None, 4),
+        )
+
+    def test_run_reports_completion_when_start_marker_scrolled_out(self):
+        token = "test-token"
+        start_marker, end_marker, _ = MODULE.build_command_input("true", "unique")
+        responses = [
+            (200, {"output": ""}),
+            (200, {}),
+            (200, {"output": f"recent output\n{end_marker} exit=4"}),
+        ]
+        output = StringIO()
+        with (
+            patch.object(MODULE, "api_request", side_effect=responses),
+            patch.object(MODULE.uuid, "uuid4", return_value=SimpleNamespace(hex="unique")),
+            patch.object(MODULE.time, "sleep"),
+            redirect_stdout(output),
+        ):
+            result = MODULE.run_command(token, "user", MODULE.DEFAULT_HOST, "123",
+                                        "true", 10, False)
+
+        self.assertEqual(result, 4)
+        self.assertEqual(output.getvalue(), "(output truncated)\nexit code: 4\n")
 
     def test_shell_input_does_not_echo_literal_markers(self):
         start, end, command = MODULE.build_command_input("printf hello", "unique")
