@@ -320,6 +320,14 @@ forgetting to configure a server fails loudly, not silently. Locally, put
 `DEBUG=True` in `.env`. The old hard-coded key is in git history, so treat it
 as public and never use it for anything real.
 
+## pythonanywhere-console-api
+PythonAnywhere's console API can send input to an existing Bash console and read its
+recent output; the free plan has no SSH. The local `scripts/pa_console.py` helper reads
+its API token without displaying it, and on Windows can use the current user's registry
+environment values when an IDE process does not yet have them. Its console listing exposes
+only the console ID, executable and name. The API returns only a short rolling output
+buffer, so long-running commands are polled slowly and should limit or save their output.
+
 ## secure-cookies
 A cookie flagged `Secure` is only sent over HTTPS. Local development runs on
 plain HTTP, so the refresh cookie used `secure=False`; on a real HTTPS site
