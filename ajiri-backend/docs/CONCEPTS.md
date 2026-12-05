@@ -320,6 +320,14 @@ forgetting to configure a server fails loudly, not silently. Locally, put
 `DEBUG=True` in `.env`. The old hard-coded key is in git history, so treat it
 as public and never use it for anything real.
 
+## pythonanywhere-console-api
+PythonAnywhere's console API can send input to an existing Bash console and read its
+recent output; the free plan has no SSH. The local `scripts/pa_console.py` helper reads
+its API token without displaying it, and on Windows can use the current user's registry
+environment values when an IDE process does not yet have them. Its console listing exposes
+only the console ID, executable and name. The API returns only a short rolling output
+buffer, so long-running commands are polled slowly and should limit or save their output.
+
 ## secure-cookies
 A cookie flagged `Secure` is only sent over HTTPS. Local development runs on
 plain HTTP, so the refresh cookie used `secure=False`; on a real HTTPS site
@@ -1715,3 +1723,94 @@ Every worker reuses existing delivery receipts before new external IO. Reserved 
 unknown receipts require reconciliation, never an automatic provider retry. Operator
 commands inspect aggregate counts and explicitly publish/recover/reconcile bounded
 work. No producer, periodic schedule or hosted worker is activated by this code.
+
+
+## private-certificate-evidence
+
+Optional owner-only supporting PDF evidence lives separately from CV drafts and
+immutable approvals. Uploads are disabled by default. A saved certification UUID
+and exact workspace revision are required; replacements/removals also need the
+current evidence UUID and hash. A conditional workspace write serializes quotas
+(five active files, 20 MiB total, 5 MiB per PDF), including quarantine states.
+Fresh UUID paths contain no original names. Unscanned evidence cannot download.
+Explicit confirmed removal precedes removing a certification entry. Database
+rollback retains old bytes; committed replacement/removal cleans only that file.
+Exports, verified erasure inventories and private backups include evidence.
+Orphan audit is report-only. No qualification verification or employer sharing
+is implied. New routes remain inactive pending scanner and capacity acceptance.
+The CV builder offers evidence controls only for saved certifications and only
+when the owner evidence endpoint is available. The panel binds writes to the
+saved CV revision and the displayed evidence identity. It refreshes the list
+before any retry after an uncertain outcome. The server still checks the current
+scan verdict and file integrity on every private download.
+
+## local-malware-scanning
+
+The optional ClamD adapter transfers bounded bytes only over a Unix socket or
+loopback, after checking an explicitly reviewed engine/version and signature age.
+A single ten-second deadline bounds both connections; errors, malformed replies,
+limits, stale signatures and missing configuration fail closed without retries.
+The engine stays disabled until deployment limits, UTC and supported engine
+versions have been independently verified. A clean hash is not a qualification
+claim. Certificate scan claims settle only the same unchanged row and claim.
+Legacy uploaded CVs receive no assumed clean status: enabling scanning checks
+those exact bytes before download. Existing generated immutable approvals are
+not rewritten or silently rescanned. Real engine/resource acceptance is separate
+from synthetic protocol tests. PRIVATE_UPLOADS_SUSPENDED can stop new private
+uploads while preserving existing files and recovery copies.
+
+
+## queue-account-privacy
+
+Account exports include only the owner's durable outbox metadata, excluding
+internal deduplication and lease tokens. Cross-owner or missing-owner task
+references block privacy operations before files or account records change.
+Verified erasure also requires every related task to be explicitly reconciled
+to succeeded or dead; pending, uncertain, running and blocked work cannot vanish
+through account removal. Terminal task records retain pseudonymous settlement
+with existing SET_NULL relations after verified owner erasure. No worker, provider
+retry, task state change or account erasure is triggered by these checks.
+
+## postgres-bootstrap-candidate
+
+The PostgreSQL candidate keeps original SQLite history intact. An isolated lab
+generates a separate target migration graph from current models, checks state
+equivalence and applies that graph normally on a new database. No fake migration
+markers or raw model-table creation substitute for actual target migration work.
+A native literal-prefix search candidate uses bound terms and a functional GIN
+index; SQLite retains its existing FTS5 implementation. Actual data, relationship,
+private-byte and search-membership comparisons are required before a production
+bootstrap/hosting decision. Local graph generation alone is not target acceptance.
+
+## current-outbox-rehearsal
+
+The current outbox lab publishes actual durable task IDs to isolated Redis and
+runs the registered Celery worker in separate processes. Synthetic provider IO is
+captured only after the usual eligibility, document and shared reservation checks.
+Hard crashes test receipt reuse and explicit lease recovery for applications,
+alerts and saved searches. A fresh logical broker database/private SQLite/media
+restore is distinguished from host-loss or hosted-service recovery. The lab is
+never imported by production and enables no producer, worker or periodic schedule.
+
+## private-storage-boundary
+
+Private document workflows use bounded reads and immutable byte fingerprints,
+without requiring a filesystem path or asking storage for a public URL. Local
+backends keep traversal/link checks; reviewed pathless backends must bind reads
+and cleanup to explicit private namespaces and immutable object versions. Changed
+or uncertain outcomes fail closed or retain bytes for reconciliation. Export,
+signed erasure journals and resumed private copying preserve those identities.
+Local journal format1 remains valid; pathless format2 records captured versions
+and permits only their remaining cleanup after an interruption. Switching storage
+requires reviewed journal mapping and independent private recovery. The S3/Moto
+adapter and its dependencies are isolated synthetic lab code, never a selected
+production provider or evidence of hosted-service acceptance.
+
+## development-tool-security
+
+A clean package audit is only one signal: upstream advisories may describe fixes
+before a registry audit reports them. Pin reviewed patch versions, preserve the
+locked graph and test the application with synthetic data before rebuilding public
+assets. Vite is a local development tool; deploy only its static output. Dependency
+updates never authorize transport activation, authentication rewrites or public
+private-file access. See ../../docs/MAINTENANCE_REVIEW_2026-11-20.md for evidence.

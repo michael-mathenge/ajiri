@@ -2,7 +2,7 @@
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import uuid
 
 from django.conf import settings
@@ -17,8 +17,9 @@ from jobs.management.commands.backup_private_data import no_links
 from jobs.models import (Application, ApplicationPackage, ApplicationPackageApproval,
                          ApplicationSendAuthorization, ApplicationSendAttemptLink,
                          DeliveryAttempt, DeliveryDailyBudget, Job, Notification)
-from profiles.models import Profile, CVWorkspace, CVApproval, AlertConsentEvent
+from profiles.models import Profile, CVWorkspace, CVApproval, AlertConsentEvent, CertificateEvidence
 from jobs.models import SavedSearch, SavedSearchMatch, RecommendationChoice, SavedJob
+from profiles.private_storage import inspect, read_exact
 
 
 class Command(BaseCommand):
@@ -42,6 +43,8 @@ class Command(BaseCommand):
             raise CommandError('Export failed; no completion manifest was written. Account unchanged.') from None
 
     def export(self, options):
+        from accounts.queue_privacy import owned_tasks
+        from jobs.models import DeliveryTask
         destination = Path(options['destination'])
         if not destination.is_absolute():
             raise CommandError('Use an absolute private destination.')
@@ -58,6 +61,7 @@ class Command(BaseCommand):
             raise CommandError('Execution requires a verified owner request and paused writers; use --dry-run first.')
 
         user = get_user_model().objects.get(pk=options['user_id'])
+        tasks = owned_tasks(user)
         applications = Application.objects.filter(user=user)
         packages = ApplicationPackage.objects.filter(application__user=user)
         if packages.exclude(cv_approval__profile__user=user).exists():
@@ -72,6 +76,7 @@ class Command(BaseCommand):
             Job.objects.filter(pk__in=RecommendationChoice.objects.filter(owner=user).values('job_id')),
             Job.objects.filter(pk__in=SavedJob.objects.filter(owner=user).values('job_id')))
         scopes = [
+            ('delivery_task', tasks),
             ('saved_job', SavedJob.objects.filter(owner=user)),
             ('recommendation_choice', RecommendationChoice.objects.filter(owner=user)),
             ('saved_search', SavedSearch.objects.filter(owner=user)),
@@ -79,6 +84,7 @@ class Command(BaseCommand):
             ('profile', Profile.objects.filter(user=user)),
             ('cv_workspace', CVWorkspace.objects.filter(profile__user=user)),
             ('cv_approval', CVApproval.objects.filter(profile__user=user)),
+            ('certificate_evidence', CertificateEvidence.objects.filter(profile__user=user)),
             ('alert_consent', AlertConsentEvent.objects.filter(profile__user=user)),
             ('application', applications), ('application_package', packages),
             ('package_approval', ApplicationPackageApproval.objects.filter(package__application__user=user)),
@@ -98,6 +104,7 @@ class Command(BaseCommand):
                 record = {}
                 for field in row._meta.concrete_fields:
                     if ((isinstance(row, DeliveryAttempt) and field.name in ('recipient_digest', 'idempotency_key'))
+                            or (isinstance(row, DeliveryTask) and field.name in ('dedupe_key', 'lease_token'))
                             or (isinstance(row, AlertConsentEvent) and field.name == 'recipient_digest')
                             or (isinstance(row, SavedSearchMatch) and field.name == 'email_attempt')):
                         continue  # Internal accounting fingerprints/keys are not portable account content.
@@ -106,18 +113,14 @@ class Command(BaseCommand):
                         if not value:
                             record[field.name] = None
                             continue
-                        source = Path(value.path)
-                        no_links(source)
-                        source = source.resolve()
-                        if not source.is_relative_to(media) or not source.is_file():
-                            raise CommandError('Private document is missing or unsafe; export incomplete.')
-                        total += source.stat().st_size
+                        reference = inspect(value.storage, value.name)
+                        total += reference['size']
                         if total > 200 * 1024 * 1024 or len(files) >= 1000:
                             raise CommandError('Export exceeds operator review limits.')
-                        suffix = source.suffix.lower()
+                        suffix = PurePosixPath(value.name).suffix.lower()
                         suffix = suffix if suffix in ('.docx', '.doc', '.pdf') else '.bin'
                         name = f'documents/{uuid.uuid4().hex}{suffix}'
-                        files.append((source, name))
+                        files.append((value.storage, reference, name))
                         record[field.name] = name
                     else:
                         record[field.name] = value
@@ -134,19 +137,16 @@ class Command(BaseCommand):
         os.chmod(destination, 0o700)
         (destination / 'documents').mkdir(mode=0o700)
         checks = {}
-        for source, name in files:
+        for storage, reference, name in files:
             target = destination / name
-            with source.open('rb') as stream:
-                before = hashlib.file_digest(stream, 'sha256').hexdigest()
-            with source.open('rb') as src, target.open('xb') as dst:
+            payload = read_exact(storage, reference)
+            with target.open('xb') as dst:
                 os.chmod(target, 0o600)
-                while chunk := src.read(1024 * 1024):
-                    dst.write(chunk)
+                dst.write(payload)
             with target.open('rb') as stream:
                 actual = hashlib.file_digest(stream, 'sha256').hexdigest()
-            with source.open('rb') as stream:
-                after = hashlib.file_digest(stream, 'sha256').hexdigest()
-            if not before == actual == after:
+            after = inspect(storage, reference['key'])
+            if reference != after or actual != reference['sha256']:
                 raise CommandError('Document changed during export; no completion manifest.')
             checks[name] = actual
         payload = destination / 'account.json'
