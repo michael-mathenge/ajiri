@@ -34,10 +34,14 @@ plan has no SSH, so this uses PythonAnywhere's API (checked against the official
 
 | Route | Gives Copilot | Status on this free account |
 |---|---|---|
-| **Console API**: `POST /api/v0/user/Mathenge/consoles/{id}/send_input/` and `GET .../get_latest_output/` via a small local helper script | **Run Bash commands** on the server and read output (about 500 characters per read; 120 inputs/min) | Verified 2 Dec 2026: `www.pythonanywhere.com` returned HTTP 200; Bash console `49486334`. `scripts/pa_console.py` ran the approved read-only checks. Deployed HEAD `007902d86372d01453c1cc3bfd05d7677f2e43d8`; worktree clean. `pwd`: `/home/Mathenge`; private backups: 328M; cache: 56K. `df -h` reports backing filesystem, not account quota. Helper merged in PR #138 (`f4be56f`); PR #139 (`dabbdaa`) makes it print `(output truncated)` plus the exit code when the output scrolled past the ~500-character window. **4 Dec:** `list` returned HTTP 200 but every `run` returned **HTTP 412**: the console must be opened once in a browser (Michael) before the API can send input. |
+| **Console API**: `POST /api/v0/user/Mathenge/consoles/{id}/send_input/` and `GET .../get_latest_output/` via a small local helper script | **Run Bash commands** on the server and read output (about 500 characters per read; 120 inputs/min) | Verified 2 Dec 2026: `www.pythonanywhere.com` returned HTTP 200; Bash console `49486334`. `scripts/pa_console.py` ran the approved read-only checks. Deployed HEAD `007902d86372d01453c1cc3bfd05d7677f2e43d8`; worktree clean. `pwd`: `/home/Mathenge`; private backups: 328M (241M on 7 Dec); cache: 56K. `df -h` reports backing filesystem, not account quota. Helper merged in PR #138 (`f4be56f`); PR #139 (`dabbdaa`) makes it print `(output truncated)` plus the exit code when the output scrolled past the ~500-character window. **4 Dec:** `list` returned HTTP 200 but every `run` returned **HTTP 412**: Michael must open the console in a browser before the API can send input. |
 | **Official MCP server** `pythonanywhere-mcp-server` (`uvx pythonanywhere-mcp-server`; env `API_TOKEN`, `PYTHONANYWHERE_USERNAME`, optional `PYTHONANYWHERE_SITE`) in Copilot's MCP settings | Read/upload/delete files, list directories, **reload the web app**, scheduled tasks | `uvx 0.13.6` is available; MCP is not configured. Has **no command-execution tool**. Scheduled tasks are unavailable on new free accounts. |
 | **Web app API**: `POST /api/v0/user/Mathenge/webapps/mathenge.pythonanywhere.com/reload/` | Reload after a release | To verify |
 | **Paid plan with SSH** (Michael's decision, costs money) | Full SSH terminal in PyCharm; server-side scheduled tasks (could run backups on the server) | Not set up |
+
+Free-plan consoles stop when idle, so Michael may need to open the console in the
+browser before each server session. On 7 Dec the read-only commands succeeded after
+Michael reopened console `49486334`, following an HTTP 412 on the previous attempt.
 
 Host: `www.pythonanywhere.com` (US) unless the account is on `eu.pythonanywhere.com`. Check
 which one the dashboard uses. Auth header: `Authorization: Token <token>`.
@@ -126,7 +130,7 @@ Nothing was deployed; production still runs `007902d`. No backup has been taken 
 - **Retention rule: pending Michael's decision.** Proposal: a server snapshot exists only
   until its PC copy is verified (isolated restore plus exact hashes), then it is deleted with
   Michael's approval, one at a time; the server normally keeps zero snapshots between
-  backups. Until Michael decides: **nothing may be deleted** without his explicit,
+  backups. Until Michael decides: **nothing may be deleted** without Michael's explicit,
   item-by-item approval after you show the evidence that a verified off-server copy exists.
 - **Growth decisions pending (Michael):** compact the search index plus `VACUUM` after a
   verified backup with writers paused; a retention rule for old job listings; or more disk
