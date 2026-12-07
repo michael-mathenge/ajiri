@@ -24,6 +24,11 @@ updates:
     groups:
       python-minor-patch:
         update-types: ["minor", "patch"]
+    ignore:
+      # Celery 5.7.0 pins python-dateutil==2.9.0.post0 exactly, so a major
+      # dateutil bump can never install (PR #117). Remove once Celery allows it.
+      - dependency-name: "python-dateutil"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
