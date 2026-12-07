@@ -241,10 +241,14 @@ it('moves focus to the separate permission step after personal document approval
   fireEvent.click(
     screen.getByRole('button', { name: 'Approve saved documents' })
   )
-  await waitFor(() =>
-    expect(
-      screen.getByRole('heading', { name: 'Next: review your email plan' })
-    ).toHaveFocus()
+  // The focus move follows the approval round-trip and a re-render; on loaded CI
+  // runners that took just over waitFor's 1 s default (failed at 1049 ms on main).
+  await waitFor(
+    () =>
+      expect(
+        screen.getByRole('heading', { name: 'Next: review your email plan' })
+      ).toHaveFocus(),
+    { timeout: 3000 }
   )
   expect(apiClient.post).toHaveBeenCalledTimes(1)
   expect(apiClient.post.mock.calls[0][0]).toBe(
