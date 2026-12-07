@@ -336,13 +336,20 @@ class DeliveryServiceTests(TransactionTestCase):
     def test_concurrent_global_last_slot(self):
         self.service.policy = Policy(total=1, applications=1, accounts=0, alerts=0)
         apps = [self.application(), self.application()]
+        # Freeze each request before the workers start: the deliver() helper reads
+        # authorization state itself, and under SQLite that read could hit the other
+        # worker's write lock outside the service's busy handling (failed in CI).
+        # see docs/CONCEPTS.md#delivery-concurrency-fixtures
+        requests = {app.pk: dict(user_id=self.user.pk, channel='application', application_id=app.pk,
+            authorization_id=app.test_authorization.pk, idempotency_key=app.test_authorization.pk,
+            **dispatch_inputs(self.user, app.test_authorization)) for app in apps}
         gate = threading.Barrier(2)
         outcomes = []
         def worker(app):
             close_old_connections()
             try:
                 gate.wait(timeout=10)
-                attempt = self.deliver(app, idempotency_key=app.test_authorization.pk)
+                attempt = self.service.deliver(**requests[app.pk])
                 outcomes.append((app.pk, attempt.state))
             except QuotaExceeded:
                 outcomes.append((app.pk, 'quota'))
@@ -367,10 +374,9 @@ class DeliveryServiceTests(TransactionTestCase):
         # Reconcile that same key only after both workers finish; never resend a winner.
         for pk, state in outcomes:
             if state == 'busy':
-                app = next(app for app in apps if app.pk == pk)
-                self.assertFalse(Attempt.objects.filter(application=app).exists())
+                self.assertFalse(Attempt.objects.filter(application_id=pk).exists())
                 with self.assertRaises(QuotaExceeded):
-                    self.deliver(app, idempotency_key=app.test_authorization.pk)
+                    self.service.deliver(**requests[pk])
         self.assertEqual(len(self.transport.calls), 1)
         self.assertEqual(Attempt.objects.count(), 1)
         self.assertEqual(Budget.objects.get(scope='global').application_reserved, 1)
