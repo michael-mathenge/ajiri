@@ -15,8 +15,11 @@ if (-not (Test-Path $frontend)) {
 
 Push-Location $frontend
 try {
-    npm install
-    if ($LASTEXITCODE -ne 0) { throw 'npm install failed' }
+    # npm ci installs exactly what package-lock.json records and never rewrites it;
+    # npm install under a different local npm could, making the build differ from CI.
+    # see docs/CONCEPTS.md#reproducible-frontend-build
+    npm ci
+    if ($LASTEXITCODE -ne 0) { throw 'npm ci failed' }
     # Uses .env.production, so the app calls the API at the relative path /api.
     npm run build
     if ($LASTEXITCODE -ne 0) { throw 'npm run build failed' }
