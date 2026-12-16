@@ -50,6 +50,7 @@ function ReviewSession({ applicationId, packageId, revision, disabled }) {
   const generation = useRef(0)
   const inFlight = useRef(false)
   const permissionHeading = useRef(null)
+  const focusPermission = useRef(false)
   const [review, setReview] = useState(null)
   const [checked, setChecked] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -62,6 +63,14 @@ function ReviewSession({ applicationId, packageId, revision, disabled }) {
     },
     []
   )
+  // Focus only after React has committed the approved review: a frame scheduled
+  // from approve() could run before the heading existed and silently do nothing.
+  // see docs/CONCEPTS.md#application-review-next-step
+  useEffect(() => {
+    if (!focusPermission.current) return
+    focusPermission.current = false
+    permissionHeading.current?.focus()
+  }, [review])
   const load = async () => {
     if (inFlight.current || disabled) return
     const epoch = generation.current
@@ -109,11 +118,10 @@ function ReviewSession({ applicationId, packageId, revision, disabled }) {
       })
       invalidate()
       if (epoch === generation.current) {
+        // A long CV must not hide the separate, still-unchecked permission step.
+        focusPermission.current = true
         setReview((current) => ({ ...current, approval: data.approval }))
         setChecked(false)
-        // see docs/CONCEPTS.md#application-review-next-step
-        // A long CV must not hide the separate, still-unchecked permission step.
-        requestAnimationFrame(() => permissionHeading.current?.focus())
       }
     } catch (error) {
       if (epoch === generation.current) {

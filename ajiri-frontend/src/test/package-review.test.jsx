@@ -258,6 +258,37 @@ it('moves focus to the separate permission step after personal document approval
   expect(screen.queryByRole('checkbox')).not.toBeInTheDocument()
 })
 
+it('focuses the permission step even when a frame fires before React commits', async () => {
+  // A slow CI runner once left focus on <body> for 3 s: the focus call ran
+  // before the heading existed. Firing frames immediately forces that order.
+  const frame = vi
+    .spyOn(window, 'requestAnimationFrame')
+    .mockImplementation((callback) => {
+      callback(0)
+      return 0
+    })
+  try {
+    apiClient.get.mockResolvedValue({
+      data: {
+        ...review,
+        job_context: { ...review.job_context, application_method: 'email' },
+      },
+    })
+    await open()
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Approve saved documents' })
+    )
+    await waitFor(() =>
+      expect(
+        screen.getByRole('heading', { name: 'Next: review your email plan' })
+      ).toHaveFocus()
+    )
+  } finally {
+    frame.mockRestore()
+  }
+})
+
 it('never offers the next permission step for a historical email revision', async () => {
   apiClient.get.mockResolvedValue({
     data: {
