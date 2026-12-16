@@ -1,3 +1,29 @@
+# Maintenance release b7e3079 and follow-ups - 7 to 16 December 2026
+
+Production was released at `b7e3079` on 7 December 2026 (Jira AJ-88). It
+updates Django to 6.1.4, lxml to 6.2.1, packaging to 26.4, redis to 8.2.0 and
+wcwidth to 0.9.6, with no migrations. Writers were paused from 10:59 to 11:35
+UTC. Two private backups were taken that day with writers paused, verified by
+an isolated restore and copied off the server with SHA-256 receipts. Live
+checks passed: health 200 with HSTS, index.html and all 37 assets identical to
+frontend_build, anonymous owner API refused, direct media blocked and HTTP
+redirected to HTTPS. The rollback target is `007902d`. The first scheduled
+ingestion after the release (8 December, 02:05 UTC) succeeded, and later runs
+have also succeeded.
+
+Dependency PRs #118, #142, #144, #146 and #147 merged; #117 closed because
+Celery 5.7.0 pins python-dateutil exactly. Dependabot now ignores major
+python-dateutil updates. PR #145 fixed a timing-sensitive frontend focus test.
+
+Follow-ups AJ-89 to AJ-91 are Done. PR #149 (AJ-89) made the concurrent
+last-slot delivery test build its requests before starting workers; it had
+failed in CI with a raw SQLite lock error. PR #148 (AJ-90) made
+build_frontend.ps1 install with npm ci, so a local npm can no longer rewrite
+package-lock.json and drift from the CI build. For AJ-91, on 16 December and
+with owner approval, production was given a private non-default
+ADMIN_URL_PATH. /admin/ now returns 404 and the new login page returns 200.
+The path is recorded only in the server's .env.
+
 # Employer and candidate pilot readiness - 21 November 2026
 
 Production preflight confirmed `03cc9ff` on PythonAnywhere, with freshness
