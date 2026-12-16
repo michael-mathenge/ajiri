@@ -1835,3 +1835,15 @@ and "Excel" in a vacancy become the same Skill and the match score stays honest.
 Aliases map to canonical names; unknown skills from a seeker's own list are kept
 but bounded. Free-text scanning skips short or common-word aliases ("go", "word")
 that would create false matches. Extend the vocabulary in one place, with a test.
+
+## profile-first-onboarding
+
+A seeker builds a minimal profile before browsing jobs, because matching scores
+jobs against it and an empty profile only ever sees zero-match lists. Ready means a
+name, a location, a headline and at least three skills; the API reports what is
+missing so the client can send the seeker to onboarding. The seeker either imports
+a CV (see #cv-import-extraction) or starts from scratch, reviews the fields, then
+confirms once: the same reviewed content fills the profile and the CV builder draft
+so they start in agreement. The first completion time is kept even if the seeker
+later removes fields, so it records when onboarding happened rather than whether
+the profile is complete today.

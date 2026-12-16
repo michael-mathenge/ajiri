@@ -262,6 +262,7 @@ REST_FRAMEWORK = {
         'register': os.environ.get('THROTTLE_REGISTER_RATE', '5/hour'),
         'refresh': os.environ.get('THROTTLE_REFRESH_RATE', '60/min'),
         'apply': os.environ.get('THROTTLE_APPLY_RATE', '20/hour'),
+        'cv_import': os.environ.get('THROTTLE_CV_IMPORT_RATE', '20/hour'),
         'employer_mutation': '60/hour',
         'saved_search_mutation': '60/hour',
         'send': os.environ.get('THROTTLE_SEND_RATE', '10/hour'),
