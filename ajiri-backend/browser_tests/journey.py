@@ -633,7 +633,8 @@ class BrowserJourney(LiveServerTestCase):
             expect(page.get_by_text('Profile saved.', exact=True)).to_be_visible()
             audit(self, page, 'profile-light')
             page.goto(self.live_server_url + '/cv-builder')
-            # Onboarding already saved the CV draft, so the editor opens directly.
+            # Onboarding already saved the CV draft (revision 2), so the editor opens
+            # directly and this save makes the approved CV revision 3.
             page.get_by_role('button', name='Save and preview CV', exact=True).click()
             expect(page.get_by_role('article', name='Saved CV preview')).to_contain_text('Synthetic Browser Applicant')
             audit(self, page, 'cv-preview-light')
@@ -642,7 +643,7 @@ class BrowserJourney(LiveServerTestCase):
             page.get_by_label('I have reviewed this CV and approve this version.').check()
             approve.click()
             with page.expect_download() as downloaded:
-                page.get_by_role('button', name='Download approved CV (revision 1)', exact=True).click()
+                page.get_by_role('button', name='Download approved CV (revision 3)', exact=True).click()
             self.cv_bytes = Path(downloaded.value.path()).read_bytes()
             page.goto(self.live_server_url + f'/jobs/{self.job.pk}')
             expect(page.get_by_role('heading', name='How your skills match', exact=True)).to_be_visible()
@@ -655,7 +656,7 @@ class BrowserJourney(LiveServerTestCase):
             # disable preparation; no request is made until explicit submission.
             selection.select_option('')
             expect(prepare).to_be_disabled()
-            selection.select_option(label='Revision 1 (current)')
+            selection.select_option(label='Revision 3 (current)')
             with page.expect_response(lambda response: response.url ==
                     self.live_server_url + f'/api/jobs/{self.job.pk}/apply/'
                     and response.request.method == 'POST') as prepared:
