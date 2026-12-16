@@ -17,6 +17,7 @@ Use the index below rather than treating every guide as pending work.
 | Local development and quality commands | [Setup](../SETUP.md), [quality guide](QUALITY_GUIDE.md) |
 | Product walkthrough | [User guide](USER_GUIDE.md) |
 | Releases, switches and rollback | [Deployment checklist](DEPLOYMENT_CHECKLIST.md), [activation checklist](BACKEND_ACTIVATION_CHECKLIST.md) |
+| Kenya data protection alignment (draft for legal review) | [Data protection (Kenya)](DATA_PROTECTION_KENYA.md) |
 | Backups and recovery | [Backup automation](BACKUP_AUTOMATION.md), [backup routine](BACKUP_ROUTINE.md) |
 | Job eligibility and optional display-only feed rows | [Freshness](JOB_TRUST_AND_FRESHNESS.md), [feed display options](JOB_FEED_DISPLAY_OPTIONS.md) |
 | Executed commands and historical source/deployment evidence | [Progress ledger](JIRA_ROADMAP_PROGRESS.md) |
