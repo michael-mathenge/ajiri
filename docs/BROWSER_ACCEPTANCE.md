@@ -22,6 +22,12 @@ $env:REAL_EMAIL_ENABLED = 'False'
 python manage.py test browser_tests.journey --noinput
 ```
 
+Or run `.\scripts\run_browser_tests.ps1`, which re-syncs Playwright and Chromium to
+the pinned versions first. Run it before pushing any change to `browser_tests/` or
+the frontend: a Playwright upgrade without its matching Chromium cannot launch, and
+in December 2026 that left a journey change tested only in CI. It also runs
+`browser_tests.performance` when Node 24.19 is available (`NODE_BINARY`).
+
 The explicit label is required: ordinary Django discovery does not import this
 optional browser dependency. Browser launch/install failures must fail the explicit
 run; they are not reported as skipped successes. The runner creates a test database,
