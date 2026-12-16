@@ -20,6 +20,7 @@ import apiClient from '../api/client'
 import { Button, LoadingState } from './ui'
 import { useToast } from '../hooks/useToast'
 import { AuthContext, useAuth } from '../hooks/useAuth'
+import { useApiQuery } from '../hooks/useApiQuery'
 
 const PrivateQueryProvider = lazy(() => import('./PrivateQueryProvider'))
 
@@ -72,6 +73,23 @@ export function ProtectedRoute() {
       replace
     />
   )
+}
+// Job pages need a minimal profile: matching has nothing to work with otherwise.
+// The API remains the authority; this only routes the seeker to onboarding first.
+// see docs/CONCEPTS.md#profile-first-onboarding
+export function RequireReadyProfile({ children }) {
+  const { data, loading } = useApiQuery('/profiles/me/')
+  const location = useLocation()
+  if (loading) return <LoadingState label="Loading profile" />
+  if (data && !data.onboarding?.is_ready)
+    return (
+      <Navigate
+        to="/onboarding"
+        state={{ from: location.pathname + location.search }}
+        replace
+      />
+    )
+  return children ?? <Outlet />
 }
 export default function AppShell() {
   const { signedIn, setSignedIn } = useAuth()

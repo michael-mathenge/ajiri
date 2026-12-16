@@ -67,8 +67,16 @@ it.each(['/profile', '/applications', '/cv-builder', '/employers'])(
   }
 )
 
+const profile = (is_ready) => ({
+  data: {
+    skills: [],
+    onboarding: { is_ready, missing: is_ready ? [] : ['skills'] },
+  },
+})
+
 it('preserves signed-in jobs and a direct CV-builder navigation link', async () => {
   localStorage.setItem('access_token', 'synthetic-showcase-token')
+  apiClient.get.mockResolvedValue(profile(true))
   visit()
   expect(
     await screen.findByRole('heading', { name: 'Signed-in jobs' })
@@ -82,6 +90,19 @@ it('preserves signed-in jobs and a direct CV-builder navigation link', async () 
       name: 'Build your CV. Prepare your next application.',
     })
   ).not.toBeInTheDocument()
+})
+
+it('sends a signed-in seeker with an unfinished profile to set-up first', async () => {
+  localStorage.setItem('access_token', 'synthetic-showcase-token')
+  apiClient.get.mockResolvedValue(profile(false))
+  visit()
+  expect(
+    await screen.findByRole('heading', { name: 'Set up your profile' })
+  ).toBeVisible()
+  expect(
+    screen.queryByRole('heading', { name: 'Signed-in jobs' })
+  ).not.toBeInTheDocument()
+  expect(apiClient.get).toHaveBeenCalledWith('/profiles/me/', expect.anything())
 })
 
 it('lets a signed-in owner preview the public introduction without changing account state', async () => {

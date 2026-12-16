@@ -21,6 +21,17 @@ from profiles.models import CVApproval
 from .accessibility import audit
 
 
+def ready_profile(user):
+    # Tests of other features start past onboarding; the register journey covers it.
+    # see docs/CONCEPTS.md#profile-first-onboarding
+    from profiles.models import Skill
+    user.full_name = user.full_name or 'Synthetic Seeker'
+    user.save(update_fields=['full_name'])
+    user.profile.location, user.profile.headline = 'Nairobi', 'Synthetic developer'
+    user.profile.save()
+    user.profile.skills.set(Skill.objects.get_or_create(name=name)[0] for name in ('Python', 'SQL', 'Testing'))
+
+
 class WorkerRollbackFixture:
     """Local-only static response swap simulates a reloaded rollback deployment."""
     retirement = None
@@ -191,6 +202,7 @@ class BrowserJourney(LiveServerTestCase):
         from accounts.models import User
         from rest_framework_simplejwt.tokens import RefreshToken
         user = User.objects.create_user(email='navigation-browser@example.invalid')
+        ready_profile(user)
         access = str(RefreshToken.for_user(user).access_token)
 
         def journey():
@@ -250,6 +262,7 @@ class BrowserJourney(LiveServerTestCase):
         from accounts.models import User
         from rest_framework_simplejwt.tokens import RefreshToken
         user = User.objects.create_user(email='showcase-browser@example.invalid')
+        ready_profile(user)
         access = str(RefreshToken.for_user(user).access_token)
         def journey():
             with sync_playwright() as playwright:
@@ -299,6 +312,7 @@ class BrowserJourney(LiveServerTestCase):
         from jobs.models import EmployerJobDraft
         from django.utils import timezone
         owner = User.objects.create_user(email='employer-browser@example.invalid', password='Synthetic-Employer-982!')
+        ready_profile(owner)
         owner.profile.email_verified_at = timezone.now()
         owner.profile.verified_email = owner.email
         owner.profile.save()
@@ -448,6 +462,7 @@ class BrowserJourney(LiveServerTestCase):
     def test_private_progress_update_does_not_submit(self):
         from accounts.models import User
         user = User.objects.create_user(email='progress-browser@example.invalid', password='Synthetic-Progress-982!')
+        ready_profile(user)
         job = Job.objects.create(title='Synthetic progress role', company_name='Synthetic company',
             source_name='synthetic', source_url='https://example.invalid/progress-browser', is_active=False)
         application = Application.objects.create(user=user, job=job, status='ready_for_review', application_method='external_link')
@@ -498,6 +513,7 @@ class BrowserJourney(LiveServerTestCase):
         from jobs.models import SavedSearch
         user = get_user_model().objects.create_user(
             email='saved-browser@example.invalid', password='Synthetic-Saved-982!')
+        ready_profile(user)
 
         def journey():
             with sync_playwright() as playwright:
@@ -597,12 +613,21 @@ class BrowserJourney(LiveServerTestCase):
             page.get_by_label('Email address', exact=True).fill('browser@example.invalid')
             page.get_by_label('Password', exact=True).fill('Synthetic!Forest-82-Clouds')
             page.get_by_role('button', name='Log in', exact=True).click()
+            # A new seeker sets up a minimal profile before any job page.
+            expect(page.get_by_role('heading', name='Set up your profile')).to_be_visible()
+            audit(self, page, 'onboarding-light')
+            page.get_by_role('button', name='Fill in my details', exact=True).click()
+            expect(page.get_by_label('Full name', exact=True)).to_have_value('Synthetic Browser Applicant')
+            page.get_by_label('Location (town or county)', exact=True).fill('Nairobi')
+            page.get_by_label('Professional headline', exact=True).fill('Synthetic developer')
+            page.get_by_label('Skills (comma separated, at least 3)', exact=True).fill('Python, Testing, Documentation')
+            audit(self, page, 'onboarding-review-light')
+            page.get_by_role('button', name='Save and see matching jobs', exact=True).click()
             expect(page.get_by_role('heading', name='Find your next chapter.')).to_be_visible()
             self.assertTrue(private_cache_requests, 'Signed-in reads must load the isolated private cache.')
             audit(self, page, 'jobs-light')
             page.goto(self.live_server_url + '/profile')
-            page.get_by_label('Professional headline', exact=True).fill('Synthetic developer')
-            page.get_by_label('Skills (comma separated)', exact=True).fill('Python, Testing')
+            page.get_by_label('Skills (comma separated)', exact=True).fill('Python, Testing, Documentation')
             page.get_by_label('About you', exact=True).fill('Builds tested synthetic tools.')
             page.get_by_role('button', name='Save profile', exact=True).click()
             expect(page.get_by_text('Profile saved.', exact=True)).to_be_visible()
@@ -680,6 +705,7 @@ class BrowserJourney(LiveServerTestCase):
         from accounts.models import User
         from rest_framework_simplejwt.tokens import RefreshToken
         user = User.objects.create_user(email='pwa@example.invalid', full_name='Synthetic Private PWA Owner')
+        ready_profile(user)
         access = str(RefreshToken.for_user(user).access_token)
         with ThreadPoolExecutor(max_workers=1) as worker:
             worker.submit(self.pwa_journey, access).result(timeout=120)
@@ -760,6 +786,7 @@ class BrowserJourney(LiveServerTestCase):
         from jobs.brevo_transport import Result
         user = User.objects.create_user(email='managed@example.invalid', full_name='Synthetic Managed Applicant',
             password='Synthetic!Forest-82-Clouds')
+        ready_profile(user)
         Profile.objects.filter(user=user).update(email_verified_at=timezone.now(), verified_email=user.email)
         with override_settings(**pilot_settings(user)), patch('jobs.brevo_transport.BrevoTransport.send',
                 return_value=Result('accepted', '<synthetic@invalid>')) as provider:
