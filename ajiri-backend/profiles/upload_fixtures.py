@@ -11,6 +11,50 @@ def pdf_bytes(size=None):
     return data
 
 
+def text_pdf_bytes(lines):
+    """A small but real PDF whose text layer holds `lines` (one per text line)."""
+    def escape(value):
+        return value.replace('\\', '\\\\').replace('(', '\\(').replace(')', '\\)')
+    ops = ['BT', '/F1 10 Tf', '13 TL', '40 800 Td']
+    for line in lines:
+        ops.append(f'({escape(line)}) Tj T*')
+    ops.append('ET')
+    stream = '\n'.join(ops).encode('latin-1')
+    objects = [
+        b'<< /Type /Catalog /Pages 2 0 R >>',
+        b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+        b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> '
+        b'/Contents 5 0 R >>',
+        b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+        b'<< /Length ' + str(len(stream)).encode() + b' >>\nstream\n' + stream + b'\nendstream',
+    ]
+    output = bytearray(b'%PDF-1.4\n')
+    offsets = []
+    for number, body in enumerate(objects, start=1):
+        offsets.append(len(output))
+        output += f'{number} 0 obj\n'.encode() + body + b'\nendobj\n'
+    xref = len(output)
+    output += f'xref\n0 {len(objects) + 1}\n0000000000 65535 f \n'.encode()
+    for offset in offsets:
+        output += f'{offset:010d} 00000 n \n'.encode()
+    output += f'trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n'.encode()
+    return bytes(output)
+
+
+def text_docx_bytes(paragraphs, table_rows=()):
+    output = io.BytesIO()
+    document = Document()
+    for paragraph in paragraphs:
+        document.add_paragraph(paragraph)
+    if table_rows:
+        table = document.add_table(rows=len(table_rows), cols=len(table_rows[0]))
+        for row, values in zip(table.rows, table_rows):
+            for cell, value in zip(row.cells, values):
+                cell.text = value
+    document.save(output)
+    return output.getvalue()
+
+
 def docx_bytes():
     output = io.BytesIO()
     document = Document()
