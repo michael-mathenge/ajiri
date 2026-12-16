@@ -633,7 +633,7 @@ class BrowserJourney(LiveServerTestCase):
             expect(page.get_by_text('Profile saved.', exact=True)).to_be_visible()
             audit(self, page, 'profile-light')
             page.goto(self.live_server_url + '/cv-builder')
-            page.get_by_role('button', name='Start my CV', exact=True).click()
+            # Onboarding already saved the CV draft, so the editor opens directly.
             page.get_by_role('button', name='Save and preview CV', exact=True).click()
             expect(page.get_by_role('article', name='Saved CV preview')).to_contain_text('Synthetic Browser Applicant')
             audit(self, page, 'cv-preview-light')
