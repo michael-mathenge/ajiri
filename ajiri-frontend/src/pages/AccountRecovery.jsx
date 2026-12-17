@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import apiClient from '../api/client'
 import FormErrors from '../components/FormErrors'
 import { Button, Card, Input } from '../components/ui'
+import { Label, TextField } from '@heroui/react'
 import { apiErrors } from '../lib/errors'
 import { retryDeadline, waitLabel } from '../lib/retryAfter'
 
@@ -192,8 +193,8 @@ export default function AccountRecovery({ mode }) {
         aria-busy={busy || validating}
       >
         {requestReset && (
-          <div className="field">
-            <label htmlFor="recovery-email">Email address</label>
+          <TextField isInvalid={Boolean(errors.email)}>
+            <Label>Email address</Label>
             <Input
               aria-invalid={Boolean(errors.email)}
               aria-describedby={
@@ -209,12 +210,12 @@ export default function AccountRecovery({ mode }) {
               }}
               required
             />
-          </div>
+          </TextField>
         )}
         {reset && !done && (
           <>
-            <div className="field">
-              <label htmlFor="recovery-password">New password</label>
+            <TextField isInvalid={Boolean(errors.password)}>
+              <Label>New password</Label>
               <Input
                 aria-invalid={Boolean(errors.password)}
                 aria-describedby={
@@ -229,9 +230,9 @@ export default function AccountRecovery({ mode }) {
                 }
                 required
               />
-            </div>
-            <div className="field">
-              <label htmlFor="recovery-confirm">Confirm new password</label>
+            </TextField>
+            <TextField isInvalid={Boolean(errors.password_confirm)}>
+              <Label>Confirm new password</Label>
               <Input
                 aria-invalid={Boolean(errors.password_confirm)}
                 aria-describedby={
@@ -248,7 +249,7 @@ export default function AccountRecovery({ mode }) {
                 }
                 required
               />
-            </div>
+            </TextField>
           </>
         )}
         <Button

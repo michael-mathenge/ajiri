@@ -604,7 +604,9 @@ class BrowserJourney(LiveServerTestCase):
             page.get_by_label('Full name', exact=True).fill('Synthetic Browser Applicant')
             page.get_by_label('Email', exact=True).fill('browser@example.invalid')
             page.get_by_label('Password', exact=True).fill('Synthetic!Forest-82-Clouds')
-            page.locator('[name=privacy_consent]').check()
+            # HeroUI draws its own box over the hidden input, so click the box as a person would.
+            page.locator('label:has([name=privacy_consent]) [data-slot=checkbox-control]').click()
+            expect(page.locator('[name=privacy_consent]')).to_be_checked()
             page.get_by_role('button', name='Register', exact=True).click()
             expect(page.get_by_text('Account created. Log in to continue.')).to_be_visible()
             self.assertTrue(validation_requests, 'Explicit registration must load and run the validator.')

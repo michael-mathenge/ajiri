@@ -4,6 +4,7 @@ import { useNavigate, Link } from 'react-router-dom'
 import apiClient from '../api/client'
 import FormErrors from '../components/FormErrors'
 import { apiErrors } from '../lib/errors'
+import { Checkbox, Label, TextField } from '@heroui/react'
 import { Button, Input } from '../components/ui'
 
 const loadRegisterSchema = () =>
@@ -61,8 +62,8 @@ export default function Register() {
           className="form-error-summary"
         />
         {fields.map(([name, label, type, autoComplete]) => (
-          <div className="field" key={name}>
-            <label htmlFor={name}>{label}</label>
+          <TextField key={name} isInvalid={Boolean(errors[name])}>
+            <Label>{label}</Label>
             <Input
               id={name}
               name={name}
@@ -79,33 +80,36 @@ export default function Register() {
                 setValues({ ...values, [name]: event.target.value })
               }
             />
-          </div>
+          </TextField>
         ))}
-        <label className="check-field">
-          <input
-            type="checkbox"
-            name="privacy_consent"
-            required
-            checked={values.privacy_consent}
-            aria-invalid={Boolean(errors.privacy_consent)}
-            aria-describedby={
-              errors.privacy_consent
-                ? 'register-privacy_consent-error'
-                : undefined
-            }
-            onChange={(event) =>
-              setValues({ ...values, privacy_consent: event.target.checked })
-            }
-          />
-          <span>
-            I have read the{' '}
-            <Link to="/privacy" target="_blank" rel="noopener noreferrer">
-              privacy notice (draft; opens in a new tab)
-            </Link>{' '}
-            and agree to the account processing it describes. This does not
-            enable email alerts or authorize job applications.
-          </span>
-        </label>
+        <Checkbox
+          name="privacy_consent"
+          isRequired
+          isSelected={values.privacy_consent}
+          isInvalid={Boolean(errors.privacy_consent)}
+          aria-describedby={
+            errors.privacy_consent
+              ? 'register-privacy_consent-error'
+              : undefined
+          }
+          onChange={(checked) =>
+            setValues({ ...values, privacy_consent: checked })
+          }
+        >
+          <Checkbox.Content>
+            <Checkbox.Control>
+              <Checkbox.Indicator />
+            </Checkbox.Control>
+            <span>
+              I have read the{' '}
+              <Link to="/privacy" target="_blank" rel="noopener noreferrer">
+                privacy notice (draft; opens in a new tab)
+              </Link>{' '}
+              and agree to the account processing it describes. This does not
+              enable email alerts or authorize job applications.
+            </span>
+          </Checkbox.Content>
+        </Checkbox>
         <Button type="submit" disabled={submitting || validating}>
           {validating
             ? 'Checking…'
