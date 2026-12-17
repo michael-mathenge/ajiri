@@ -93,14 +93,15 @@ body {
   display: flex;
   flex-direction: column;
 }
-/* Links styled as HeroUI buttons take the button's colours, not the link's. */
-a:not(.button) {
+/* Links styled as HeroUI buttons take the button's colours, not the link's.
+   :where() keeps this rule as weak as plain `a`, so .brand and .btn still win. */
+a:where(:not(.button)) {
   color: var(--primary);
   /* Inline links must remain identifiable without colour alone. */
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-a:not(.button):hover {
+a:where(:not(.button)):hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }

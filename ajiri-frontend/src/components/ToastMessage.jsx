@@ -1,17 +1,17 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Toast, ToastQueue } from '@heroui/react'
 
-// One queue for the app; ToastProvider hands each new message over by key.
-const queue = new ToastQueue()
-let shownKey = null
-
 export default function ToastMessage({ toast }) {
+  // Owned by this mount, so a new session (which remounts ToastProvider)
+  // never shows the previous session's messages.
+  const [queue] = useState(() => new ToastQueue())
+  const shownKey = useRef(null)
   useEffect(() => {
     // Strict mode runs effects twice; a key is only ever queued once.
-    if (shownKey === toast.key) return
-    shownKey = toast.key
+    if (shownKey.current === toast.key) return
+    shownKey.current = toast.key
     queue.add({ title: toast.title, description: toast.description })
-  }, [toast])
+  }, [queue, toast])
   return (
     <Toast.Provider placement="bottom end" queue={queue}>
       {({ toast: item }) => (
