@@ -10,6 +10,7 @@ import {
   LoadingState,
   MatchScore,
   Pagination,
+  PageHeader,
 } from '../components/ui'
 
 function Notifications() {
@@ -58,8 +59,8 @@ function Notifications() {
 
   if (notifications.length === 0) {
     return (
-      <div>
-        <h1>Notifications</h1>
+      <div className="stack page-stack">
+        <PageHeader title="Notifications" />
         <EmptyState
           title="You’re all caught up"
           action={
@@ -75,11 +76,11 @@ function Notifications() {
   }
 
   return (
-    <div>
-      <h1>Notifications</h1>
-      <p className="lead">
-        Stay close to opportunities that match your skills.
-      </p>
+    <div className="stack page-stack">
+      <PageHeader
+        title="Notifications"
+        lead="Stay close to opportunities that match your skills."
+      />
       {error && (
         <p role="alert" className="error-text">
           {error}
@@ -106,13 +107,13 @@ function Notifications() {
               {new Date(n.created_at).toLocaleString()}
             </p>
             {!n.is_read && (
-              <button
+              <Button
+                variant="outline"
                 onClick={() => handleMarkRead(n.id)}
                 disabled={pendingId !== null}
-                className="btn btn-plain"
               >
                 {pendingId === n.id ? 'Marking read…' : 'Mark as read'}
-              </button>
+              </Button>
             )}
           </div>
         ))}

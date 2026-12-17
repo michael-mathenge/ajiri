@@ -1,3 +1,4 @@
+import CheckField from '../components/CheckField'
 import { useSchemaForm } from '../hooks/useSchemaForm'
 import { profileSchema, uploadSchema } from '../lib/formSchemas'
 import { useRef, useState } from 'react'
@@ -11,6 +12,7 @@ import {
   Input,
   LoadingState,
   Textarea,
+  PageHeader,
 } from '../components/ui'
 import DownloadButton from '../components/DownloadButton'
 import AlertPreferences from '../components/AlertPreferences'
@@ -170,15 +172,18 @@ export function ProfileEditor({ profile }) {
           </div>
           <fieldset>
             <legend className="font-semibold">Job alerts</legend>
-            <label className="check-field">
-              <input
-                type="checkbox"
-                name="notify_in_app"
-                checked={values.notify_in_app}
-                onChange={change}
-              />
+            <CheckField
+              name="notify_in_app"
+              checked={values.notify_in_app}
+              onChange={(selected) =>
+                setValues((current) => ({
+                  ...current,
+                  notify_in_app: selected,
+                }))
+              }
+            >
               Show new match alerts in my inbox
-            </label>
+            </CheckField>
             <p className="muted text-sm">
               Preferences affect new alerts. Existing alerts stay in your
               history.
@@ -253,14 +258,16 @@ export default function Profile() {
   if (loading) return <LoadingState label="Loading profile" />
   if (error) return <ErrorState onRetry={retry}>{error}</ErrorState>
   return (
-    <div className="stack">
-      <div>
-        <h1>Your profile</h1>
-        <p className="lead">
-          Make your skills visible and choose how you hear about opportunities.
-        </p>
-      </div>
-      <Link to="/email-verification">Check email verification</Link>
+    <div className="stack page-stack">
+      <PageHeader
+        title="Your profile"
+        lead="Make your skills visible and choose how you hear about opportunities."
+        actions={
+          <Button asChild variant="outline">
+            <Link to="/email-verification">Check email verification</Link>
+          </Button>
+        }
+      />
       <ProfileEditor profile={data} />
     </div>
   )

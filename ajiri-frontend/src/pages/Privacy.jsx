@@ -1,5 +1,7 @@
+import { Card } from '../components/ui'
+
 export default function Privacy() {
-  return <article className="stack">
+  return <Card><article className="stack prose-card">
     <h1>Privacy notice</h1>
     <p><strong>Draft for legal review — privacy-draft-v1, 20 October 2026.</strong> This notice records the current service design; it is not a claim of legal certification.</p>
     <h2>Your account and documents</h2>
@@ -13,5 +15,5 @@ export default function Privacy() {
     <h2>Security and complaints</h2>
     <p>Ajiri uses HTTPS, owner access checks and restricted private storage. No system can promise absolute security. The Office of the Data Protection Commissioner provides information about data-subject rights and complaints.</p>
     <p><a href="https://www.odpc.go.ke/rights-of-a-data-subject/" target="_blank" rel="noopener noreferrer">Read the ODPC explanation of your rights</a>.</p>
-  </article>
+  </article></Card>
 }

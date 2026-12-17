@@ -1,3 +1,4 @@
+import CheckField from '../components/CheckField'
 import { useSchemaForm } from '../hooks/useSchemaForm'
 import { cvSchema } from '../lib/formSchemas'
 import { useEffect, useRef, useState } from 'react'
@@ -16,6 +17,7 @@ import {
   Input,
   LoadingState,
   Textarea,
+  PageHeader,
 } from '../components/ui'
 
 const sections = [
@@ -545,15 +547,13 @@ export function CVEditor({ initial }) {
           <CVPreview preview={saved.preview} />
           {!saved.approval_id && (
             <>
-              <label className="check-field">
-                <input
-                  type="checkbox"
-                  checked={approved}
-                  disabled={busy || conflict}
-                  onChange={(e) => setApproved(e.target.checked)}
-                />
+              <CheckField
+                checked={approved}
+                disabled={busy || conflict}
+                onChange={setApproved}
+              >
                 I have reviewed this CV and approve this version.
-              </label>
+              </CheckField>
               <Button
                 onClick={approve}
                 disabled={!approved || busy || conflict}
@@ -625,9 +625,11 @@ export default function CVBuilder() {
     }
   }
   return (
-    <div className="stack">
-      <h1>Build your CV</h1>
-      <p className="lead">Your information, your review, your approved CV.</p>
+    <div className="stack page-stack">
+      <PageHeader
+        title="Build your CV"
+        lead="Your information, your review, your approved CV."
+      />
       {loading ? (
         <LoadingState label="Loading CV" />
       ) : error ? (

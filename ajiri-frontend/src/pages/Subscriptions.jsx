@@ -39,17 +39,23 @@ export default function Subscriptions() {
       <div className="plans-grid">
         {plans.map((plan) => (
           <Card key={plan.name} className="plan-card">
-            <Badge>Preview only</Badge>
-            <h2 className="mt-6">{plan.name}</h2>
-            <p className="plan-price">
-              KES {plan.price.toLocaleString('en-KE')}
-            </p>
-            <p className="muted">{plan.description}</p>
-            <p className="status-text">
-              Billing periods, included features and usage limits will be
-              confirmed before launch.
-            </p>
-            <p className="font-semibold mt-6">Not yet purchasable</p>
+            <Card.Header>
+              <Badge>Preview only</Badge>
+              <h2 className="mt-4">{plan.name}</h2>
+              <Card.Description>{plan.description}</Card.Description>
+            </Card.Header>
+            <Card.Content>
+              <p className="plan-price">
+                KES {plan.price.toLocaleString('en-KE')}
+              </p>
+              <p className="status-text">
+                Billing periods, included features and usage limits will be
+                confirmed before launch.
+              </p>
+            </Card.Content>
+            <Card.Footer>
+              <p className="font-semibold">Not yet purchasable</p>
+            </Card.Footer>
           </Card>
         ))}
       </div>

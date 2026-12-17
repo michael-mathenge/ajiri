@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import apiClient from '../api/client'
 import { useApiInvalidation } from '../hooks/useApiQuery'
 import { Button, Card } from './ui'
+import CheckField from './CheckField'
 
 export default function AlertPreferences() {
   const invalidate = useApiInvalidation()
@@ -102,18 +103,16 @@ export default function AlertPreferences() {
         aria-busy={busy}
       >
         <FormErrors errors={errors} prefix="alerts" />
-        <label className="check-field">
-          <input
-            type="checkbox"
-            checked={enabled}
-            disabled={!state || busy}
-            onChange={(event) => {
-              setEnabled(event.target.checked)
-              key.current = null
-            }}
-          />
+        <CheckField
+          checked={enabled}
+          disabled={!state || busy}
+          onChange={(selected) => {
+            setEnabled(selected)
+            key.current = null
+          }}
+        >
           I want email alerts about strong job matches
-        </label>
+        </CheckField>
         <Button type="submit" disabled={!state || busy}>
           {busy ? 'Saving…' : 'Save email choice'}
         </Button>

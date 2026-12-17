@@ -21,6 +21,7 @@
 @import '@heroui/styles/components/textarea.css' layer(components);
 @import '@heroui/styles/components/card.css' layer(components);
 @import '@heroui/styles/components/modal.css' layer(components);
+@import '@heroui/styles/components/disclosure.css' layer(components);
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 :root {
@@ -410,19 +411,53 @@ textarea.input {
   display: inline-flex;
   align-items: center;
 }
-.page-heading {
+.page-header {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  padding: 0.5rem 0;
-  gap: 1rem;
+  gap: 1rem 2rem;
+  padding: 0.5rem 0 0.75rem;
 }
-.heading-icon {
-  display: none;
-  background: var(--accent-soft);
-  color: var(--accent-soft-foreground);
-  border-radius: 1.25rem;
-  padding: 1.25rem;
+.page-header-text {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  min-width: 0;
+  flex: 1 1 28rem;
+}
+.page-header-text h1,
+.page-header-text .lead {
+  margin: 0;
+}
+.page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+/* Card sections keep their own h2 so the heading order stays h1 then h2. */
+.card__header h2 {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.detail-facts {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--surface-secondary);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.detail-facts p {
+  margin: 0;
 }
 .search-fields {
   display: grid;
@@ -709,9 +744,6 @@ textarea.input {
   .job-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .heading-icon {
-    display: inline-flex;
-  }
 }
 @media (min-width: 1100px) {
   .nav-links,
@@ -747,7 +779,8 @@ textarea.input {
   }
   .apply-sidebar {
     position: sticky;
-    top: 1.5rem;
+    /* Clears the sticky site header. */
+    top: 6rem;
   }
 }
 @media (min-width: 1440px) {
@@ -781,27 +814,32 @@ textarea.input {
   gap: 0.75rem;
 }
 .check-field {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
   padding: 0.5rem 0;
 }
-.check-field input {
-  width: 20px;
-  height: 20px;
-  margin-top: 0.2rem;
-  flex-shrink: 0;
-  accent-color: var(--primary);
-}
 .review-details {
-  margin: 1rem 0;
+  margin: 0.75rem 0;
+  border-radius: 1rem;
+  background: var(--surface-secondary);
 }
-.review-details summary {
-  cursor: pointer;
+.review-details .disclosure__heading {
+  margin: 0;
+  font-size: var(--text-base);
+}
+.review-details .disclosure__trigger {
+  display: flex;
+  width: 100%;
   min-height: 44px;
-  padding: 0.6rem 0;
-  color: var(--primary);
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 1rem;
+  color: var(--accent);
   font-weight: 650;
+  cursor: pointer;
+}
+.review-details .disclosure__body {
+  padding: 0.5rem 1rem 1rem;
 }
 .application-card {
   overflow-wrap: anywhere;
@@ -897,6 +935,9 @@ input[type='file']::file-selector-button {
   .steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .steps.steps-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .plans-grid {
   display: grid;
@@ -905,7 +946,17 @@ input[type='file']::file-selector-button {
 .plan-card {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+}
+.plan-card .card__footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--separator);
+}
+/* The middle plan carries the accent so the row has a visual centre. */
+.plan-card:nth-child(2) {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    var(--surface-shadow);
 }
 .plan-price {
   font-size: 2rem;

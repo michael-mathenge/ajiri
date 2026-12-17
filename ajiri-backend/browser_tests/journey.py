@@ -642,7 +642,10 @@ class BrowserJourney(LiveServerTestCase):
             audit(self, page, 'cv-preview-light')
             approve = page.get_by_role('button', name='Approve this CV version', exact=True)
             expect(approve).to_be_disabled()
-            page.get_by_label('I have reviewed this CV and approve this version.').check()
+            box = page.get_by_label('I have reviewed this CV and approve this version.')
+            # HeroUI draws the box over the real input; click what a person clicks.
+            page.locator('label', has=box).locator('[data-slot=checkbox-control]').click()
+            expect(box).to_be_checked()
             approve.click()
             with page.expect_download() as downloaded:
                 page.get_by_role('button', name='Download approved CV (revision 2)', exact=True).click()
@@ -832,7 +835,10 @@ class BrowserJourney(LiveServerTestCase):
             expect(record).to_be_disabled()
             expect(page.get_by_role('button', name='Send this authorized application', exact=True)).to_have_count(0)
             audit(self, page, 'application-email-plan')
-            page.get_by_label(re.compile('I authorize Ajiri to email this exact application')).check()
+            box = page.get_by_label(re.compile('I authorize Ajiri to email this exact application'))
+            # HeroUI draws the box over the real input; click what a person clicks.
+            page.locator('label', has=box).locator('[data-slot=checkbox-control]').click()
+            expect(box).to_be_checked()
             record.click()
             send = page.get_by_role('button', name='Send this authorized application', exact=True)
             expect(send).to_be_enabled()

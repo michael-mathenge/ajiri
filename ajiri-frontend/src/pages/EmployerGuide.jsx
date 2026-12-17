@@ -1,18 +1,16 @@
 import { Link } from 'react-router-dom'
-import { Button, Card } from '../components/ui'
+import { Button, Card, PageHeader } from '../components/ui'
 
 export default function EmployerGuide() {
   return (
     <div className="stack page-stack">
       <section>
-        <span className="eyebrow">FOR EMPLOYERS</span>
-        <h1>Credible vacancies, reviewed before publication.</h1>
-        <p className="lead">
-          Publish your organisation’s original vacancy on Ajiri with an explicit
-          closing date. An independent staff review is required before it
-          appears to job seekers.
-        </p>
-        <p>
+        <PageHeader
+          eyebrow="FOR EMPLOYERS"
+          title="Credible vacancies, reviewed before publication."
+          lead="Publish your organisation’s original vacancy on Ajiri with an explicit closing date. An independent staff review is required before it appears to job seekers."
+        />
+        <p className="muted">
           Employer onboarding is a pilot. Verify your current account email
           before submitting. Onboarding must be confirmed with each pilot
           employer, and an independent staff reviewer must approve the
@@ -36,25 +34,50 @@ export default function EmployerGuide() {
       </Card>
       <Card className="stack">
         <h2>How review works</h2>
-        <ol className="stack list-decimal pl-6">
+        <ol className="steps steps-pair">
           <li>
-            Submit your organisation and vacancy from your signed-in workspace.
-            Submission keeps the vacancy pending; it does not publish it.
+            <span className="step-number" aria-hidden="true">
+              1
+            </span>
+            <span>
+              {' '}
+              Submit your organisation and vacancy from your signed-in
+              workspace. Submission keeps the vacancy pending; it does not
+              publish it.
+            </span>
           </li>
           <li>
-            A staff reviewer checks the organisation, authority to advertise,
-            official source and application destination, closing date and
-            absence of applicant fees.
+            <span className="step-number" aria-hidden="true">
+              2
+            </span>
+            <span>
+              {' '}
+              A staff reviewer checks the organisation, authority to advertise,
+              official source and application destination, closing date and
+              absence of applicant fees.
+            </span>
           </li>
           <li>
-            The reviewer must be different from the submitting account. If an
-            independent review cannot be completed, the vacancy stays
-            unpublished.
+            <span className="step-number" aria-hidden="true">
+              3
+            </span>
+            <span>
+              {' '}
+              The reviewer must be different from the submitting account. If an
+              independent review cannot be completed, the vacancy stays
+              unpublished.
+            </span>
           </li>
           <li>
-            A decision records its reason, time and the reviewed revision.
-            Changed information needs review again; no approval or review time
-            is guaranteed.
+            <span className="step-number" aria-hidden="true">
+              4
+            </span>
+            <span>
+              {' '}
+              A decision records its reason, time and the reviewed revision.
+              Changed information needs review again; no approval or review time
+              is guaranteed.
+            </span>
           </li>
         </ol>
       </Card>

@@ -2,6 +2,8 @@ import Dialog from '../components/Dialog'
 import { rateLimitMessage } from '../lib/errors'
 import { useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { Disclosure } from '@heroui/react'
+import CheckField from '../components/CheckField'
 import { Link } from 'react-router-dom'
 import apiClient from '../api/client'
 import DownloadButton from '../components/DownloadButton'
@@ -17,6 +19,7 @@ import {
   ErrorState,
   LoadingState,
   Pagination,
+  PageHeader,
 } from '../components/ui'
 
 export function ApplicationRow({ application: app, onUpdate }) {
@@ -93,107 +96,114 @@ export function ApplicationRow({ application: app, onUpdate }) {
           </time>
         </p>
       )}
-      <details className="review-details">
-        <summary>Review application</summary>
-        <div className="stack mt-4">
-          <ApplicationPackageEditor
-            applicationId={app.id}
-            readOnly={!dismissible}
-          />
-          <p>
-            Original application documents (saving a new package does not
-            replace these):
-          </p>
-          <div className="action-group">
-            {app.generated_cv && (
-              <DownloadButton
-                path={`/jobs/applications/${app.id}/documents/cv/`}
-                filename="Application_CV.docx"
-              >
-                Download CV
-              </DownloadButton>
-            )}
-            {app.generated_cover_letter && (
-              <DownloadButton
-                path={`/jobs/applications/${app.id}/documents/cover-letter/`}
-                filename="Application_Cover_Letter.docx"
-              >
-                Download cover letter
-              </DownloadButton>
-            )}
-          </div>
-          {email && (
-            <div className="detail-block">
+      <Disclosure className="review-details">
+        <Disclosure.Heading>
+          <Disclosure.Trigger>
+            Review application
+            <Disclosure.Indicator />
+          </Disclosure.Trigger>
+        </Disclosure.Heading>
+        <Disclosure.Content>
+          <Disclosure.Body>
+            <div className="stack">
+              <ApplicationPackageEditor
+                applicationId={app.id}
+                readOnly={!dismissible}
+              />
               <p>
-                <strong>To:</strong> {app.application_email}
+                Original application documents (saving a new package does not
+                replace these):
               </p>
-              <p>
-                <strong>Subject:</strong> {app.email_subject}
-              </p>
-              <p className="job-copy">
-                {app.email_body || 'No email draft is available.'}
-              </p>
-            </div>
-          )}
-          {ready && email && (
-            <p>
-              Document approval alone never sends an email. Review the separate
-              email permission controls in the approved package.
-            </p>
-          )}
-          {ready && !email && (
-            <>
-              {!email && (
-                <>
+              <div className="action-group">
+                {app.generated_cv && (
+                  <DownloadButton
+                    path={`/jobs/applications/${app.id}/documents/cv/`}
+                    filename="Application_CV.docx"
+                  >
+                    Download CV
+                  </DownloadButton>
+                )}
+                {app.generated_cover_letter && (
+                  <DownloadButton
+                    path={`/jobs/applications/${app.id}/documents/cover-letter/`}
+                    filename="Application_Cover_Letter.docx"
+                  >
+                    Download cover letter
+                  </DownloadButton>
+                )}
+              </div>
+              {email && (
+                <div className="detail-block">
                   <p>
-                    Ajiri does not submit this application for you. Open the
-                    employer’s listing, follow its instructions and submit your
-                    application there.
+                    <strong>To:</strong> {app.application_email}
                   </p>
-                  {employerUrl ? (
-                    <a
-                      className="btn btn-outline"
-                      href={employerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => setOpened(true)}
-                    >
-                      Open employer listing
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <p role="alert" className="error-text">
-                      The employer link is unavailable. Open the job listing for
-                      source details.
-                    </p>
+                  <p>
+                    <strong>Subject:</strong> {app.email_subject}
+                  </p>
+                  <p className="job-copy">
+                    {app.email_body || 'No email draft is available.'}
+                  </p>
+                </div>
+              )}
+              {ready && email && (
+                <p>
+                  Document approval alone never sends an email. Review the
+                  separate email permission controls in the approved package.
+                </p>
+              )}
+              {ready && !email && (
+                <>
+                  {!email && (
+                    <>
+                      <p>
+                        Ajiri does not submit this application for you. Open the
+                        employer’s listing, follow its instructions and submit
+                        your application there.
+                      </p>
+                      {employerUrl ? (
+                        <a
+                          className="btn btn-outline"
+                          href={employerUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setOpened(true)}
+                        >
+                          Open employer listing
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : (
+                        <p role="alert" className="error-text">
+                          The employer link is unavailable. Open the job listing
+                          for source details.
+                        </p>
+                      )}
+                    </>
                   )}
+                  <CheckField
+                    checked={reviewed}
+                    disabled={busy || (!email && !opened)}
+                    onChange={setReviewed}
+                  >
+                    {email
+                      ? 'I reviewed the documents and email, and approve sending.'
+                      : 'I submitted my application on the employer’s website.'}
+                  </CheckField>
+                  <Button
+                    disabled={busy || !reviewed || (!email && !employerUrl)}
+                    onClick={() => act('send')}
+                  >
+                    {busy
+                      ? 'Updating…'
+                      : email
+                        ? 'Send application'
+                        : 'Confirm external submission'}
+                  </Button>
                 </>
               )}
-              <label className="check-field">
-                <input
-                  type="checkbox"
-                  checked={reviewed}
-                  disabled={busy || (!email && !opened)}
-                  onChange={(event) => setReviewed(event.target.checked)}
-                />
-                {email
-                  ? 'I reviewed the documents and email, and approve sending.'
-                  : 'I submitted my application on the employer’s website.'}
-              </label>
-              <Button
-                disabled={busy || !reviewed || (!email && !employerUrl)}
-                onClick={() => act('send')}
-              >
-                {busy
-                  ? 'Updating…'
-                  : email
-                    ? 'Send application'
-                    : 'Confirm external submission'}
-              </Button>
-            </>
-          )}
-        </div>
-      </details>
+            </div>
+          </Disclosure.Body>
+        </Disclosure.Content>
+      </Disclosure>
       {app.status === 'sent' && (
         <p className="status-text">
           {app.delivery_evidence?.label ||
@@ -210,12 +220,19 @@ export function ApplicationRow({ application: app, onUpdate }) {
         ['accepted', 'unknown', 'reserved', 'definite_failure'].includes(
           app.delivery_evidence.kind
         ) && <p className="status-text">{app.delivery_evidence.label}</p>}
-      <details className="review-details">
-        <summary>Track my progress</summary>
-        <div className="mt-4">
-          <ApplicationProgress application={app} onUpdate={onUpdate} />
-        </div>
-      </details>
+      <Disclosure className="review-details">
+        <Disclosure.Heading>
+          <Disclosure.Trigger>
+            Track my progress
+            <Disclosure.Indicator />
+          </Disclosure.Trigger>
+        </Disclosure.Heading>
+        <Disclosure.Content>
+          <Disclosure.Body>
+            <ApplicationProgress application={app} onUpdate={onUpdate} />
+          </Disclosure.Body>
+        </Disclosure.Content>
+      </Disclosure>
       {app.status === 'dismissed' && (
         <div className="stack">
           <p className="status-text">
@@ -271,13 +288,11 @@ export default function Applications() {
   if (loading) return <LoadingState label="Loading applications" />
   if (error) return <ErrorState onRetry={retry}>{error}</ErrorState>
   return (
-    <div className="stack">
-      <div>
-        <h1>My applications</h1>
-        <p className="lead">
-          Review each draft before you send or confirm a submission.
-        </p>
-      </div>
+    <div className="stack page-stack">
+      <PageHeader
+        title="My applications"
+        lead="Review each draft before you send or confirm a submission."
+      />
       {!data.results.length ? (
         <EmptyState
           title="Your next step starts with a job"

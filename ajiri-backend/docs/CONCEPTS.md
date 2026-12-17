@@ -504,6 +504,8 @@ HeroUI v3 is a component library built on React Aria and Tailwind CSS v4. Pages 
 ## heroui-visual-theme
 The page look comes from HeroUI's default theme: neutral greys, white surfaces lifted by a soft shadow ring, rounded cards and filled fields. index.css sets only Ajiri's green `--accent` (emerald in light, mint in dark) and three tones HeroUI's defaults miss for accessibility: `--muted` and `--danger` text reach WCAG AA 4.5:1 on the page background, and `--field-border` gives empty fields a 3:1 edge. Ajiri's older token names (`--primary`, `--soft`, `--input-border`) are aliases of the HeroUI ones, so shared classes such as `.row` and `.job-card` follow the theme. The `:root` block is unlayered and beats HeroUI's dark theme, so every tone it sets is set again under `[data-theme='dark']`.
 
+Light-mode `--accent-hover` darkens instead of mixing toward white, because white button text on a lighter green falls below 4.5:1. Pages share one layout: `PageHeader` (eyebrow, the page's only `h1`, lead and actions) and HeroUI `Card` parts for sections. Section titles stay `h2` rather than `Card.Title` (an `h3`), to keep the heading order axe checks. Checkboxes use `CheckField`, a HeroUI Checkbox that keeps a real labelled input; browser tests click its drawn box, as a person does, and then assert the input is checked.
+
 ## protected-routes
 A protected route redirects a visitor to login when no access token is stored. React context keeps the navigation informed after login or logout; it is not a security boundary. Django validates every request, and the existing axios interceptor refreshes expired access tokens using the httpOnly cookie. The router remembers the internal destination so login can return the user there.
 

@@ -1,3 +1,4 @@
+import CheckField from './CheckField'
 import { useEffect, useId, useRef, useState } from 'react'
 import apiClient from '../api/client'
 import { useApiInvalidation } from '../hooks/useApiQuery'
@@ -235,16 +236,14 @@ function ReviewSession({ applicationId, packageId, revision, disabled }) {
             </p>
           ) : review.approvable ? (
             <>
-              <label className="check-field" htmlFor={`${id}-approve`}>
-                <input
-                  id={`${id}-approve`}
-                  type="checkbox"
-                  checked={checked}
-                  disabled={busy || uncertain}
-                  onChange={(event) => setChecked(event.target.checked)}
-                />
+              <CheckField
+                id={`${id}-approve`}
+                checked={checked}
+                disabled={busy || uncertain}
+                onChange={setChecked}
+              >
                 {review.approval_statement}
-              </label>
+              </CheckField>
               <Button
                 disabled={!checked || busy || uncertain}
                 onClick={approve}

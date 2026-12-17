@@ -67,6 +67,27 @@ export function Textarea({ className, ...props }) {
 export function Card(props) {
   return <HeroCard {...props} />
 }
+Card.Header = HeroCard.Header
+Card.Content = HeroCard.Content
+Card.Footer = HeroCard.Footer
+Card.Description = HeroCard.Description
+
+// One heading pattern for every page: eyebrow, h1, lead and actions.
+// see docs/CONCEPTS.md#heroui-visual-theme
+export function PageHeader({ eyebrow, title, lead, actions, headingRef }) {
+  return (
+    <div className="page-header">
+      <div className="page-header-text">
+        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+        <h1 ref={headingRef} tabIndex={headingRef ? -1 : undefined}>
+          {title}
+        </h1>
+        {lead && <p className="lead">{lead}</p>}
+      </div>
+      {actions && <div className="page-header-actions">{actions}</div>}
+    </div>
+  )
+}
 export function Badge({ children, color = 'default', ...props }) {
   return (
     <Chip color={color} variant="soft" {...props}>

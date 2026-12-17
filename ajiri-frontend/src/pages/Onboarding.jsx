@@ -11,6 +11,7 @@ import {
   Input,
   LoadingState,
   Textarea,
+  PageHeader,
 } from '../components/ui'
 import { Checkbox, Label, TextField } from '@heroui/react'
 import { apiErrors } from '../lib/errors'
@@ -327,13 +328,11 @@ export default function Onboarding() {
     }
   }
   return (
-    <div className="stack">
-      <div>
-        <h1>Set up your profile</h1>
-        <p className="lead">
-          Ajiri matches jobs to your skills, so tell us about yourself first.
-        </p>
-      </div>
+    <div className="stack page-stack">
+      <PageHeader
+        title="Set up your profile"
+        lead="Ajiri matches jobs to your skills, so tell us about yourself first."
+      />
       {stage ? (
         <Review {...stage} onBack={() => setStage(null)} />
       ) : (
