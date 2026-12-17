@@ -1,4 +1,21 @@
 @import 'tailwindcss' source('./');
+/* Only the HeroUI components Ajiri renders: the full sheet is ~40 KB gzipped,
+   loaded on every public first paint. Keep this list in HeroUI's own order.
+   see docs/CONCEPTS.md#heroui-primitives */
+@import '@heroui/styles/utilities';
+@import '@heroui/styles/variants';
+@import '@heroui/styles/base' layer(base);
+@import '@heroui/styles/themes/default' layer(theme);
+@import '@heroui/styles/components/close-button.css' layer(components);
+@import '@heroui/styles/components/pagination.css' layer(components);
+@import '@heroui/styles/components/button.css' layer(components);
+@import '@heroui/styles/components/chip.css' layer(components);
+@import '@heroui/styles/components/skeleton.css' layer(components);
+@import '@heroui/styles/components/toast.css' layer(components);
+@import '@heroui/styles/components/input.css' layer(components);
+@import '@heroui/styles/components/textarea.css' layer(components);
+@import '@heroui/styles/components/card.css' layer(components);
+@import '@heroui/styles/components/modal.css' layer(components);
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 :root {
@@ -23,6 +40,14 @@
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-display: clamp(2rem, 4vw, 3.35rem);
+  /* HeroUI reads these; they follow Ajiri's palette in both themes.
+     see docs/CONCEPTS.md#heroui-primitives */
+  --accent: var(--primary);
+  --accent-foreground: var(--primary-foreground);
+  --field-background: var(--surface);
+  --field-border: var(--input-border);
+  --field-border-width: 1px;
+  --field-radius: 0.6rem;
   font:
     16px/1.6 ui-sans-serif,
     system-ui,
@@ -68,13 +93,14 @@ body {
   display: flex;
   flex-direction: column;
 }
-a {
+/* Links styled as HeroUI buttons take the button's colours, not the link's. */
+a:not(.button) {
   color: var(--primary);
   /* Inline links must remain identifiable without colour alone. */
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-a:hover {
+a:not(.button):hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -155,14 +181,6 @@ p {
   font-weight: 750;
   letter-spacing: 0.14em;
 }
-.card {
-  padding: 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  min-width: 0;
-}
 .btn {
   min-height: 44px;
   display: inline-flex;
@@ -202,21 +220,6 @@ a.btn:hover {
 .btn-ghost:hover:not(:disabled) {
   background: var(--soft);
 }
-.input,
-.field input {
-  width: 100%;
-  min-height: 48px;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid var(--input-border);
-  border-radius: 0.6rem;
-  background: var(--surface);
-  color: var(--foreground);
-  font-size: 1rem;
-}
-.input::placeholder {
-  color: var(--muted);
-  opacity: 1;
-}
 textarea.input {
   min-height: 120px;
   resize: vertical;
@@ -231,7 +234,6 @@ textarea.input {
   font-size: 0.875rem;
   font-weight: 650;
 }
-.badge,
 .match,
 .stamp {
   display: inline-flex;
@@ -245,7 +247,6 @@ textarea.input {
   font-weight: 650;
   line-height: 1.5;
 }
-.badge-success,
 .match {
   background: var(--soft);
   color: var(--primary);
@@ -326,7 +327,7 @@ textarea.input {
   display: flex;
   flex-direction: column;
 }
-.nav-links > a:not(.btn) {
+.nav-links > a:not(.button) {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -339,7 +340,7 @@ textarea.input {
   white-space: nowrap;
   text-decoration: none;
 }
-.nav-links > a:not(.btn):hover {
+.nav-links > a:not(.button):hover {
   text-decoration: underline;
 }
 .nav-links > a.active {
@@ -479,13 +480,6 @@ textarea.input {
   gap: 0.3rem;
   align-items: center;
 }
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  font-size: 0.875rem;
-}
 .safety-note {
   text-align: center;
   font-size: 0.8rem;
@@ -557,16 +551,6 @@ textarea.input {
 .cv-preview ul {
   list-style: disc;
   padding-inline-start: 1.5rem;
-}
-.skeleton {
-  background: var(--border);
-  border-radius: 0.3rem;
-  animation: pulse 1.8s ease-in-out infinite;
-}
-@keyframes pulse {
-  50% {
-    opacity: 0.45;
-  }
 }
 .auth-layout {
   display: grid;
@@ -641,61 +625,6 @@ textarea.input {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   margin: 1.25rem 0 0;
-}
-.dialog-overlay {
-  position: fixed;
-  inset: 0;
-  background: #0009;
-  z-index: 40;
-}
-.dialog-content {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: min(92vw, 520px);
-  max-height: 85svh;
-  overflow-y: auto;
-  padding: 2rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  z-index: 50;
-  box-shadow: var(--shadow);
-}
-.dialog-content h2 {
-  padding-right: 1.5rem;
-}
-.dialog-close {
-  position: absolute;
-  right: 0.5rem;
-  top: 0.5rem;
-  padding: 0.5rem;
-}
-.toast-viewport {
-  position: fixed;
-  bottom: 1rem;
-  right: 1rem;
-  width: min(390px, calc(100vw - 2rem));
-  z-index: 60;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.toast {
-  background: var(--surface);
-  border: 1px solid var(--input-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1.25rem 3.5rem 1.25rem 1.25rem;
-  position: relative;
-  font-size: 0.875rem;
-}
-.toast button {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  padding: 0.5rem;
 }
 /* Keep existing Phase 2 screens usable while they adopt the new components. */
 .form-card {

@@ -1,26 +1,30 @@
-import * as ToastPrimitive from '@radix-ui/react-toast'
-import { X } from 'lucide-react'
-import { Button } from './ui'
+import { useEffect } from 'react'
+import { Toast, ToastQueue } from '@heroui/react'
+
+// One queue for the app; ToastProvider hands each new message over by key.
+const queue = new ToastQueue()
+let shownKey = null
 
 export default function ToastMessage({ toast }) {
+  useEffect(() => {
+    // Strict mode runs effects twice; a key is only ever queued once.
+    if (shownKey === toast.key) return
+    shownKey = toast.key
+    queue.add({ title: toast.title, description: toast.description })
+  }, [toast])
   return (
-    <ToastPrimitive.Provider swipeDirection="right">
-      <ToastPrimitive.Root key={toast.key} className="toast" defaultOpen>
-        <ToastPrimitive.Title className="font-semibold">
-          {toast.title}
-        </ToastPrimitive.Title>
-        {toast.description && (
-          <ToastPrimitive.Description className="muted">
-            {toast.description}
-          </ToastPrimitive.Description>
-        )}
-        <ToastPrimitive.Close asChild>
-          <Button variant="ghost" aria-label="Dismiss notification">
-            <X size={18} />
-          </Button>
-        </ToastPrimitive.Close>
-      </ToastPrimitive.Root>
-      <ToastPrimitive.Viewport className="toast-viewport" />
-    </ToastPrimitive.Provider>
+    <Toast.Provider placement="bottom end" queue={queue}>
+      {({ toast: item }) => (
+        <Toast toast={item}>
+          <Toast.Content>
+            <Toast.Title>{item.content.title}</Toast.Title>
+            {item.content.description && (
+              <Toast.Description>{item.content.description}</Toast.Description>
+            )}
+          </Toast.Content>
+          <Toast.CloseButton aria-label="Dismiss notification" />
+        </Toast>
+      )}
+    </Toast.Provider>
   )
 }

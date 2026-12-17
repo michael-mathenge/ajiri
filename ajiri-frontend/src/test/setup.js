@@ -6,3 +6,10 @@ import { afterEach } from 'vitest'
 // see docs/CONCEPTS.md#component-flow-tests
 
 afterEach(() => cleanup())
+
+// jsdom has no layout engine; HeroUI's toast stack measures heights with this.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}

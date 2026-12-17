@@ -1,6 +1,6 @@
-import * as DialogPrimitive from '@radix-ui/react-dialog'
+import { useId } from 'react'
+import { Button, Modal } from '@heroui/react'
 import { X } from 'lucide-react'
-import { Button } from './ui'
 
 // Load dialog primitives only with screens that use them.
 // see docs/CONCEPTS.md#schema-forms
@@ -12,30 +12,35 @@ export default function Dialog({
   open,
   onOpenChange,
 }) {
+  const descriptionId = useId()
+  // Without `open` the trigger owns the state; with it the page does.
+  const state =
+    open === undefined ? undefined : { isOpen: open, setOpen: onOpenChange }
   return (
-    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
-      <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger>
-      <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="dialog-overlay" />
-        <DialogPrimitive.Content className="dialog-content">
-          <DialogPrimitive.Title className="text-xl font-semibold">
-            {title}
-          </DialogPrimitive.Title>
-          <DialogPrimitive.Description className="muted mt-2 mb-6">
-            {description}
-          </DialogPrimitive.Description>
-          {children}
-          <DialogPrimitive.Close asChild>
+    <Modal state={state}>
+      {trigger}
+      <Modal.Backdrop>
+        <Modal.Container>
+          <Modal.Dialog aria-describedby={descriptionId}>
             <Button
+              slot="close"
+              isIconOnly
               variant="ghost"
-              className="dialog-close"
               aria-label="Close dialog"
+              className="absolute end-3 top-3"
             >
-              <X size={20} />
+              <X size={20} aria-hidden="true" />
             </Button>
-          </DialogPrimitive.Close>
-        </DialogPrimitive.Content>
-      </DialogPrimitive.Portal>
-    </DialogPrimitive.Root>
+            <Modal.Header>
+              <Modal.Heading>{title}</Modal.Heading>
+              <p id={descriptionId} className="muted mt-2">
+                {description}
+              </p>
+            </Modal.Header>
+            <Modal.Body>{children}</Modal.Body>
+          </Modal.Dialog>
+        </Modal.Container>
+      </Modal.Backdrop>
+    </Modal>
   )
 }
