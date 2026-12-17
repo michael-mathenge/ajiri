@@ -22,7 +22,12 @@ export default function ToastMessage({ toast }) {
               <Toast.Description>{item.content.description}</Toast.Description>
             )}
           </Toast.Content>
-          <Toast.CloseButton aria-label="Dismiss notification" />
+          {/* HeroUI shows this only on hover; keep it visible for touch and
+              keyboard users, at Ajiri's 44px target. */}
+          <Toast.CloseButton
+            aria-label="Dismiss notification"
+            className="pointer-events-auto static ms-auto size-11 opacity-100"
+          />
         </Toast>
       )}
     </Toast.Provider>

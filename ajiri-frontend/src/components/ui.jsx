@@ -142,6 +142,7 @@ export function Pagination({ page, hasNext, hasPrevious, onChange }) {
       <HeroPagination.Content>
         <HeroPagination.Item>
           <HeroPagination.Previous
+            className={TOUCH}
             isDisabled={!hasPrevious}
             onPress={() => onChange(page - 1)}
           >
@@ -151,6 +152,7 @@ export function Pagination({ page, hasNext, hasPrevious, onChange }) {
         </HeroPagination.Item>
         <HeroPagination.Item>
           <HeroPagination.Next
+            className={TOUCH}
             isDisabled={!hasNext}
             onPress={() => onChange(page + 1)}
           >

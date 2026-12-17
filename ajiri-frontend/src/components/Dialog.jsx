@@ -27,7 +27,7 @@ export default function Dialog({
               isIconOnly
               variant="ghost"
               aria-label="Close dialog"
-              className="absolute end-3 top-3"
+              className="absolute end-3 top-3 min-h-11 min-w-11"
             >
               <X size={20} aria-hidden="true" />
             </Button>
