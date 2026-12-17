@@ -242,7 +242,9 @@ class CertificateMigrationTests(TransactionTestCase):
             values = {}
             for name in names:
                 cursor.execute('SELECT * FROM '+connection.ops.quote_name(name))
-                values[name] = sorted(map(repr, cursor.fetchall()))
+                # Later additive migrations may append columns; existing ones must not change.
+                columns = ', '.join(connection.ops.quote_name(c[0]) for c in cursor.description)
+                values[name] = (columns, sorted(map(repr, cursor.fetchall())))
             cursor.execute("SELECT name, sql FROM sqlite_master WHERE type='trigger' ORDER BY name")
             triggers = cursor.fetchall()
             self.assertEqual(len(triggers), 3)
@@ -255,8 +257,8 @@ class CertificateMigrationTests(TransactionTestCase):
         self.assertEqual(restored.profile.user.password, 'synthetic-hash-unchanged')
         self.assertEqual(hashlib.sha256(private.read_bytes()).hexdigest(), digest)
         with connection.cursor() as cursor:
-            for name, rows in values.items():
-                cursor.execute('SELECT * FROM '+connection.ops.quote_name(name))
+            for name, (columns, rows) in values.items():
+                cursor.execute('SELECT '+columns+' FROM '+connection.ops.quote_name(name))
                 self.assertEqual(sorted(map(repr, cursor.fetchall())), rows, name)
             cursor.execute("SELECT name, sql FROM sqlite_master WHERE type='trigger' ORDER BY name")
             self.assertEqual(cursor.fetchall(), triggers)

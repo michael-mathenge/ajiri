@@ -1,6 +1,10 @@
 import { lazy } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
-import AppShell, { AuthProvider, ProtectedRoute } from './components/AppShell'
+import AppShell, {
+  AuthProvider,
+  ProtectedRoute,
+  RequireReadyProfile,
+} from './components/AppShell'
 import { Button, EmptyState, ToastProvider } from './components/ui'
 import './App.css'
 import PageErrorBoundary from './components/PageErrorBoundary'
@@ -27,10 +31,17 @@ const Subscriptions = lazy(() => import('./pages/Subscriptions'))
 const AccountRecovery = lazy(() => import('./pages/AccountRecovery'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const AlertUnsubscribe = lazy(() => import('./pages/AlertUnsubscribe'))
+const Onboarding = lazy(() => import('./pages/Onboarding'))
 
 function Home() {
   const { signedIn } = useAuth()
-  return signedIn ? <JobList /> : <Showcase />
+  return signedIn ? (
+    <RequireReadyProfile>
+      <JobList />
+    </RequireReadyProfile>
+  ) : (
+    <Showcase />
+  )
 }
 
 export default function App() {
@@ -44,14 +55,17 @@ export default function App() {
               <Route path="/employer-guide" element={<EmployerGuide />} />
               <Route path="/about" element={<Showcase />} />
               <Route element={<ProtectedRoute />}>
-                <Route path="/jobs/:id" element={<JobDetail />} />
+                <Route path="/onboarding" element={<Onboarding />} />
+                <Route element={<RequireReadyProfile />}>
+                  <Route path="/jobs/:id" element={<JobDetail />} />
+                  <Route path="/saved-searches" element={<SavedSearches />} />
+                  <Route path="/suggestions" element={<Suggestions />} />
+                  <Route path="/saved-jobs" element={<SavedJobs />} />
+                </Route>
                 <Route path="/applications" element={<Applications />} />
                 <Route path="/notifications" element={<Notifications />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/employers" element={<Employers />} />
-                <Route path="/saved-searches" element={<SavedSearches />} />
-                <Route path="/suggestions" element={<Suggestions />} />
-                <Route path="/saved-jobs" element={<SavedJobs />} />
                 <Route path="/employers/review" element={<EmployerReview />} />
                 <Route path="/cv-builder" element={<CVBuilder />} />
                 <Route

@@ -1,0 +1,1 @@
+function e(e){return e?/\.(pdf|doc|docx)$/i.test(e.name)?e.size>5242880?`Your CV must be 5 MB or smaller.`:e.size===0?`The selected file is empty.`:``:`Use a PDF, DOC or DOCX file.`:`Choose a CV file first.`}export{e as t};

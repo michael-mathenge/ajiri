@@ -1814,3 +1814,36 @@ locked graph and test the application with synthetic data before rebuilding publ
 assets. Vite is a local development tool; deploy only its static output. Dependency
 updates never authorize transport activation, authentication rewrites or public
 private-file access. See ../../docs/MAINTENANCE_REVIEW_2026-11-20.md for evidence.
+
+## cv-import-extraction
+
+A seeker can start their profile from an existing CV. The upload is validated and
+scanned as before, then its text is read on our own server (pypdf for PDF,
+python-docx for DOCX) and mapped onto the CV builder schema by rules: contact
+patterns, section headings, date ranges and the shared skill vocabulary. Nothing
+is sent to an outside service. The mapping is only a proposal: the seeker reviews
+and edits every field before anything is saved, uncertain fields are listed for
+review, entries that fail the builder's validators are dropped with a warning
+rather than guessed, and the raw extracted text is never stored. Legacy .doc files
+and scanned image PDFs have no readable text; the seeker is told so and can build
+the profile from scratch. Extraction is bounded by pages, characters and time.
+
+## skill-dictionary
+
+CV import and vacancy ingestion share one skill vocabulary, so "MS Excel" on a CV
+and "Excel" in a vacancy become the same Skill and the match score stays honest.
+Aliases map to canonical names; unknown skills from a seeker's own list are kept
+but bounded. Free-text scanning skips short or common-word aliases ("go", "word")
+that would create false matches. Extend the vocabulary in one place, with a test.
+
+## profile-first-onboarding
+
+A seeker builds a minimal profile before browsing jobs, because matching scores
+jobs against it and an empty profile only ever sees zero-match lists. Ready means a
+name, a location, a headline and at least three skills; the API reports what is
+missing so the client can send the seeker to onboarding. The seeker either imports
+a CV (see #cv-import-extraction) or starts from scratch, reviews the fields, then
+confirms once: the same reviewed content fills the profile and the CV builder draft
+so they start in agreement. The first completion time is kept even if the seeker
+later removes fields, so it records when onboarding happened rather than whether
+the profile is complete today.

@@ -4,6 +4,7 @@ into native Python datatypes that can easily be rendered into JSON, XML, or othe
 from rest_framework import serializers
 from .models import Profile, Skill
 from .upload_validation import validate_cv_upload
+from .onboarding import profile_status
 
 
 class SkillSerializer(serializers.ModelSerializer):
@@ -36,6 +37,9 @@ class ProfileSerializer(serializers.ModelSerializer):
     email = serializers.EmailField(source='user.email', read_only=True)
     full_name = serializers.CharField(required=False, allow_blank=True, max_length=255)
     phone_number = serializers.CharField(required=False, allow_blank=True, allow_null=True, max_length=20)
+    # Lets the client gate job browsing without a second request.
+    # see docs/CONCEPTS.md#profile-first-onboarding
+    onboarding = serializers.SerializerMethodField()
 
     class Meta:
         model = Profile
@@ -44,7 +48,7 @@ class ProfileSerializer(serializers.ModelSerializer):
             'skills', 'skill_names', 'cv_file', 'updated_at', 'email',
             'full_name', 'phone_number',
             'notify_email', 'notify_in_app',
-            'privacy_consented_at', 'privacy_policy_version',
+            'privacy_consented_at', 'privacy_policy_version', 'onboarding',
         )
         read_only_fields = ('updated_at', 'privacy_consented_at', 'privacy_policy_version', 'notify_email')
 
@@ -59,6 +63,9 @@ class ProfileSerializer(serializers.ModelSerializer):
         data['full_name'] = instance.user.full_name
         data['phone_number'] = instance.user.phone_number
         return data
+
+    def get_onboarding(self, instance) -> dict:
+        return profile_status(instance)
 
     def validate_cv_file(self, value):
         return validate_cv_upload(value) if value else value

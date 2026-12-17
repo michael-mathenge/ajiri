@@ -194,7 +194,8 @@ export function ProfileEditor({ profile }) {
         <h2>Your CV</h2>
         <p className="muted">
           Upload a PDF, DOC or DOCX, up to 5 MB. Generated documents use your
-          profile fields; uploaded CV text is not extracted.
+          profile fields. To fill your profile from a CV, use{' '}
+          <Link to="/onboarding">profile set-up</Link>.
         </p>
         <form
           noValidate
