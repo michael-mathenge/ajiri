@@ -347,6 +347,8 @@ serves the built React app: `WHITENOISE_ROOT` points at `frontend_build/`, so
 (`media/`) — on PythonAnywhere that folder gets its own static-files mapping
 on the Web tab.
 
+## precompressed-assets
+Browsers download far fewer bytes when a server sends text files gzip-compressed, and phones on mobile data feel that most. WhiteNoise will send `app.js.gz` instead of `app.js` when the browser accepts gzip and the `.gz` file exists, but it never compresses anything itself. So the Vite build writes a `.gz` copy next to each JavaScript, CSS and SVG file. Gzip output is deterministic for the same input and Node version once the header byte naming the operating system is fixed, which keeps CI's `frontend_build` comparison exact. The Lighthouse budgets measure the compressed transfer, the same bytes real visitors download.
 ## spa-fallback-route
 React Router changes the URL in the browser without asking the server, so a
 page like `/jobs/5` exists only client-side. If you refresh on it, the
