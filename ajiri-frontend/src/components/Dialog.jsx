@@ -31,7 +31,8 @@ export default function Dialog({
             >
               <X size={20} aria-hidden="true" />
             </Button>
-            <Modal.Header>
+            {/* End padding keeps a long title clear of the close button. */}
+            <Modal.Header className="pe-14">
               <Modal.Heading>{title}</Modal.Heading>
               <p id={descriptionId} className="muted mt-2">
                 {description}

@@ -206,7 +206,15 @@ export default function AppShell() {
         </div>
       </header>
       <main id="main-content" tabIndex={-1} className="container">
-        <Suspense fallback={<LoadingState label="Loading page" />}>
+        {/* A full-screen placeholder keeps the footer below the fold, so it
+            does not jump when the page arrives (counted as layout shift). */}
+        <Suspense
+          fallback={
+            <div className="min-h-svh">
+              <LoadingState label="Loading page" />
+            </div>
+          }
+        >
           <Outlet />
         </Suspense>
       </main>
