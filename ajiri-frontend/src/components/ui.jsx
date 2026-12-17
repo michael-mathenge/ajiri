@@ -1,58 +1,81 @@
 import { lazy, Suspense, useState } from 'react'
+import {
+  Button as HeroButton,
+  buttonVariants,
+  Card as HeroCard,
+  Chip,
+  Input as HeroInput,
+  Pagination as HeroPagination,
+  Skeleton as HeroSkeleton,
+  TextArea,
+} from '@heroui/react'
 import { ToastContext } from '../hooks/useToast'
 import { Slot } from '@radix-ui/react-slot'
-import { cva } from 'class-variance-authority'
-import { ArrowLeft, ArrowRight, SearchX } from 'lucide-react'
+import { SearchX } from 'lucide-react'
 import { cn } from '../lib/utils'
 
-const buttonVariants = cva('btn', {
-  variants: {
-    variant: {
-      default: 'btn-primary',
-      outline: 'btn-outline',
-      ghost: 'btn-ghost',
-    },
-  },
-  defaultVariants: { variant: 'default' },
-})
+// Pages keep Ajiri's variant names; HeroUI supplies the look.
+// see docs/CONCEPTS.md#heroui-primitives
+const HERO_VARIANT = { default: 'primary', outline: 'outline', ghost: 'ghost' }
+// HeroUI buttons are 36px and never wrap; Ajiri keeps 44px touch targets and
+// lets long labels wrap inside narrow phone layouts.
+const TOUCH = 'h-auto min-h-11 max-w-full whitespace-normal'
 
 // Slot keeps a linked button as one accessible anchor, rather than nested controls.
 // see docs/CONCEPTS.md#composable-ui
 export function Button({
   asChild = false,
-  variant,
+  variant = 'default',
   className,
-  type = 'button',
   ...props
 }) {
-  const Component = asChild ? Slot : 'button'
+  if (asChild)
+    return (
+      <Slot
+        className={cn(
+          buttonVariants({ variant: HERO_VARIANT[variant] }),
+          TOUCH,
+          className
+        )}
+        {...props}
+      />
+    )
+  const { disabled, type = 'button', ...rest } = props
   return (
-    <Component
-      {...(!asChild && { type })}
-      className={cn(buttonVariants({ variant }), className)}
-      {...props}
+    <HeroButton
+      type={type}
+      variant={HERO_VARIANT[variant]}
+      isDisabled={disabled}
+      className={cn(TOUCH, className)}
+      {...rest}
     />
   )
 }
-export function Input({ className, ...props }) {
-  return <input className={cn('input', className)} {...props} />
+export function Input(props) {
+  return <HeroInput fullWidth {...props} />
 }
+// HeroUI's Select is a custom listbox, not a native control; the native select
+// keeps keyboard, autofill and test behaviour and takes HeroUI's field styling.
 export function Select({ className, ...props }) {
-  return <select className={cn('input', className)} {...props} />
+  return <select className={cn('input w-full', className)} {...props} />
 }
 export function Textarea({ className, ...props }) {
-  return <textarea className={cn('input', className)} {...props} />
+  return <TextArea fullWidth className={cn('min-h-30', className)} {...props} />
 }
-export function Card({ className, ...props }) {
-  return <div className={cn('card', className)} {...props} />
+export function Card(props) {
+  return <HeroCard {...props} />
 }
-export function Badge({ className, ...props }) {
-  return <span className={cn('badge', className)} {...props} />
+export function Badge({ children, color = 'default', ...props }) {
+  return (
+    <Chip color={color} variant="soft" {...props}>
+      <Chip.Label>{children}</Chip.Label>
+    </Chip>
+  )
 }
 export function MatchScore({ score }) {
   if (score == null) return null
   return (
-    <Badge className={score >= 70 ? 'badge-success' : ''}>
+    <Badge color={score >= 70 ? 'accent' : 'default'}>
       {score}% skill match
     </Badge>
   )
@@ -65,15 +88,13 @@ export function ApplicationStatus({ status }) {
     dismissed: 'Dismissed',
   }
   return (
-    <Badge className={status === 'sent' ? 'badge-success' : ''}>
+    <Badge color={status === 'sent' ? 'accent' : 'default'}>
       {labels[status] || status}
     </Badge>
   )
 }
-export function Skeleton({ className, ...props }) {
-  return (
-    <div aria-hidden="true" className={cn('skeleton', className)} {...props} />
-  )
+export function Skeleton(props) {
+  return <HeroSkeleton aria-hidden="true" {...props} />
 }
 export function LoadingState({ label = 'Loading…' }) {
   return (
@@ -114,25 +135,33 @@ export function ErrorState({ children, onRetry }) {
 }
 export function Pagination({ page, hasNext, hasPrevious, onChange }) {
   return (
-    <nav className="pagination" aria-label="Pagination">
-      <Button
-        variant="outline"
-        disabled={!hasPrevious}
-        onClick={() => onChange(page - 1)}
-      >
-        <ArrowLeft size={16} aria-hidden="true" />
-        Previous
-      </Button>
-      <span aria-live="polite">Page {page}</span>
-      <Button
-        variant="outline"
-        disabled={!hasNext}
-        onClick={() => onChange(page + 1)}
-      >
-        Next
-        <ArrowRight size={16} aria-hidden="true" />
-      </Button>
-    </nav>
+    <HeroPagination className="mt-6">
+      <HeroPagination.Summary>
+        <span aria-live="polite">Page {page}</span>
+      </HeroPagination.Summary>
+      <HeroPagination.Content>
+        <HeroPagination.Item>
+          <HeroPagination.Previous
+            className={TOUCH}
+            isDisabled={!hasPrevious}
+            onPress={() => onChange(page - 1)}
+          >
+            <HeroPagination.PreviousIcon />
+            <span>Previous</span>
+          </HeroPagination.Previous>
+        </HeroPagination.Item>
+        <HeroPagination.Item>
+          <HeroPagination.Next
+            className={TOUCH}
+            isDisabled={!hasNext}
+            onPress={() => onChange(page + 1)}
+          >
+            <span>Next</span>
+            <HeroPagination.NextIcon />
+          </HeroPagination.Next>
+        </HeroPagination.Item>
+      </HeroPagination.Content>
+    </HeroPagination>
   )
 }
 // Notifications need their primitives only after an action produces a toast.

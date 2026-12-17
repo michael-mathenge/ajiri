@@ -496,7 +496,10 @@ inside a repo is recorded as an opaque pointer, not as files.
 A design token is a named visual choice, such as the page background or main action colour. Ajiri keeps these choices in CSS variables so every component changes together. The data-theme attribute replaces their values for dark mode; the small script in index.html chooses a theme before the first paint. System fonts avoid extra downloads.
 
 ## composable-ui
-Ajiri owns its small UI components in JSX, following shadcn's composition approach. Radix supplies difficult accessibility behaviour such as modal focus trapping. Slot lets Button pass its appearance to a Link without creating a button inside an anchor. The cn helper combines conditional classes and resolves conflicting Tailwind utilities.
+Ajiri owns its small UI components in JSX, following shadcn's composition approach. HeroUI (built on React Aria) supplies difficult accessibility behaviour such as modal focus trapping; see heroui-primitives. Slot lets Button pass its appearance to a Link without creating a button inside an anchor. The cn helper combines conditional classes and resolves conflicting Tailwind utilities.
+
+## heroui-primitives
+HeroUI v3 is a component library built on React Aria and Tailwind CSS v4. Pages still import Button, Card, Input and friends from `components/ui.jsx`; those wrappers now render HeroUI components, so one file decides the look and pages keep their props (`variant="outline"`, `disabled`, `asChild`). HeroUI reads CSS variables such as `--accent` and `--field-border`; index.css points them at Ajiri's own design tokens, so both themes keep Ajiri's green. HeroUI's styles live in CSS cascade layers, and unlayered rules in index.css win over them: that is why old rules named like HeroUI's classes (`.card`, `.input`, `.toast`) were removed rather than kept.
 
 ## protected-routes
 A protected route redirects a visitor to login when no access token is stored. React context keeps the navigation informed after login or logout; it is not a security boundary. Django validates every request, and the existing axios interceptor refreshes expired access tokens using the httpOnly cookie. The router remembers the internal destination so login can return the user there.
