@@ -40,6 +40,9 @@ class Profile(models.Model):
     # see docs/CONCEPTS.md#privacy-notice-acknowledgement
     privacy_consented_at = models.DateTimeField(null=True, blank=True, default=None)
     privacy_policy_version = models.CharField(max_length=40, blank=True, default='')
+    # First time the minimal profile was complete; never cleared by later edits.
+    # see docs/CONCEPTS.md#profile-first-onboarding
+    onboarding_completed_at = models.DateTimeField(null=True, blank=True, default=None)
 
     def __str__(self):
         return f"{self.user.email}'s profile"
