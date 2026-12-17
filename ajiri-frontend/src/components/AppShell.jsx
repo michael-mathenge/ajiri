@@ -219,11 +219,20 @@ export default function AppShell() {
         </Suspense>
       </main>
       <footer className="footer">
-        <span className="font-semibold">ajiri</span>
-        <span>Your next chapter starts here.</span>
-        <span>Made for Kenya · Salaries in KES</span>
-        <Link to="/about">About Ajiri</Link>
-        <Link to="/privacy">Privacy notice</Link>
+        <div className="footer-inner">
+          <span className="footer-brand">
+            <span className="brand-mark size-7!">
+              <BriefcaseBusiness size={15} aria-hidden="true" />
+            </span>
+            ajiri
+          </span>
+          <span>Your next chapter starts here.</span>
+          <span>Made for Kenya · Salaries in KES</span>
+          <span className="footer-links">
+            <Link to="/about">About Ajiri</Link>
+            <Link to="/privacy">Privacy notice</Link>
+          </span>
+        </div>
       </footer>
     </>
   )
