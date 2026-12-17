@@ -6,6 +6,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, Check, Eye, EyeOff, ShieldCheck } from 'lucide-react'
 import apiClient from '../api/client'
 import { useAuth } from '../hooks/useAuth'
+import { InputGroup, Label, TextField } from '@heroui/react'
 import { Button, Card, Input } from '../components/ui'
 
 const loadLoginSchema = () =>
@@ -100,8 +101,8 @@ export default function Login() {
           className="stack mt-8"
           aria-busy={submitting || validating}
         >
-          <div className="field">
-            <label htmlFor="email">Email address</label>
+          <TextField isInvalid={Boolean(errors.email)}>
+            <Label>Email address</Label>
             <Input
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? 'login-email-error' : undefined}
@@ -114,11 +115,11 @@ export default function Login() {
               onChange={(e) => setValues({ ...values, email: e.target.value })}
               required
             />
-          </div>
-          <div className="field">
-            <label htmlFor="password">Password</label>
-            <div className="password-field">
-              <Input
+          </TextField>
+          <TextField isInvalid={Boolean(errors.password)}>
+            <Label>Password</Label>
+            <InputGroup fullWidth>
+              <InputGroup.Input
                 aria-invalid={Boolean(errors.password)}
                 aria-describedby={
                   errors.password ? 'login-password-error' : undefined
@@ -133,16 +134,18 @@ export default function Login() {
                 }
                 required
               />
-              <Button
-                variant="ghost"
-                aria-label={visible ? 'Hide password' : 'Show password'}
-                aria-pressed={visible}
-                onClick={() => setVisible(!visible)}
-              >
-                {visible ? <EyeOff size={19} /> : <Eye size={19} />}
-              </Button>
-            </div>
-          </div>
+              <InputGroup.Suffix className="pe-0">
+                <Button
+                  variant="ghost"
+                  aria-label={visible ? 'Hide password' : 'Show password'}
+                  aria-pressed={visible}
+                  onClick={() => setVisible(!visible)}
+                >
+                  {visible ? <EyeOff size={19} /> : <Eye size={19} />}
+                </Button>
+              </InputGroup.Suffix>
+            </InputGroup>
+          </TextField>
           <FormErrors errors={errors} prefix="login" />
           <Button
             type="submit"

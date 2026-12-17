@@ -7,12 +7,17 @@
 @import '@heroui/styles/base' layer(base);
 @import '@heroui/styles/themes/default' layer(theme);
 @import '@heroui/styles/components/close-button.css' layer(components);
+@import '@heroui/styles/components/label.css' layer(components);
 @import '@heroui/styles/components/pagination.css' layer(components);
 @import '@heroui/styles/components/button.css' layer(components);
 @import '@heroui/styles/components/chip.css' layer(components);
+@import '@heroui/styles/components/alert.css' layer(components);
 @import '@heroui/styles/components/skeleton.css' layer(components);
 @import '@heroui/styles/components/toast.css' layer(components);
+@import '@heroui/styles/components/checkbox.css' layer(components);
 @import '@heroui/styles/components/input.css' layer(components);
+@import '@heroui/styles/components/input-group.css' layer(components);
+@import '@heroui/styles/components/textfield.css' layer(components);
 @import '@heroui/styles/components/textarea.css' layer(components);
 @import '@heroui/styles/components/card.css' layer(components);
 @import '@heroui/styles/components/modal.css' layer(components);
@@ -510,12 +515,9 @@ textarea.input {
 .error-panel p {
   margin-bottom: 1rem;
 }
+/* The box itself comes from HeroUI's Alert; this keeps the list readable. */
 .form-error-summary {
-  border: 1px solid var(--danger);
-  border-inline-start-width: 4px;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  background: var(--surface);
+  margin-bottom: 1.25rem;
   overflow-wrap: anywhere;
 }
 .form-error-summary p {
@@ -602,18 +604,6 @@ textarea.input {
 .auth-switch a {
   font-weight: 650;
 }
-.password-field {
-  position: relative;
-}
-.password-field input {
-  padding-right: 3.5rem;
-}
-.password-field button {
-  position: absolute;
-  right: 3px;
-  top: 2px;
-  padding: 0.65rem;
-}
 .detail-layout {
   display: grid;
   gap: 1.5rem;
@@ -636,7 +626,9 @@ textarea.input {
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
-.form-card .field {
+.form-card .field,
+.form-card .textfield,
+.form-card .checkbox {
   margin-bottom: 1.25rem;
 }
 .ledger {

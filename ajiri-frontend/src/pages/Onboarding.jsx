@@ -12,6 +12,7 @@ import {
   LoadingState,
   Textarea,
 } from '../components/ui'
+import { Checkbox, Label, TextField } from '@heroui/react'
 import { apiErrors } from '../lib/errors'
 import { validateCV } from '../lib/cv'
 
@@ -185,16 +186,17 @@ function Review({ initial, review, warnings, notice, onBack }) {
         <h2>About you</h2>
         <div className="profile-grid">
           {FIELDS.map(([name, label, path, autoComplete]) => (
-            <div
-              className={`field${flagged.has(path) ? ' needs-review' : ''}`}
+            <TextField
+              className={flagged.has(path) ? 'needs-review' : undefined}
               key={name}
+              isInvalid={Boolean(errors[name])}
             >
-              <label htmlFor={`onboarding-${name}`}>
+              <Label>
                 {label}
                 {flagged.has(path) && (
                   <span className="muted"> (Please check)</span>
                 )}
-              </label>
+              </Label>
               <Input
                 id={`onboarding-${name}`}
                 name={name}
@@ -207,13 +209,11 @@ function Review({ initial, review, warnings, notice, onBack }) {
                   errors[name] ? `onboarding-${name}-error` : undefined
                 }
               />
-            </div>
+            </TextField>
           ))}
         </div>
-        <div className="field">
-          <label htmlFor="onboarding-skills">
-            Skills (comma separated, at least {MIN_SKILLS})
-          </label>
+        <TextField isInvalid={Boolean(errors.skills)}>
+          <Label>Skills (comma separated, at least {MIN_SKILLS})</Label>
           <Input
             id="onboarding-skills"
             name="skills"
@@ -229,16 +229,16 @@ function Review({ initial, review, warnings, notice, onBack }) {
           <p id="onboarding-skills-help" className="muted text-sm">
             Your skills are matched against each vacancy.
           </p>
-        </div>
-        <div className="field">
-          <label htmlFor="onboarding-summary">Summary (optional)</label>
+        </TextField>
+        <TextField>
+          <Label>Summary (optional)</Label>
           <Textarea
             id="onboarding-summary"
             name="summary"
             value={values.summary}
             onChange={change}
           />
-        </div>
+        </TextField>
       </Card>
       {entryCount > 0 && (
         <Card>
@@ -252,17 +252,21 @@ function Review({ initial, review, warnings, notice, onBack }) {
               <fieldset key={key}>
                 <legend className="font-semibold">{title}</legend>
                 {initial[key].map((entry) => (
-                  <label className="check-field" key={entry.id}>
-                    <input
-                      type="checkbox"
-                      checked={included.has(entry.id)}
-                      onChange={() => toggle(entry.id)}
-                    />
-                    {describe(entry).filter(Boolean).join(' — ')}
-                    {review.some((path) =>
-                      path.startsWith(`${key}.${entry.id}.`)
-                    ) && ' (Please check the dates)'}
-                  </label>
+                  <Checkbox
+                    key={entry.id}
+                    isSelected={included.has(entry.id)}
+                    onChange={() => toggle(entry.id)}
+                  >
+                    <Checkbox.Content>
+                      <Checkbox.Control>
+                        <Checkbox.Indicator />
+                      </Checkbox.Control>
+                      {describe(entry).filter(Boolean).join(' — ')}
+                      {review.some((path) =>
+                        path.startsWith(`${key}.${entry.id}.`)
+                      ) && ' (Please check the dates)'}
+                    </Checkbox.Content>
+                  </Checkbox>
                 ))}
               </fieldset>
             ) : null
@@ -347,8 +351,8 @@ export default function Onboarding() {
               className="stack"
               aria-busy={reading}
             >
-              <div className="field">
-                <label htmlFor="onboarding-cv">Choose CV file</label>
+              <TextField isInvalid={Boolean(fileError)}>
+                <Label>Choose CV file</Label>
                 <Input
                   ref={fileInput}
                   id="onboarding-cv"
@@ -369,7 +373,7 @@ export default function Onboarding() {
                 >
                   {fileError}
                 </p>
-              </div>
+              </TextField>
               <Button type="submit" disabled={reading || Boolean(fileError)}>
                 {reading ? 'Reading your CV…' : 'Read my CV'}
               </Button>
