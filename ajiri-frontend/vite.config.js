@@ -26,6 +26,9 @@ function precompress() {
         const gzipped = gzipSync(source, {
           level: constants.Z_BEST_COMPRESSION,
         })
+        // The header's OS byte differs between Windows and Linux; pin it so the
+        // committed build matches CI's byte for byte.
+        gzipped[9] = 255
         if (gzipped.length < source.length) writeFileSync(`${path}.gz`, gzipped)
       }
     },
