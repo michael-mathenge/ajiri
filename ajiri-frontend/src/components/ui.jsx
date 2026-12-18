@@ -26,6 +26,7 @@ const TOUCH = 'h-auto min-h-11 max-w-full whitespace-normal'
 export function Button({
   asChild = false,
   variant = 'default',
+  size,
   className,
   ...props
 }) {
@@ -33,7 +34,7 @@ export function Button({
     return (
       <Slot
         className={cn(
-          buttonVariants({ variant: HERO_VARIANT[variant] }),
+          buttonVariants({ variant: HERO_VARIANT[variant], size }),
           TOUCH,
           className
         )}
@@ -45,6 +46,7 @@ export function Button({
     <HeroButton
       type={type}
       variant={HERO_VARIANT[variant]}
+      size={size}
       isDisabled={disabled}
       className={cn(TOUCH, className)}
       {...rest}
@@ -64,6 +66,27 @@ export function Textarea({ className, ...props }) {
 }
 export function Card(props) {
   return <HeroCard {...props} />
+}
+Card.Header = HeroCard.Header
+Card.Content = HeroCard.Content
+Card.Footer = HeroCard.Footer
+Card.Description = HeroCard.Description
+
+// One heading pattern for every page: eyebrow, h1, lead and actions.
+// see docs/CONCEPTS.md#heroui-visual-theme
+export function PageHeader({ eyebrow, title, lead, actions, headingRef }) {
+  return (
+    <div className="page-header">
+      <div className="page-header-text">
+        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+        <h1 ref={headingRef} tabIndex={headingRef ? -1 : undefined}>
+          {title}
+        </h1>
+        {lead && <p className="lead">{lead}</p>}
+      </div>
+      {actions && <div className="page-header-actions">{actions}</div>}
+    </div>
+  )
 }
 export function Badge({ children, color = 'default', ...props }) {
   return (
@@ -113,7 +136,9 @@ export function LoadingState({ label = 'Loading…' }) {
 export function EmptyState({ title, children, action }) {
   return (
     <Card className="empty-state">
-      <SearchX size={32} aria-hidden="true" />
+      <span className="feature-icon size-16! rounded-2xl!">
+        <SearchX size={30} aria-hidden="true" />
+      </span>
       <h2>{title}</h2>
       <p className="muted">{children}</p>
       {action}

@@ -12,6 +12,7 @@ import {
   Select,
   Textarea,
   Button,
+  PageHeader,
 } from '../components/ui'
 
 // Employer review is independent of account email verification.
@@ -93,13 +94,11 @@ export default function Employers() {
       </ErrorState>
     )
   return (
-    <section className="stack">
-      <h1>Post a job</h1>
-      <p>
-        Publish an original vacancy on Ajiri. Your organisation supplies the
-        role and closing date; an independent staff member reviews it before
-        publication.
-      </p>
+    <section className="stack page-stack">
+      <PageHeader
+        title="Post a job"
+        lead="Publish an original vacancy on Ajiri. Your organisation supplies the role and closing date; an independent staff member reviews it before publication."
+      />
       <Button variant="outline" onClick={() => load()}>
         Refresh review status
       </Button>

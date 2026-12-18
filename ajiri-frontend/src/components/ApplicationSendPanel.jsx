@@ -1,3 +1,4 @@
+import CheckField from './CheckField'
 import { useEffect, useId, useRef, useState } from 'react'
 import apiClient from '../api/client'
 import { useApiInvalidation } from '../hooks/useApiQuery'
@@ -261,16 +262,14 @@ function SendSession({ applicationId, packageId }) {
           )}
           {mayAuthorize && (
             <>
-              <label className="check-field" htmlFor={`${id}-authorize`}>
-                <input
-                  id={`${id}-authorize`}
-                  type="checkbox"
-                  checked={checked}
-                  disabled={busy || uncertain}
-                  onChange={(event) => setChecked(event.target.checked)}
-                />
+              <CheckField
+                id={`${id}-authorize`}
+                checked={checked}
+                disabled={busy || uncertain}
+                onChange={setChecked}
+              >
                 {permission}
-              </label>
+              </CheckField>
               <Button
                 disabled={!checked || busy || uncertain}
                 onClick={authorize}

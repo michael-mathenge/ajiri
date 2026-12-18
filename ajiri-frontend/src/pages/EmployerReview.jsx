@@ -10,6 +10,7 @@ import {
   Select,
   Textarea,
   Button,
+  PageHeader,
 } from '../components/ui'
 
 export default function EmployerReview() {
@@ -41,14 +42,11 @@ export default function EmployerReview() {
   if (query.error)
     return <ErrorState onRetry={query.retry}>{query.error}</ErrorState>
   return (
-    <section className="stack">
-      <h1>Staff vacancy review</h1>
-      <p>
-        Check the official employer source, authority to advertise, application
-        process, deadline and absence of applicant fees. Record evidence and a
-        reason. Account email verification alone is insufficient. Do not approve
-        your own organisation or listing.
-      </p>
+    <section className="stack page-stack">
+      <PageHeader
+        title="Staff vacancy review"
+        lead="Check the official employer source, authority to advertise, application process, deadline and absence of applicant fees. Record evidence and a reason. Account email verification alone is insufficient. Do not approve your own organisation or listing."
+      />
       <FormErrors errors={errors} prefix="review" />
       {['organisations', 'drafts'].map((kind) => (
         <section className="stack" key={kind}>

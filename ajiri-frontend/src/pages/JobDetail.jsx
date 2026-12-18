@@ -90,56 +90,65 @@ export default function JobDetail() {
         All opportunities
       </Link>
       <Card className="detail-heading">
-        <SavedJobButton jobId={job.id} />
-        <div className="job-card-top">
-          <span className="company-avatar" aria-hidden="true">
-            {job.company_name.slice(0, 2).toUpperCase()}
-          </span>
-          <MatchScore score={job.match_score} />
-        </div>
-        <p className="company-name">{job.company_name}</p>
-        {job.display_only && <p role="note">{job.display_notice}</p>}
-        <h1>{job.title}</h1>
-        <p>
-          Source:{' '}
-          {job.publication?.publisher === 'Ajiri'
-            ? 'Ajiri · original employer posting'
-            : job.source_name || 'Not supplied'}
-        </p>
-        <p>
-          {job.publication?.closes_at
-            ? `Applications close: ${new Date(job.publication.closes_at).toLocaleString()}`
-            : 'Closing date not verified.'}
-        </p>
-        <p>
-          {job.publication?.origin === 'employer'
-            ? 'Employer submission reviewed by staff.'
-            : 'Aggregated listing; check the original employer source.'}{' '}
-          Review does not guarantee the employer’s conduct. Never pay to apply.
-        </p>
-        <div className="job-tags">
-          <span className="icon-text muted">
-            <MapPin size={17} aria-hidden="true" />
-            {job.location || 'Location not listed'}
-          </span>
-          <Badge className="capitalize">{jobType(job.job_type)}</Badge>
-          <span className="icon-text muted">
-            <CalendarDays size={17} aria-hidden="true" />
-            {job.posted_at
-              ? `Posted ${dateLabel(job.posted_at)}`
-              : 'Posted date not supplied'}
-          </span>
-        </div>
-        <p>
-          County: {countyLabel(job.county)} · Work arrangement:{' '}
-          {workArrangementLabel(job.work_arrangement)}
-        </p>
-        <p>
-          Minimum required experience:{' '}
-          {job.min_experience_years == null
-            ? 'Not stated'
-            : `${job.min_experience_years} years`}
-        </p>
+        <Card.Header>
+          <div className="job-card-top">
+            <span className="company-avatar" aria-hidden="true">
+              {job.company_name.slice(0, 2).toUpperCase()}
+            </span>
+            <MatchScore score={job.match_score} />
+          </div>
+          <p className="company-name">{job.company_name}</p>
+          <h1>{job.title}</h1>
+        </Card.Header>
+        <Card.Content>
+          {job.display_only && <p role="note">{job.display_notice}</p>}
+          <div className="job-tags">
+            <span className="icon-text muted">
+              <MapPin size={17} aria-hidden="true" />
+              {job.location || 'Location not listed'}
+            </span>
+            <Badge className="capitalize">{jobType(job.job_type)}</Badge>
+            <span className="icon-text muted">
+              <CalendarDays size={17} aria-hidden="true" />
+              {job.posted_at
+                ? `Posted ${dateLabel(job.posted_at)}`
+                : 'Posted date not supplied'}
+            </span>
+          </div>
+          <div className="detail-facts">
+            <p>
+              Source:{' '}
+              {job.publication?.publisher === 'Ajiri'
+                ? 'Ajiri · original employer posting'
+                : job.source_name || 'Not supplied'}
+            </p>
+            <p>
+              {job.publication?.closes_at
+                ? `Applications close: ${new Date(job.publication.closes_at).toLocaleString()}`
+                : 'Closing date not verified.'}
+            </p>
+            <p>
+              {job.publication?.origin === 'employer'
+                ? 'Employer submission reviewed by staff.'
+                : 'Aggregated listing; check the original employer source.'}{' '}
+              Review does not guarantee the employer’s conduct. Never pay to
+              apply.
+            </p>
+            <p>
+              County: {countyLabel(job.county)} · Work arrangement:{' '}
+              {workArrangementLabel(job.work_arrangement)}
+            </p>
+            <p>
+              Minimum required experience:{' '}
+              {job.min_experience_years == null
+                ? 'Not stated'
+                : `${job.min_experience_years} years`}
+            </p>
+          </div>
+        </Card.Content>
+        <Card.Footer>
+          <SavedJobButton jobId={job.id} />
+        </Card.Footer>
       </Card>
       <div className="detail-layout">
         <div className="stack">

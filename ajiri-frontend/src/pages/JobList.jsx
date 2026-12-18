@@ -7,13 +7,7 @@ import VacancyFields from '../components/VacancyFields'
 import RecommendationAction from '../components/RecommendationAction'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import {
-  ArrowRight,
-  BriefcaseBusiness,
-  MapPin,
-  Search,
-  SlidersHorizontal,
-} from 'lucide-react'
+import { ArrowRight, MapPin, Search, SlidersHorizontal } from 'lucide-react'
 import { useApiQuery } from '../hooks/useApiQuery'
 import {
   Badge,
@@ -24,6 +18,7 @@ import {
   Input,
   LoadingState,
   MatchScore,
+  PageHeader,
   Pagination,
   Select,
 } from '../components/ui'
@@ -138,33 +133,27 @@ export default function JobList({ suggestions = false }) {
   }
   return (
     <div className="stack page-stack">
-      <section className="page-heading">
-        <div>
-          <span className="eyebrow">OPPORTUNITIES, WITH YOU IN MIND</span>
-          <h1>
-            {suggestions ? 'Your job suggestions' : 'Find your next chapter.'}
-          </h1>
-          <p className="lead">
-            {suggestions
-              ? 'Current roles ordered by listed skill overlap, with no score cutoff. Dismiss suggestions that are not relevant to you.'
-              : 'Explore jobs across Kenya. Start with the skills that make you, you.'}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              className="inline-link"
-              to={suggestions ? '/' : '/suggestions'}
-            >
-              {suggestions ? 'Browse all jobs' : 'View skill suggestions'}
-            </Link>
-            <Link className="inline-link" to="/saved-jobs">
-              Saved jobs
-            </Link>
-          </div>
-        </div>
-        <span className="heading-icon">
-          <BriefcaseBusiness size={36} aria-hidden="true" />
-        </span>
-      </section>
+      <PageHeader
+        eyebrow="OPPORTUNITIES, WITH YOU IN MIND"
+        title={suggestions ? 'Your job suggestions' : 'Find your next chapter.'}
+        lead={
+          suggestions
+            ? 'Current roles ordered by listed skill overlap, with no score cutoff. Dismiss suggestions that are not relevant to you.'
+            : 'Explore jobs across Kenya. Start with the skills that make you, you.'
+        }
+        actions={
+          <>
+            <Button asChild variant="outline">
+              <Link to={suggestions ? '/' : '/suggestions'}>
+                {suggestions ? 'Browse all jobs' : 'View skill suggestions'}
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/saved-jobs">Saved jobs</Link>
+            </Button>
+          </>
+        }
+      />
       <Card className="search-card">
         <form
           noValidate
@@ -274,50 +263,56 @@ export default function JobList({ suggestions = false }) {
           <div className="job-grid">
             {currentRows.map((job) => (
               <Card className="job-card" key={job.id}>
-                <div className="job-card-top">
-                  <span className="company-avatar" aria-hidden="true">
-                    {job.company_name.slice(0, 2).toUpperCase()}
-                  </span>
-                  {hasSkills === false ? (
-                    <Link to="/profile" className="inline-link text-sm">
-                      Add skills to see matches
-                    </Link>
-                  ) : hasSkills === true ? (
-                    <MatchScore score={job.match_score} />
-                  ) : null}
-                </div>
-                <p className="company-name">{job.company_name}</p>
-                {job.display_only && <p role="note">{job.display_notice}</p>}
-                <h3>
-                  <Link to={`/jobs/${job.id}`}>{job.title}</Link>
-                </h3>
-                <p className="icon-text muted">
-                  <MapPin size={16} aria-hidden="true" />
-                  {job.location || 'Location not listed'}
-                </p>
-                <div className="job-tags">
-                  <Badge className="capitalize">{jobType(job.job_type)}</Badge>
-                </div>
-                <p className="salary">{salaryLabel(job)}</p>
-                <p className="muted text-sm">
-                  Source: {job.source_name || 'Not supplied'} ·{' '}
-                  {job.publication?.closes_at
-                    ? `Closes ${dateLabel(job.publication.closes_at)}`
-                    : 'Closing date not verified'}
-                </p>
-                <div>
-                  {job.display_only &&
-                    /^https?:\/\//i.test(job.original_source_url || '') && (
-                      <a
-                        href={job.original_source_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        View original listing, availability not verified
-                      </a>
-                    )}
-                </div>
-                <div className="job-card-bottom">
+                <Card.Header>
+                  <div className="job-card-top">
+                    <span className="company-avatar" aria-hidden="true">
+                      {job.company_name.slice(0, 2).toUpperCase()}
+                    </span>
+                    {hasSkills === false ? (
+                      <Link to="/profile" className="inline-link text-sm">
+                        Add skills to see matches
+                      </Link>
+                    ) : hasSkills === true ? (
+                      <MatchScore score={job.match_score} />
+                    ) : null}
+                  </div>
+                  <p className="company-name">{job.company_name}</p>
+                  <h3>
+                    <Link to={`/jobs/${job.id}`}>{job.title}</Link>
+                  </h3>
+                </Card.Header>
+                <Card.Content>
+                  {job.display_only && <p role="note">{job.display_notice}</p>}
+                  <p className="icon-text muted">
+                    <MapPin size={16} aria-hidden="true" />
+                    {job.location || 'Location not listed'}
+                  </p>
+                  <div className="job-tags">
+                    <Badge className="capitalize">
+                      {jobType(job.job_type)}
+                    </Badge>
+                  </div>
+                  <p className="salary">{salaryLabel(job)}</p>
+                  <p className="muted text-sm">
+                    Source: {job.source_name || 'Not supplied'} ·{' '}
+                    {job.publication?.closes_at
+                      ? `Closes ${dateLabel(job.publication.closes_at)}`
+                      : 'Closing date not verified'}
+                  </p>
+                  <div>
+                    {job.display_only &&
+                      /^https?:\/\//i.test(job.original_source_url || '') && (
+                        <a
+                          href={job.original_source_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          View original listing, availability not verified
+                        </a>
+                      )}
+                  </div>
+                </Card.Content>
+                <Card.Footer className="job-card-bottom">
                   <span className="muted text-sm">
                     {job.posted_at
                       ? `Posted ${dateLabel(job.posted_at)}`
@@ -331,7 +326,7 @@ export default function JobList({ suggestions = false }) {
                     View job
                     <ArrowRight size={16} aria-hidden="true" />
                   </Link>
-                </div>
+                </Card.Footer>
                 {suggestions && (
                   <RecommendationAction
                     job={job}
