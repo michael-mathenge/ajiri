@@ -1857,3 +1857,21 @@ confirms once: the same reviewed content fills the profile and the CV builder dr
 so they start in agreement. The first completion time is kept even if the seeker
 later removes fields, so it records when onboarding happened rather than whether
 the profile is complete today.
+
+## combined-recovery-rehearsal
+
+A recovery checkpoint must cover the database, private object bytes, signed
+erasure ledger and broker messages together. The synthetic lab stops source
+writers before copying those resources and stops the whole source stack before
+creating independent target containers. It interrupts recovery after database
+import, during object copying and before worker activation. A restored worker
+must reuse existing delivery receipts, retain uncertain outcomes for explicit
+reconciliation and consume pending messages without duplicate handoffs or shared
+budget reservations. Object versions can change during copying; approved hashes
+must remain exact, and unresolved erasure identities require separate review.
+
+The operator uses labelled disposable Docker resources, no host mounts or exposed
+ports, invalid synthetic recipients and captured transports. This demonstrates
+fresh-container recovery on one engine, not physical host or regional durability.
+See `../../scripts/combined_recovery_rehearsal.py` and
+`../../scripts/run_combined_recovery.py`. Production gates remain independent.
