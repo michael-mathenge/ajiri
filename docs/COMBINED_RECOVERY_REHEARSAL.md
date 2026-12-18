@@ -138,5 +138,5 @@ new storage identity or reconcile an uncertain provider outcome.
 
 Production remains SQLite/local private media at the separately recorded verified
 release. All normal sending, publication, certificate/scanner and worker gates stay
-disabled. See MIGRATION_READINESS_2026-11-20.md for the dated service proposal and
-../reports/MVP2_DEPLOYMENT_2026-11-20.md for real production recovery evidence.
+disabled. See archive/MIGRATION_READINESS_2026-11-20.md for the dated service proposal and
+archive/MVP2_DEPLOYMENT_2026-11-20.md for real production recovery evidence.

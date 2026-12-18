@@ -1,5 +1,14 @@
 # Checkout housekeeping
 
+## Current state — 18 December 2026
+
+With Michael's approval, every linked checkout under `.worktrees/` (and the separate
+`ajiri-precompress` checkout) was removed, including their local
+`db.sqlite3` copies. Their unmerged source stays recoverable through the existing
+`archive/mvp1-20261111/*` tags, and all five stashes remain. The ignored private
+configuration in `jira-roadmap` was removed with it and is not recoverable; recreate
+any Jira settings from their source if needed. Older notes below are historical.
+
 ## Current closeout — 11 November 2026
 
 Michael authorized branch cleanup and carrying unfinished work to MVP2. Twenty
@@ -13,7 +22,7 @@ Start MVP2 branches from fetched reviewed main. The old stack's jobs.0017 confli
 with released browsing settings0017, so port focused packages with fresh additive
 migrations rather than merging the archived stack. Exact tip mappings, private
 bundle verification and recovery commands are in
-[the closeout receipt](../reports/MVP1_CLOSEOUT_2026-11-11.md).
+[the closeout receipt](../docs/archive/MVP1_CLOSEOUT_2026-11-11.md).
 The inventory below is retained as dated historical evidence, not a current branch list.
 
 Fifteen clean completed checkouts were unregistered on 1 November 2026 after

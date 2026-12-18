@@ -552,7 +552,7 @@ Auth tests use synthetic users, a test database and a fast password hasher selec
 A successful action can remove its own button, leaving keyboard focus on the document body. Ajiri moves focus to the affected application heading or notification row after the UI updates. A requestAnimationFrame waits for React to render the result; tabIndex=-1 permits programmatic focus without adding extra stops to normal Tab navigation. Dialogs still use Radix for focus trapping and Escape.
 
 ## private-media-storage
-Private documents live outside public static mappings. FileField names remain relative, so changing the storage root needs no row rewrites. Only authenticated owner endpoints stream bytes; a random URL is not access control. The relocation command defaults to read-only inventory, copies with checksum verification on --apply, never overwrites conflicting files, and never deletes originals or changes database rows. See ../../docs/MAINTENANCE_HISTORY.md#record-private-media-design for the approved design and manual cutover.
+Private documents live outside public static mappings. FileField names remain relative, so changing the storage root needs no row rewrites. Only authenticated owner endpoints stream bytes; a random URL is not access control. The relocation command defaults to read-only inventory, copies with checksum verification on --apply, never overwrites conflicting files, and never deletes originals or changes database rows. See ../../maintenance/HISTORY.md#record-private-media-design for the approved design and manual cutover.
 
 ## application-send-claim
 A conditional database update claims a reviewable application as sent before SMTP begins. Only one request can change ready_for_review to sent; competing requests receive 400 even if they read stale data. The winner releases its own timestamped claim on delivery failure (502), allowing a retry. A stale dismiss cannot undo the claim. No transaction is held across SMTP, and no schema/status value is added. Sent is visible during delivery; a process crash or ambiguous SMTP acknowledgement needs manual reconciliation, not automatic retry. This prevents simultaneous-request duplication, not exactly-once delivery across an external email provider.
@@ -1666,7 +1666,7 @@ inbox delivery. One eligible employer role meets the first inventory milestone;
 it does not meet the larger50-role/10-employer target or prove independent private
 pilot evidence. Configuration errors report only a safe state, never their values.
 See `jobs/management/commands/original_source_readiness.py` and the root operating
-guide `../docs/EMPLOYER_REVIEW_PLAN.md`.
+guide `../../docs/EMPLOYER_REVIEW_PLAN.md`.
 
 ## general-application-email
 
@@ -1823,7 +1823,7 @@ before a registry audit reports them. Pin reviewed patch versions, preserve the
 locked graph and test the application with synthetic data before rebuilding public
 assets. Vite is a local development tool; deploy only its static output. Dependency
 updates never authorize transport activation, authentication rewrites or public
-private-file access. See ../../docs/MAINTENANCE_REVIEW_2026-11-20.md for evidence.
+private-file access. See ../../docs/archive/MAINTENANCE_REVIEW_2026-11-20.md for evidence.
 
 ## cv-import-extraction
 

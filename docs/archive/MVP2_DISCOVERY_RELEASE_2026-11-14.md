@@ -89,7 +89,7 @@ or rerun just to obtain green. Separate PR102 deferred public validators, retain
 fail-closed/explicit-submit behavior and passed all six checks; its reviewed
 MVP2 merge b48d5e5 is integrated into this evidence branch. Actual new Linux
 medians are login110/register101ms and all unchanged budgets passed. See
-reports/AJ86_PUBLIC_VALIDATION_2026-11-14.md. Production remains9676fc4 until the
+docs/archive/AJ86_PUBLIC_VALIDATION_2026-11-14.md. Production remains9676fc4 until the
 separate performance release actually activates. Both histories are preserved.
 
 The activation-evidence follow-up uses isolated

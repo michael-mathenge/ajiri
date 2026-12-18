@@ -125,7 +125,7 @@ acceptance as inbox delivery.
 
 AJ-12 is verified in production: native WSGI HTTPS, proxy SSL header None, redirect
 True, HSTS 300 seconds, subdomains/preload False; host Force HTTPS remains enabled.
-See docs/HTTPS_ACTIVATION_20261020.md. Free-account expiry is recorded as 19 November
+See docs/archive/HTTPS_ACTIVATION_20261020.md. Free-account expiry is recorded as 19 November
 2026; recheck on renewal. The daily verified-backup desktop automation is active;
 the 21 October run verified an existing same-Nairobi-day copy/restore receipt and
 skipped a duplicate snapshot. A fresh scheduled snapshot is not yet verified.

@@ -84,7 +84,7 @@ were removed, preserving all4586objects and configuration. Next API-direct backu
 margin10238726bytes includes full reserve/cache allowance; server-ZIP plan remains
 insufficient. Recalculate each run. Hosting expiry16December2026. Normal sending,
 posting/publication, saved searches, certificate/scanning and queue gates stay off;
-account-security mail/freshness preserved. See ../reports/MVP2_DEPLOYMENT_2026-11-20.md.
+account-security mail/freshness preserved. See archive/MVP2_DEPLOYMENT_2026-11-20.md.
 Combined recovery remains unfinished; all16stories retain missing acceptance.
 
 # Separately verified release candidate -20November2026
@@ -205,7 +205,7 @@ enabled VirtualMachinePlatform. Keep this PR draft/UNVERIFIED for actual Postgre
 and combined fresh-resource recovery, even if all six exact-head CI checks pass.
 PRIVATE_STORAGE_PORTABILITY source is separately reviewed in draft PR126; no merge
 or cloud activation is inferred here. See POSTGRES_BOOTSTRAP_CANDIDATE.md and the
-refreshed MIGRATION_READINESS_2026-11-20.md service/recovery decision report.
+refreshed archive/MIGRATION_READINESS_2026-11-20.md service/recovery decision report.
 
 Official provider pages were refreshed20November. Preferred CX33 remains publicly
 unavailable and its indexed tariff is not a quote. No purchase/terms/data transfer
@@ -393,7 +393,7 @@ passed; all47 committed frontend asset paths/hashes match. No frontend change.
 Queue feature CI/merge and production activation remain pending; local tests are
 not deployment evidence. Both new scanner/evidence and existing operational gates
 stay off until their real prerequisites pass. All16 non-Epic stories retain
-external acceptance; see MVP2_BACKEND_ACCEPTANCE_2026-11-16.md.
+external acceptance; see archive/MVP2_BACKEND_ACCEPTANCE_2026-11-16.md.
 
 ## Prior private evidence and production checkpoints
 
@@ -428,7 +428,7 @@ Read-only PythonAnywhere audit plus scoped generated-cache cleanup reclaimed
 12480512 allocated bytes (449 files/11173574 content bytes), leaving445431808
 account-used bytes. Source276f37a/status, all backup/private-media size+mtime
 inventories and installed pip remained unchanged. No backups/user work were removed.
-Expiry independently observed30November2026. See HOSTING_MIGRATION_PLAN_2026-11-16.md
+Expiry independently observed30November2026. See archive/HOSTING_MIGRATION_PLAN_2026-11-16.md
 for current official pricing, availability limits and staged migration proposal;
 no provisioning/purchase/terms/data migration was performed. Participants remain
 not yet available, as Michael confirmed today.
@@ -453,7 +453,7 @@ Final reserve: 3,223,354 bytes beyond the full recovery/transfer/16 MiB plan.
 Owner-private/CV-byte checks, health/HSTS, all 47 assets and three anonymous 401
 checks passed. Web and both writer workflows are restored. Queue, normal sending,
 posting and publication remain disabled; genuine acceptance gates remain open.
-See reports/MVP2_DELIVERY_RELEASE_2026-11-15.md for actual validation, source,
+See docs/archive/MVP2_DELIVERY_RELEASE_2026-11-15.md for actual validation, source,
 migration, recovery, cleanup, verification corrections and rollback evidence.
 Documentation-only follow-up merges do not establish a newer activated runtime.
 
@@ -538,7 +538,7 @@ locked npmci/lint/build1.60s and47-file exact comparison. After product fix177
 components28.21s and11Chromium journeys74.607s passed. No normal real send, manual
 ingestion, fake vacancy, staff grant or infrastructure provisioning.16stories
 still unfinished; actual participants/normal delivery/engine/host gates remain.
-See reports/MVP2_VACANCY_READINESS_DEPLOYMENT_2026-11-14.md for full evidence.
+See docs/archive/MVP2_VACANCY_READINESS_DEPLOYMENT_2026-11-14.md for full evidence.
 Earlier checkpoints below remain historical; documentation-only follow-up merges
 do not change this activated runtime.
 
@@ -554,7 +554,7 @@ JWT/interceptor/server permission behavior is unchanged. Bothlinters,177componen
 network assertions verify deferred cache loading; account-isolation tests remain.
 Build47files/indexc1a069b2ec992fbb5714a2a7a017e01b0337ac0fdd33df9b2dd53aa3e9a42448,
 mainJS362.34kB versus395.30kB. Linux corrected-head checks/activation still pending.
-See reports/AJ86_PRIVATE_CACHE_LOADING_2026-11-14.md for retained failure/evidence.
+See docs/archive/AJ86_PRIVATE_CACHE_LOADING_2026-11-14.md for retained failure/evidence.
 
 
 ## 14 November: current public employer onboarding guide
@@ -590,7 +590,7 @@ own required checks. Runtime remainsc88da83 until a separately checked release.
 ## 14 November: scanner and hosting decision package
 
 Branch codex/mvp2-scanner-hosting-decision reviews archive974dc6d and current
-production capacity/expiry. docs/SCANNER_HOSTING_DECISION_2026-11-14.md compares
+production capacity/expiry. docs/archive/SCANNER_HOSTING_DECISION_2026-11-14.md compares
 free/current hosting, paid-host bridge and an EU VM/private-object candidate, with
 primary-source costs, quote limitations, private processing destinations, scanner
 freshness/legacy policy, actual-host tests and staged data-preserving cutover.
@@ -661,7 +661,7 @@ send, personal mutation or fake vacancies. Lab TBT login/register110/101ms is no
 field-p75/pilot acceptance. AJ86 remains In Progress;16non-Epic items unfinished.
 Receipt package: check/drift and591backend tests288.705s(one existing skip), locked
 Node24.19 npm ci/lint/build2.13s and44-file committed build comparison passed.
-See reports/MVP2_PUBLIC_VALIDATION_DEPLOYMENT_2026-11-14.md for recovery, cleanup,
+See docs/archive/MVP2_PUBLIC_VALIDATION_DEPLOYMENT_2026-11-14.md for recovery, cleanup,
 capacity, activation and rollback evidence. Earlier checkpoints below are historical.
 
 
@@ -680,7 +680,7 @@ three older raw copies totaling28034360bytes in backup-20261113T134617405732Z-46
 are proposed, with exact server/off-server hashes and matching same-folder retained
 ZIP independently verified. Earlier approval covered a different snapshot; the new
 specific approval is now recorded, but UI input contention blocked execution before any deletion. All off-server recovery and
-both newer server snapshots remain. See reports/MVP2_PUBLIC_VALIDATION_DEPLOYMENT_2026-11-14.md
+both newer server snapshots remain. See docs/archive/MVP2_PUBLIC_VALIDATION_DEPLOYMENT_2026-11-14.md
 for actual recovery hashes, capacity, activation prerequisites and rollback.
 
 ## 14 November: checked AJ86 public-form improvement merged into MVP2
@@ -724,7 +724,7 @@ measured next snapshot/ZIP capacity leaves14,487,499bytes beyond the16MiB reserv
 retention remains report-only. No fresh unattended/scheduled-ingestion success is
 inferred. AJ84's bounded functionality is deployed; AJ83 still needs genuine current
 inventory and8/10 consented-person acceptance. Whole MVP2 is unfinished. Full receipt:
-reports/MVP2_DISCOVERY_RELEASE_2026-11-14.md. Later evidence-only merges do not imply
+docs/archive/MVP2_DISCOVERY_RELEASE_2026-11-14.md. Later evidence-only merges do not imply
 a different activated runtime.
 
 The activation-evidence follow-up from reviewedMVP2/396913c passed actual local
@@ -744,7 +744,7 @@ budget/CI relaxation. Isolated codex/mvp2-aj86-deferred-validation from reviewed
 MVP2/396913c defers the unchanged public auth validation module until explicit
 submit, with duplicate-submit protection, busy feedback, retained input and a
 fail-closed accessible download error. Tests/measurements/required checks remain
-pending; no new activation is claimed. See reports/AJ86_PUBLIC_VALIDATION_2026-11-14.md.
+pending; no new activation is claimed. See docs/archive/AJ86_PUBLIC_VALIDATION_2026-11-14.md.
 Actual local gates subsequently passed: check/drift/full591backend tests261.992s
 (one platform skip);175components20.58s after correcting the new loader busy-state
 failure; five tooling tests2.787s, both linters, Node24.19 locked install/audit0/build
@@ -776,7 +776,7 @@ AJ83 remains In Progress for genuine inventory and the8/10 consented-person pilo
 AJ84 remains In Progress pending actual verified activation. The pending17-story
 Jira query was reconciled, including archived certificate/backend rehearsal evidence
 and actual scanner/storage/participant/legal/commercial prerequisites. See
-reports/MVP2_DISCOVERY_RELEASE_2026-11-14.md for exact recovery hashes, capacity,
+docs/archive/MVP2_DISCOVERY_RELEASE_2026-11-14.md for exact recovery hashes, capacity,
 migration order, unchanged live services and data-preserving rollback.
 
 ## 13 November: AJ84 private shortlist/manual follow-up, local verified package
@@ -796,7 +796,7 @@ Initial schema annotation warning was corrected using the generator's media-type
 mapping, not suppressed. Focused14 API/schema/privacy tests9.540s and initial8 UI
 tests6.64s passed; two actual Chromium save/remove/focus/date/reload journeys passed
 21.978s with no provider call. No production action or new mail consent occurred.
-See reports/AJ84_SHORTLIST_FOLLOW_UP_2026-11-13.md. Exact-head CI, checked release,
+See docs/archive/AJ84_SHORTLIST_FOLLOW_UP_2026-11-13.md. Exact-head CI, checked release,
 fresh private recovery/migrations and live verification remain pending; runtime93cf55e.
 
 ## 13 November: AJ83 private suggestion choices, local verified package
@@ -817,7 +817,7 @@ required journal preparation. Browser first failed with saved searches off; fixt
 now enables them explicitly and waits for the destination heading, correcting a
 prior prefill coverage gap. Expanded Chromium journey passed17.041s, including
 dismissal/restore, retained normal browse access, actual prefill and accessibility.
-No guard or production flag was relaxed. See reports/AJ83_OWNER_CHOICES_2026-11-13.md.
+No guard or production flag was relaxed. See docs/archive/AJ83_OWNER_CHOICES_2026-11-13.md.
 Source/build, required CI and release activation remain pending; genuine inventory
 and8/10 consented-person acceptance remain open. Production is still93cf55e.
 
@@ -839,7 +839,7 @@ installed locally, then real employer/review/mobile-filter/accessibility/withdra
 journey passed12.581s with provider uncalled. Focused backend19/10 and UI16 checks
 also passed. Source/build commits, required CI and production activation pending.
 Dismissal and consented pilot acceptance remain open. See
-reports/AJ83_NORMALIZED_FILTERS_2026-11-13.md for exact evidence and rollback.
+docs/archive/AJ83_NORMALIZED_FILTERS_2026-11-13.md for exact evidence and rollback.
 
 ## 13 November: MVP2 original-source package deployed
 
@@ -847,7 +847,7 @@ AJ80's historical Jira housekeeping also completed:23 descriptive dated titles
 and23 Relates links, with independent readback confirming unchanged source
 comments/IDs/timestamps/counts and Done statuses. No entry was deleted, merged,
 bulk-transitioned or treated as new live acceptance. See
-docs/JIRA_HISTORY_RECONCILIATION.md for the exact preserved mapping.
+docs/archive/JIRA_HISTORY_RECONCILIATION.md for the exact preserved mapping.
 
 Reviewed main93cf55e5299e8eb5adab60da215b5fbe1e82d1b4 (PR94) is now the
 verified runtime, replacingd5f2f68. AJ87/PR91, AJ85/PR92 and AJ82/PR93 were
@@ -871,7 +871,7 @@ passed; anonymous document401. No new production employer/job/email. Freshness t
 posting/public jobs/application and alert email false; existing account mail true.
 Original source is deployed foundation with0 eligible roles/0 employers against
 50/10 targets, not completed AJ82 pilot acceptance or the complete MVP2 backlog.
-See reports/MVP2_ORIGINAL_SOURCE_DEPLOYMENT_2026-11-13.md for revisions, commands,
+See docs/archive/MVP2_ORIGINAL_SOURCE_DEPLOYMENT_2026-11-13.md for revisions, commands,
 failed initial preservation comparisons, recovery hashes, limitations and rollback.
 
 ## 24 October: application pipeline (AJ50 local)
@@ -1078,7 +1078,7 @@ AJ-12 completed in production on unchanged source 6474498: native secure recogni
 verified, original WSGI restored, Django redirect True and HSTS 300 activated without
 proxy trust/subdomains/preload. Live header/loop/spoof checks passed; owner reads
 and private download passed. Only deliberate check --deploy W005/W021 remain.
-Jira Done status was reread and confirmed. See HTTPS_ACTIVATION_20261020.md.
+Jira Done status was reread and confirmed. See archive/HTTPS_ACTIVATION_20261020.md.
 
 Backup automation verify-and-copy-ajiri-daily-backup created ACTIVE for 10:00 Nairobi
 daily, using the documented private snapshot/off-server/restore procedure and
@@ -2826,7 +2826,7 @@ MVP2's20items were ranked with dependency/security readiness and real inventory
 first. Six epics now In Progress; frontend/API epicAJ7 Done from its five completed
 children. Expired active Sprint4 closed only after its six remaining issues were
 confirmed Done; no sprint started, new dates invented or issue history deleted.
-Direct mutation receipts:reports/JIRA_MVP2_UPDATES_2026-11-11.json.
+Direct mutation receipts:docs/archive/JIRA_MVP2_UPDATES_2026-11-11.json.
 
 Pinned Django6.1.2 check/drift and full529tests passed387.531s,one existing skip,
 zero external network/DNS/SMTP audit attempts. Node24.19 locked install,lint,
@@ -2843,7 +2843,7 @@ bundle --all captures only the current refs/stash,not older stash reflog entries
 All five original stashes remained intact. Added five local-only stash recovery
 tags and a separate owner-private bundle; isolated restore verified all5stash
 commit objects. No stash/private history was pushed. Both bundle SHA256 values
-and commands are recorded in reports/MVP1_CLOSEOUT_2026-11-11.md.
+and commands are recorded in docs/archive/MVP1_CLOSEOUT_2026-11-11.md.
 
 ## Dependabot resolution package — 11 November 2026
 
@@ -2868,7 +2868,7 @@ of the ESLint/config-array/minimatch advisory rather than an unreviewed override
 or downgrade. No application logic,auth/cookie/CORS,ingestion,migrations or CI
 workflow change;no production deployment,flag change,live mail/charging or data
 mutation. Repository pins change toDjango6.1.3;production remains last verified6.1.2.
-See reports/DEPENDABOT_REVIEW_2026-11-11.md for explanations,root causes and rollback.
+See docs/archive/DEPENDABOT_REVIEW_2026-11-11.md for explanations,root causes and rollback.
 
 ## MVP2 implementation start — 11 November 2026
 
@@ -2966,7 +2966,7 @@ its initial dispatch, and Ingest43425203368 succeeded. No mail/pilot acceptance
 is inferred. AJ83 and the wider MVP2 backlog remain unfinished.
 
 Full recovery hashes, commands, quota, limitations and data-preserving rollback:
-`reports/MVP2_DEPLOYMENT_2026-11-13.md`. This receipt is a documentation follow-up,
+`docs/archive/MVP2_DEPLOYMENT_2026-11-13.md`. This receipt is a documentation follow-up,
 not a new production runtime activation.
 
 ## MVP2 security continuation — 13 November 2026
@@ -2986,7 +2986,7 @@ passed; corrected full suite passed533tests in276.838s (one existing skip).
 Required CI remains pending. An initial wrong-cwd invocation discovered0tests and
 is not full-suite acceptance.
 
-See `reports/AJ87_SECURITY_2026-11-13.md` for source/registry review, validation,
+See `docs/archive/AJ87_SECURITY_2026-11-13.md` for source/registry review, validation,
 temporary override removal and rollback. No newer production activation is claimed.
 
 ### AJ85 recovery-capacity implementation — 13 November 2026
@@ -3004,7 +3004,7 @@ Full backend suite passed544tests in258.304s (one existing skip). Required CI an
 fresh production quota evaluation remain pending.
 Existing16-file off-server recovery from the prior deployment remains completed
 evidence. Archived conflicting migration stacks remain reference-only. See
-`reports/AJ85_RECOVERY_READINESS_2026-11-13.md` for limitations and rollback.
+`docs/archive/AJ85_RECOVERY_READINESS_2026-11-13.md` for limitations and rollback.
 
 ### AJ82 approved original-source direction — 13 November 2026
 
@@ -3026,7 +3026,7 @@ all161components,5quality helpers, Node24.19 locked install/lint/ESLint/build, p
 Ruff, system/drift and strict OpenAPI generation/comparison passed. Full backend
 passed555tests in261.722s (one existing skip). New lost-response browser regression,
 required CI and production activation are pending. See
-`reports/AJ82_ORIGINAL_SOURCE_2026-11-13.md` for actual results and the
+`docs/archive/AJ82_ORIGINAL_SOURCE_2026-11-13.md` for actual results and the
 backup -> staging ->0018migration -> activation/data-preserving rollback order.
 
 
@@ -3039,6 +3039,6 @@ locked install/lint/build1.23s and177components/30files passed;690backend tests
 in335.268s passed with one existing platform skip, plus check/drift/Ruff/OpenAPI,
 ESLint and five quality helpers. All33runtime pins had no published findings in
 PyPI version metadata; this is not a complete environment audit. See the dated
-MAINTENANCE_REVIEW_2026-11-20.md for exact applicability, recommendations and cleanup.
+archive/MAINTENANCE_REVIEW_2026-11-20.md for exact applicability, recommendations and cleanup.
 Generated assets follow as the last frontend-package commit; require six exact-head
 checks and separate release checks. Production remains e3e8f74, unchanged.

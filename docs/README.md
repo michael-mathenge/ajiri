@@ -12,6 +12,7 @@ Use the index below rather than treating every guide as pending work.
 
 | Need | Current document |
 | --- | --- |
+| New to the project: architecture, tests, history and open work | [Developer guide](DEVELOPER_GUIDE.md) |
 | Pending work, order, owner and completion conditions | [Next actions](ROADMAP_NEXT_ACTIONS.md) |
 | Decisions that still need factual input | [Open decisions](../DECISIONS_PENDING.md) |
 | Local development and quality commands | [Setup](../SETUP.md), [quality guide](QUALITY_GUIDE.md) |
@@ -27,7 +28,8 @@ Use the index below rather than treating every guide as pending work.
 
 Completed/outdated checkpoint reviews, decision forms, archive copies and the old
 backend onboarding narrative are consolidated in one [maintenance history](../maintenance/HISTORY.md#how-to-use-this-file).
-Their original files have been removed. Use its maintenance guide first and expand
+Their original files have been removed. Dated release, rehearsal and
+readiness reports from November and December 2026 are kept in [archive/](archive/). Use its maintenance guide first and expand
 dated records only when investigating previous decisions or evidence.
 
 Current runbooks, the next-actions list and the active execution ledger remain

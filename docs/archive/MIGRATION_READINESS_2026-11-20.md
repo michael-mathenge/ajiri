@@ -1,7 +1,7 @@
 # Subsequent verified deployment and combined lab checkpoint
 
 Production is verified03cc9ff after checked release PR129, fresh independent
-off-server restore and all live checks; see ../reports/MVP2_DEPLOYMENT_2026-11-20.md.
+off-server restore and all live checks; see MVP2_DEPLOYMENT_2026-11-20.md.
 The combined fresh-resource synthetic PostgreSQL/object/erasure-ledger/Redis/worker
 rehearsal now passes all three interrupted boundaries, receipt reuse and exact
 private bytes. See COMBINED_RECOVERY_REHEARSAL.md for actual measurements/hashes.

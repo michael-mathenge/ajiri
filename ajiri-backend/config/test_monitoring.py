@@ -10,7 +10,7 @@ from django.db import OperationalError
 from django.test import TestCase, SimpleTestCase, RequestFactory
 from rest_framework.test import APIClient
 from accounts.throttles import EndpointThrottle
-from .safe_logging import SafeJSONFormatter, PrivateProcessRotatingHandler, CorrelationMiddleware
+from .safe_logging import SafeJSONFormatter, PrivateProcessRotatingHandler
 
 
 class HealthTests(TestCase):

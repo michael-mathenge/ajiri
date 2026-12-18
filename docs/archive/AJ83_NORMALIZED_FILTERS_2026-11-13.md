@@ -86,4 +86,4 @@ not prove destination readiness. The next package enables the disposable fixture
 explicitly and waits for the Saved searches heading before checking all three
 prefilled fields. That corrected expanded journey passed17.041s. Focused component
 and backend saved-filter tests here remain independent evidence. See
-reports/AJ83_OWNER_CHOICES_2026-11-13.md; no historical CI result was rewritten.
+docs/archive/AJ83_OWNER_CHOICES_2026-11-13.md; no historical CI result was rewritten.

@@ -19,7 +19,7 @@ Pause/drain writers for consistency, restore their observed states promptly, the
 copy using bounded exclusive temporary files and verify hashes independently.
 Create the ZIP off-server, validate every member/CRC, perform isolated restoration
 and compare original per-table/schema/sequence and private-file hashes. Keep all
-private receipts outside Git. See ../reports/MVP2_DEPLOYMENT_2026-11-20.md.
+private receipts outside Git. See archive/MVP2_DEPLOYMENT_2026-11-20.md.
 
 This was a release fallback; no scheduled automation run or new platform scheduler
 is claimed. The existing desktop automation was not modified. Retention remains
