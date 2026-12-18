@@ -2,7 +2,7 @@
 
 17 October 2026. Proposal only. No models, migrations, upload endpoint, credentials,
 production changes or new dependencies implemented. The user requested certificate
-uploads during the registration-to-CV journey. AGENTS.md requires schema review.
+uploads during the registration-to-CV journey. the former AGENTS.md requires schema review.
 
 ## User flow and meaning
 

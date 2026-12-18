@@ -1,3 +1,33 @@
+# Current next actions - combined recovery passed locally
+
+Production remains verified03cc9ff. The combined fresh-stack rehearsal now passes
+(database/object/erasure-ledger/broker/worker, three interrupted restore boundaries,
+no duplicate handoff/reservation). Track its six exact-head checks/merge in PR131, then
+resolve the concrete hosting/processing decision and representative load/scanner
+measurements before provider cutover. Participants/commercial decisions remain
+unavailable; normal sending/publication/scanning/worker gates stay disabled.
+See COMBINED_RECOVERY_REHEARSAL.md and archive/MIGRATION_READINESS_2026-11-20.md.
+
+## Deployment checkpoint and previous next actions (retained)
+
+# Current next actions - verified 20 November deployment
+
+Production is verified at 03cc9ff (release PR129). All six release and merged-main
+checks passed. Fresh private off-server recovery and isolated restoration passed;
+all 46 table fingerprints and 16 private files were preserved at activation. HTTPS,
+47 exact assets, five private downloads and restored writers passed. The normal
+ingestion verification run succeeded. See archive/MVP2_DEPLOYMENT_2026-11-20.md.
+
+Continue combined fresh-resource database/object/broker/worker recovery. Separate
+component rehearsals do not establish combined acceptance or a provider cutover.
+The API avoids browser control. Retain all operational gates: normal sending,
+queue, scanning, certificates, publication/posting and saved searches stay off;
+existing account-security mail and freshness remain on. All 16 stories retain
+their missing acceptance gates. Recheck API-direct backup capacity each run; no
+backup pruning is authorised. Hosting expiry was verified as 16 December 2026.
+
+## Historical migration-candidate checkpoint (retained)
+
 # Current next actions - migration candidate and release prerequisites
 
 Production remains last verified e3e8f74 (16November); source merges do not establish
@@ -12,7 +42,7 @@ setup is pending. No production web/writer was paused. Before activation, remeas
 capacity and verify a fresh consistent private recovery/off-server/isolated restore;
 no new deletion authority exists. Combined fresh-resource database/object/worker/
 erasure evidence is still unfinished. Keep all operational feature gates disabled.
-See MAINTENANCE_REVIEW_2026-11-20.md for current security findings and API setup.
+See archive/MAINTENANCE_REVIEW_2026-11-20.md for current security findings and API setup.
 
 ## Earlier runtime checkpoint (retained)
 
@@ -24,7 +54,7 @@ profiles.0008 applied with existing data/files preserved. All 11 feature gates
 remain disabled. HTTPS, exact 47 assets, private access and restored writers passed;
 see JIRA_ROADMAP_PROGRESS.md for the current deployment receipt. Dashboard expiry
 is 16 December 2026; the next recovery/reserve plan leaves 3100474 bytes headroom.
-See PRIVATE_CERTIFICATE_EVIDENCE.md and HOSTING_MIGRATION_PLAN_2026-11-16.md.
+See PRIVATE_CERTIFICATE_EVIDENCE.md and archive/HOSTING_MIGRATION_PLAN_2026-11-16.md.
 Michael confirmed on 16 November that genuine pilot participants are not yet
 available. Keep publication, normal sending, saved searches, queue and the new
 certificate/scanner gates off pending their independent operational acceptance.
@@ -69,7 +99,7 @@ evidence and do not supersede the current user authorization or release ledger.
   authorised. Dashboard expiry was independently rechecked as30November2026.
 - AJ52/79/47/48: assess scanner/private storage/PostgreSQL/durable workers without
   provisioning, purchasing or transmitting real files. Payments/analytics stay out.
-  See [the decision package](SCANNER_HOSTING_DECISION_2026-11-14.md) and
+  See [the decision package](archive/SCANNER_HOSTING_DECISION_2026-11-14.md) and
   [normal delivery reconciliation](NORMAL_DELIVERY_READINESS.md).
 
 ## Historical action entry point
@@ -93,7 +123,7 @@ This is the current action entry point. Completed evidence belongs in
 
 All13 unfinished stories and AJ80 carry into unreleased MVP2; six readiness/product
 proposals were added. Preserve the23 historical Update tasks. Branch recovery and
-closeout evidence are in [the receipt](../reports/MVP1_CLOSEOUT_2026-11-11.md).
+closeout evidence are in [the receipt](archive/MVP1_CLOSEOUT_2026-11-11.md).
 No production change was made on11November. Last available deployment/audit evidence
 records e682cac on4November with bounded supplemental browsing enabled, strict
 eligibility preserved and zero eligible vacancies. Recorded quota330/512MB is historical.

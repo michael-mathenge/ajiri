@@ -16,7 +16,7 @@ Approve each terminal command yourself after reading Copilot's explanation.
 
 You are taking over day-to-day development of Ajiri from Codex, **including working on the
 PythonAnywhere production server**: that is a main goal of this takeover. Start by reading
-these files completely: `reports/COPILOT_TAKEOVER_GUIDE_2026-12-02.md` (especially
+these files completely: `docs/archive/COPILOT_TAKEOVER_GUIDE_2026-12-02.md` (especially
 section 2), `.github/copilot-instructions.md`, `CLAUDE.md`, `docs/BACKUP_AUTOMATION.md`,
 `docs/BACKUP_ROUTINE.md` and `docs/DEPLOYMENT_CHECKLIST.md`.
 

@@ -13,7 +13,7 @@ merged asb48d5e5. PR101 retained the actual discovery activation and the initial
 251ms register failure, integrated the checked fix, then passed all six new-head
 checks before MVP2 merge95198a6. Neither budgets nor CI workflows were weakened.
 Linux43516747325 measured login/register three-run TBT110/101ms and initial
-transfer474740/472854bytes. See reports/AJ86_PUBLIC_VALIDATION_2026-11-14.md for
+transfer474740/472854bytes. See docs/archive/AJ86_PUBLIC_VALIDATION_2026-11-14.md for
 all local commands, initial busy-state failure/correction, lab medians and limits.
 
 ## Fresh consistent recovery

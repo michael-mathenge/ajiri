@@ -110,8 +110,8 @@ Plan new additive migrations against the deployed history; never rewrite applied
 migrations or reverse populated data as routine rollback. Use fresh disposable
 databases for migration tests. Source staging, migration and activation order remains.
 
-See [branch recovery](../reports/MVP1_CLOSEOUT_2026-11-11.md) and
-[archive manifest](../reports/BRANCH_ARCHIVE_2026-11-11.json). Historical PR71/73
+See [branch recovery](archive/MVP1_CLOSEOUT_2026-11-11.md) and
+[archive manifest](archive/BRANCH_ARCHIVE_2026-11-11.json). Historical PR71/73
 discussion and tests remain readable after closure. Restore an archive only as
 reference, then port the intended change to a fresh branch from main.
 

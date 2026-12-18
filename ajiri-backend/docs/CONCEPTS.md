@@ -552,7 +552,7 @@ Auth tests use synthetic users, a test database and a fast password hasher selec
 A successful action can remove its own button, leaving keyboard focus on the document body. Ajiri moves focus to the affected application heading or notification row after the UI updates. A requestAnimationFrame waits for React to render the result; tabIndex=-1 permits programmatic focus without adding extra stops to normal Tab navigation. Dialogs still use Radix for focus trapping and Escape.
 
 ## private-media-storage
-Private documents live outside public static mappings. FileField names remain relative, so changing the storage root needs no row rewrites. Only authenticated owner endpoints stream bytes; a random URL is not access control. The relocation command defaults to read-only inventory, copies with checksum verification on --apply, never overwrites conflicting files, and never deletes originals or changes database rows. See ../../docs/MAINTENANCE_HISTORY.md#record-private-media-design for the approved design and manual cutover.
+Private documents live outside public static mappings. FileField names remain relative, so changing the storage root needs no row rewrites. Only authenticated owner endpoints stream bytes; a random URL is not access control. The relocation command defaults to read-only inventory, copies with checksum verification on --apply, never overwrites conflicting files, and never deletes originals or changes database rows. See ../../maintenance/HISTORY.md#record-private-media-design for the approved design and manual cutover.
 
 ## application-send-claim
 A conditional database update claims a reviewable application as sent before SMTP begins. Only one request can change ready_for_review to sent; competing requests receive 400 even if they read stale data. The winner releases its own timestamped claim on delivery failure (502), allowing a retry. A stale dismiss cannot undo the claim. No transaction is held across SMTP, and no schema/status value is added. Sent is visible during delivery; a process crash or ambiguous SMTP acknowledgement needs manual reconciliation, not automatic retry. This prevents simultaneous-request duplication, not exactly-once delivery across an external email provider.
@@ -1666,7 +1666,7 @@ inbox delivery. One eligible employer role meets the first inventory milestone;
 it does not meet the larger50-role/10-employer target or prove independent private
 pilot evidence. Configuration errors report only a safe state, never their values.
 See `jobs/management/commands/original_source_readiness.py` and the root operating
-guide `../docs/EMPLOYER_REVIEW_PLAN.md`.
+guide `../../docs/EMPLOYER_REVIEW_PLAN.md`.
 
 ## general-application-email
 
@@ -1823,7 +1823,7 @@ before a registry audit reports them. Pin reviewed patch versions, preserve the
 locked graph and test the application with synthetic data before rebuilding public
 assets. Vite is a local development tool; deploy only its static output. Dependency
 updates never authorize transport activation, authentication rewrites or public
-private-file access. See ../../docs/MAINTENANCE_REVIEW_2026-11-20.md for evidence.
+private-file access. See ../../docs/archive/MAINTENANCE_REVIEW_2026-11-20.md for evidence.
 
 ## cv-import-extraction
 
@@ -1857,3 +1857,21 @@ confirms once: the same reviewed content fills the profile and the CV builder dr
 so they start in agreement. The first completion time is kept even if the seeker
 later removes fields, so it records when onboarding happened rather than whether
 the profile is complete today.
+
+## combined-recovery-rehearsal
+
+A recovery checkpoint must cover the database, private object bytes, signed
+erasure ledger and broker messages together. The synthetic lab stops source
+writers before copying those resources and stops the whole source stack before
+creating independent target containers. It interrupts recovery after database
+import, during object copying and before worker activation. A restored worker
+must reuse existing delivery receipts, retain uncertain outcomes for explicit
+reconciliation and consume pending messages without duplicate handoffs or shared
+budget reservations. Object versions can change during copying; approved hashes
+must remain exact, and unresolved erasure identities require separate review.
+
+The operator uses labelled disposable Docker resources, no host mounts or exposed
+ports, invalid synthetic recipients and captured transports. This demonstrates
+fresh-container recovery on one engine, not physical host or regional durability.
+See `../../scripts/combined_recovery_rehearsal.py` and
+`../../scripts/run_combined_recovery.py`. Production gates remain independent.

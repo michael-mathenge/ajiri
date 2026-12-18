@@ -16,4 +16,4 @@ Pages: Login, Register, JobList, JobDetail, Applications, Notifications, Profile
 
 Use ../ajiri-backend/scripts/build_frontend.ps1 for the final package build, then commit ../ajiri-backend/frontend_build. The generated tree must match dist exactly. Do not run npm in frontend_build; it is deployment output, not the frontend source directory.
 
-See ../docs/DESIGN_SYSTEM.md, ../docs/CHECKPOINT1_REVIEW.md, and ../docs/CI_PROPOSAL.md for usage, review steps and proposed CI changes.
+See ../docs/DESIGN_SYSTEM.md for usage.

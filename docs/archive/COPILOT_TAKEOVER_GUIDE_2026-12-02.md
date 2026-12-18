@@ -134,7 +134,7 @@ Nothing was deployed; production still runs `007902d`. No backup has been taken 
   item-by-item approval after you show the evidence that a verified off-server copy exists.
 - **Growth decisions pending (Michael):** compact the search index plus `VACUUM` after a
   verified backup with writers paused; a retention rule for old job listings; or more disk
-  space (`docs/HOSTING_MIGRATION_PLAN_2026-11-16.md` or a paid plan).
+  space (`docs/archive/HOSTING_MIGRATION_PLAN_2026-11-16.md` or a paid plan).
 
 ### 5.2 Local checkout: MEDIUM
 - `C:\dev\ajiri` is on `main` at `dabbdaa`, equal to `origin/main`. Merged branches deleted.

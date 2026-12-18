@@ -119,5 +119,5 @@ is authorised as part of deployment.
 
 Real host/signatures/resource tests, upload activation, manual device UI work and
 live private recovery with genuine evidence remain AJ-52/AJ-79 acceptance gates.
-See HOSTING_MIGRATION_PLAN_2026-11-16.md for the priced service decision. No employer,
+See archive/HOSTING_MIGRATION_PLAN_2026-11-16.md for the priced service decision. No employer,
 reviewer or candidate participants are available yet, as Michael confirmed today.

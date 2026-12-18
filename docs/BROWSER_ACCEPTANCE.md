@@ -44,7 +44,7 @@ No claim of full AJ-27 completion until that path and CI run are verified.
 
 ## CI job (approved and browser-verified 21 October 2026)
 
-Michael explicitly approved the additive job required by AGENTS.md section10:
+Michael explicitly approved the additive job required by the former AGENTS.md section10:
 Ubuntu, Python3.12, install requirements-browser.txt, install Chromium with system
 dependencies (`python -m playwright install --with-deps chromium`), then run the
 explicit command above. Use synthetic DEBUG/secret settings, disable dotenv and real
