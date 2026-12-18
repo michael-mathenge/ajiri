@@ -1857,6 +1857,7 @@ confirms once: the same reviewed content fills the profile and the CV builder dr
 so they start in agreement. The first completion time is kept even if the seeker
 later removes fields, so it records when onboarding happened rather than whether
 the profile is complete today.
+
 ## combined-recovery-rehearsal
 
 A recovery checkpoint must cover the database, private object bytes, signed

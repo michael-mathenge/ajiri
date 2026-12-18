@@ -54,6 +54,7 @@ require consented candidates, manual device and accessibility review, and the
 recorded pilot measures. AJ-52 and AJ-79 require operational scanner, capacity
 and recovery acceptance before certificate activation. Record the exact commits,
 CI and release outcome on the package pull request.
+
 # 20 November 2026 - combined recovery candidate verified locally
 
 The current PostgreSQL/object/ledger/Redis/registered-worker fresh-stack rehearsal
