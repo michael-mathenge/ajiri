@@ -11,7 +11,7 @@ A further concrete source blocker is jobs/migrations/0011_job_full_text_search.p
 create_index explicitly raises RuntimeError when vendor is not sqlite. Running
 normal migration history on an empty PostgreSQL target therefore cannot currently
 be claimed successful. Do not edit, delete, silently fake or bypass this history
-on production. AGENTS.md section10 protects migration history and hosting changes.
+on production. the former AGENTS.md section10 protects migration history and hosting changes.
 
 ## Proposed isolated route, for review before implementation
 

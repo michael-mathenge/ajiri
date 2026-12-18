@@ -3,7 +3,7 @@
 17 October 2026. Inspected local `codex/ui-feedback-polish` at `4e3b1f3`.
 Design only: no model, migration, endpoint or frontend changes in this handback.
 The reviewed UI package remains local for the batch release. This scope supersedes
-AGENTS.md's older pilot mission; its quality and approval boundaries still apply.
+the former AGENTS.md's older pilot mission; its quality and approval boundaries still apply.
 
 ## Evidence and gap
 

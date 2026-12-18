@@ -26,5 +26,5 @@ python tools/jira_sync.py --file reports/status_updates.json --apply
 
 Review the first command's proposed updates before running the second. The dry-run
 can contact Jira; the apply command can change statuses and add comments. Private
-configuration stays private. The agent does not run either command under AGENTS.md
+configuration stays private. The agent does not run either command under the former AGENTS.md
 section 13 and does not modify the sync script.
